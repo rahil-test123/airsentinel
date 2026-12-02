@@ -1,0 +1,32 @@
+{
+  "tests_complets": {
+    "tests": 47,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "tests_interface_apres_derniers_ajustements": {
+    "tests": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "copie_propre": {
+    "tests": 14,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "dependances": "pip check : aucune dépendance cassée",
+  "source_uci": "Téléchargement HTTPS réel, extraction des archives imbriquées et comparaison SHA256 des douze CSV existants : OK",
+  "archive": "livrables/AirSentinel_projet_complet.zip",
+  "rapport_pages": 30,
+  "presentation_slides": 15,
+  "video_secondes": 180,
+  "depot": "https://github.com/rahil-test123/airsentinel",
+  "base_verifiee": "7bd9b5e801041a190b9bdd17e52ee95e22530aef",
+  "limites_externes": [
+    "Clé OpenAQ manquante, collecte authentifiée non vérifiée",
+    "Capteurs simulés et choix UCI/Pékin à faire accepter par l’encadrant"
+  ]
+}
