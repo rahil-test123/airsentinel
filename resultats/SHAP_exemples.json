@@ -1,0 +1,44 @@
+[
+  {
+    "cas": "faible",
+    "station": "Changping",
+    "emise_a": "2017-01-03 17:00:00",
+    "prediction_non_bornee": -0.9091072678565979,
+    "base": 79.67211151123047,
+    "contributions_principales": {
+      "pm25_lag_48": -20.927841186523438,
+      "pm25_now": 13.767746925354004,
+      "temperature": -12.862582206726074,
+      "month_sin": -12.018572807312012,
+      "dayofweek_cos": -10.855971336364746
+    }
+  },
+  {
+    "cas": "typique",
+    "station": "Dongsi",
+    "emise_a": "2016-05-10 10:00:00",
+    "prediction_non_bornee": 73.50830841064453,
+    "base": 79.67211151123047,
+    "contributions_principales": {
+      "pm25_roll24_std": -4.576721668243408,
+      "pm25_lag_48": -3.743880271911621,
+      "dewpoint": 3.121154546737671,
+      "wind_cos": -2.6917712688446045,
+      "temperature": 2.2364957332611084
+    }
+  },
+  {
+    "cas": "eleve",
+    "station": "Guanyuan",
+    "emise_a": "2017-01-04 21:00:00",
+    "prediction_non_bornee": 301.11407470703125,
+    "base": 79.67211151123047,
+    "contributions_principales": {
+      "pm25_now": 61.38331604003906,
+      "dayofweek_sin": 42.7524299621582,
+      "month": 38.368778228759766,
+      "pressure": 38.00633239746094,
+      "pm25_roll24_mean": -14.478887557983398
+    }
+  }
+]

@@ -1,0 +1,134 @@
+{
+  "24": {
+    "modele": "Prophet retenu",
+    "n": 600,
+    "background": "100 observations fit par station, graine 31",
+    "methode": "SHAP linéaire interventional sur régresseurs standardisés et bases de Fourier; reconstruction vérifiée à 1e-6",
+    "limite": "Indépendance des variables du modèle transformé; importance non causale. Les différences entre stations sont dans leurs bases et coefficients.",
+    "top_variables": {
+      "pm25_now": 20.455559196684476,
+      "pressure": 17.028627765024236,
+      "dewpoint": 13.741902618212134,
+      "yearly_delim_2": 8.973163276676255,
+      "yearly_delim_1": 8.76293723674185,
+      "yearly_delim_6": 5.7707093928422974,
+      "temperature": 5.657333497094604,
+      "pm25_roll24_std": 5.429874237422345,
+      "pm25_lag_48": 5.256491235865273,
+      "wind_speed": 5.158362290203435
+    },
+    "exemples": [
+      {
+        "cas": "faible",
+        "station": "Gucheng",
+        "emise_a": "2016-12-22 07:00:00",
+        "prediction_non_bornee": -5.464676864764826,
+        "prediction_operationnelle": 0.0,
+        "base": 89.01847887529807,
+        "contributions_principales": {
+          "pm25_roll24_std": 51.61498525909906,
+          "wind_speed": -36.61066736781587,
+          "pm25_now": -27.36415943413507,
+          "dewpoint": -26.33537790201447,
+          "pm25_roll24_mean": -24.91492873478103
+        }
+      },
+      {
+        "cas": "typique",
+        "station": "Gucheng",
+        "emise_a": "2016-03-20 07:00:00",
+        "prediction_non_bornee": 73.49668463126633,
+        "prediction_operationnelle": 73.49668463126633,
+        "base": 89.01847887529807,
+        "contributions_principales": {
+          "pressure": 26.63139969648085,
+          "pm25_lag_48": -22.160913561890823,
+          "yearly_delim_1": 13.018662174245621,
+          "dewpoint": -10.912448433465729,
+          "wind_speed": 9.490600732741242
+        }
+      },
+      {
+        "cas": "eleve",
+        "station": "Dingling",
+        "emise_a": "2016-03-04 10:00:00",
+        "prediction_non_bornee": 233.52612528965318,
+        "prediction_operationnelle": 233.52612528965318,
+        "base": 72.41772314896512,
+        "contributions_principales": {
+          "pm25_now": 146.1720381980467,
+          "pm25_roll24_mean": -17.14852656702931,
+          "yearly_delim_1": 12.992475524934118,
+          "yearly_delim_2": 10.23527569086131,
+          "yearly_delim_6": 10.081032441058984
+        }
+      }
+    ]
+  },
+  "48": {
+    "modele": "Prophet retenu",
+    "n": 600,
+    "background": "100 observations fit par station, graine 31",
+    "methode": "SHAP linéaire interventional sur régresseurs standardisés et bases de Fourier; reconstruction vérifiée à 1e-6",
+    "limite": "Indépendance des variables du modèle transformé; importance non causale. Les différences entre stations sont dans leurs bases et coefficients.",
+    "top_variables": {
+      "pressure": 21.612818111315423,
+      "dewpoint": 15.122434344289656,
+      "humidity": 8.285088987766281,
+      "yearly_delim_6": 8.034268137482787,
+      "yearly_delim_1": 7.838971895995293,
+      "pm25_roll24_mean": 7.440741833796384,
+      "pm25_now": 7.242375912573817,
+      "yearly_delim_16": 4.799003979065207,
+      "pm25_lag_48": 4.352074354636506,
+      "pm25_roll24_std": 4.041777598917579
+    },
+    "exemples": [
+      {
+        "cas": "faible",
+        "station": "Huairou",
+        "emise_a": "2016-12-22 07:00:00",
+        "prediction_non_bornee": -0.8134567297315414,
+        "prediction_operationnelle": 0.0,
+        "base": 73.16580619808866,
+        "contributions_principales": {
+          "pm25_roll24_mean": -38.048874664330654,
+          "pressure": 17.74473275822328,
+          "dewpoint": -15.912613745041465,
+          "yearly_delim_6": -13.18497603526336,
+          "pm25_roll24_std": 12.840582306210761
+        }
+      },
+      {
+        "cas": "typique",
+        "station": "Guanyuan",
+        "emise_a": "2016-05-30 18:00:00",
+        "prediction_non_bornee": 76.44744263065387,
+        "prediction_operationnelle": 76.44744263065387,
+        "base": 83.95117028144027,
+        "contributions_principales": {
+          "pressure": -28.770116568636297,
+          "dewpoint": 11.281628022032654,
+          "humidity": 5.3760135312218535,
+          "yearly_delim_5": 5.249027406491233,
+          "yearly_delim_15": 5.154866851334308
+        }
+      },
+      {
+        "cas": "eleve",
+        "station": "Wanshouxigong",
+        "emise_a": "2017-02-23 10:00:00",
+        "prediction_non_bornee": 166.6170906517791,
+        "prediction_operationnelle": 166.6170906517791,
+        "base": 84.96117708997562,
+        "contributions_principales": {
+          "pressure": 41.76646052431837,
+          "dewpoint": -25.829801378782452,
+          "yearly_delim_6": 12.246911529850488,
+          "humidity": 11.906064177514253,
+          "yearly_delim_1": 9.119389075822935
+        }
+      }
+    ]
+  }
+}

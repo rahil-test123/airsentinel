@@ -1,0 +1,107 @@
+{
+  "scenario": "llm_local_reel",
+  "heure": "2016-04-10 12:00:00",
+  "statut": "publié",
+  "critique": {
+    "valide": true,
+    "cible": null,
+    "raisons": [],
+    "relecture_llm": "relecture LLM non configurée"
+  },
+  "conseil": {
+    "niveau": "élevé",
+    "horizon_h": 24,
+    "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+    "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+    "version": 2,
+    "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+  },
+  "journal": [
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Collecteur",
+      "decision": "ok",
+      "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Calibrateur",
+      "decision": "ok",
+      "raison": "fiabilités : LC_Changping 0.84, LC_Dongsi 0.92, LC_Guanyuan 0.9, LC_Wanliu 0.91"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Superviseur",
+      "decision": "données acceptées",
+      "raison": "toutes les sources sont jugées fiables"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Prévisionniste",
+      "decision": "prévision",
+      "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Recommandeur",
+      "decision": "conseil rédigé",
+      "raison": "niveau « faible », version 1; génération réelle par le LLM; erreur volontaire injectée au premier essai",
+      "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
+      "duree_s": 8.505,
+      "conseil": {
+        "niveau": "faible",
+        "horizon_h": 24,
+        "texte_public": "Pollution prévue : 99999 µg/m³. Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+        "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+        "version": 1,
+        "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+      }
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Critique",
+      "decision": "rejet (conseil)",
+      "raison": "niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Superviseur",
+      "decision": "renvoi",
+      "raison": "conseil rejeté : réécriture demandée au Recommandeur (essai 2)"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Recommandeur",
+      "decision": "conseil rédigé",
+      "raison": "niveau « élevé », version 2; génération réelle par le LLM; réécrit après rejet : niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue",
+      "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
+      "duree_s": 8.72,
+      "conseil": {
+        "niveau": "élevé",
+        "horizon_h": 24,
+        "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+        "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+        "version": 2,
+        "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+      }
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Critique",
+      "decision": "validé",
+      "raison": "toutes les vérifications passent"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Superviseur",
+      "decision": "routage",
+      "raison": "conseil validé par le Critique : publication"
+    },
+    {
+      "heure": "2016-04-10 12:00:00",
+      "agent": "Superviseur",
+      "decision": "publication",
+      "raison": "statut : publié"
+    }
+  ]
+}

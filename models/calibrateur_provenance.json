@@ -1,0 +1,13 @@
+{
+  "nettoyage_version": "causal_v2_2026-12-01",
+  "calibrateur_sha256": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152",
+  "reference_sha256": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
+  "bas_cout_raw_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18",
+  "script_sha256": "1c3e3be3549edc959daf53edaa3a02dbd05486844d2b63b45c911412d93a4b58",
+  "filtre_apprentissage": "split=train et pm25_raw non manquant",
+  "selection_validation": "2015-09-01 au 2016-02-29",
+  "reentrainement": "split=train : 2013-03-01 au 2016-02-29",
+  "test": "2016-03-01 au 2017-02-28",
+  "commande_executee": "python entrainer_calibrateur.py",
+  "preuve": "Script original exécuté sans modification, artefact associé par empreinte"
+}

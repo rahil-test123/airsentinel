@@ -1,0 +1,251 @@
+{
+  "definition_interface": "pm25(t+h)>75 : seuil horaire, pas une norme journalière",
+  "definition_rapport": "moyenne glissante des 24 h terminant à t+h >75",
+  "limite_journaliere": "Le modèle ne produit pas les 24 valeurs futures nécessaires à une moyenne quotidienne. Le diagnostic proxy ci-dessous confronte le même seuil horaire à la classe journalière; ce n’est pas un détecteur journalier entraîné.",
+  "horizons": {
+    "24": {
+      "Persistence": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.5374248018383208,
+          "recall": 0.5397800943934443,
+          "F1": 0.5385998732097343,
+          "matrice": [
+            [
+              48066,
+              17916
+            ],
+            [
+              17747,
+              20815
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 17916,
+          "faux_negatifs": 17747
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.7377036482404276,
+          "recall": 0.6983257973848221,
+          "F1": 0.7174748261055169,
+          "matrice": [
+            [
+              53470,
+              10159
+            ],
+            [
+              12343,
+              28572
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 10159,
+          "faux_negatifs": 12343
+        }
+      },
+      "XGBoost": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.5312101148691768,
+          "recall": 0.6907577407810798,
+          "F1": 0.6005681690077335,
+          "matrice": [
+            [
+              42475,
+              23507
+            ],
+            [
+              11925,
+              26637
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 23507,
+          "faux_negatifs": 11925
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.6232051691129546,
+          "recall": 0.7637785653183429,
+          "F1": 0.6863681788730384,
+          "matrice": [
+            [
+              44735,
+              18894
+            ],
+            [
+              9665,
+              31250
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 18894,
+          "faux_negatifs": 9665
+        }
+      },
+      "Prophet": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.5146150832882538,
+          "recall": 0.7154193247238214,
+          "F1": 0.5986264660251055,
+          "matrice": [
+            [
+              39961,
+              26021
+            ],
+            [
+              10974,
+              27588
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 26021,
+          "faux_negatifs": 10974
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.6204555205282695,
+          "recall": 0.8129536844677991,
+          "F1": 0.7037789344505099,
+          "matrice": [
+            [
+              43282,
+              20347
+            ],
+            [
+              7653,
+              33262
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 20347,
+          "faux_negatifs": 7653
+        }
+      }
+    },
+    "48": {
+      "Persistence": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.41282177067465337,
+          "recall": 0.41766365393657595,
+          "F1": 0.4152285977692078,
+          "matrice": [
+            [
+              43520,
+              22742
+            ],
+            [
+              22293,
+              15989
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 22742,
+          "faux_negatifs": 22293
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.4919573468281222,
+          "recall": 0.46890611541774335,
+          "F1": 0.4801552301993297,
+          "matrice": [
+            [
+              44232,
+              19677
+            ],
+            [
+              21581,
+              19054
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 19677,
+          "faux_negatifs": 21581
+        }
+      },
+      "XGBoost": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.4502989253821704,
+          "recall": 0.6217282273653414,
+          "F1": 0.5223068313985385,
+          "matrice": [
+            [
+              37207,
+              29055
+            ],
+            [
+              14481,
+              23801
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 29055,
+          "faux_negatifs": 14481
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.48242394430149843,
+          "recall": 0.6275132275132275,
+          "F1": 0.5454856617214491,
+          "matrice": [
+            [
+              36552,
+              27357
+            ],
+            [
+              15136,
+              25499
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 27357,
+          "faux_negatifs": 15136
+        }
+      },
+      "Prophet": {
+        "horaire": {
+          "n": 104544,
+          "precision": 0.43078614082288863,
+          "recall": 0.6859359490099786,
+          "F1": 0.5292126000120921,
+          "matrice": [
+            [
+              31565,
+              34697
+            ],
+            [
+              12023,
+              26259
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 34697,
+          "faux_negatifs": 12023
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "precision": 0.4780661460725769,
+          "recall": 0.7171403962101637,
+          "F1": 0.5736925515055468,
+          "matrice": [
+            [
+              32094,
+              31815
+            ],
+            [
+              11494,
+              29141
+            ]
+          ],
+          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
+          "faux_positifs": 31815,
+          "faux_negatifs": 11494
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,1018 @@
+{
+  "branche": "codex/nettoyage-causal",
+  "fichiers_initiaux_modifies": {
+    "app.py": {
+      "original_sha256": "32845646eaf461b82ee358d51f0827ee02e091488369f5f3875529701eef6609",
+      "final_sha256": "fbe6a2635bef74ce517896d44d53f7b39ebc16ecec70f2e48aa692fdf3bd6885"
+    },
+    "LISEZMOI_systeme.md": {
+      "original_sha256": "a0c937d59c506c7505802514083a22a0be25d810d657e3f6991e16bf283f86aa",
+      "final_sha256": "f0bbf7470de86c1d50dd7726444d606538db21e127ae4fc32d684de41785f3f0"
+    },
+    "requirements.txt": {
+      "original_sha256": "615cbc24cad75a915609ed726f84d3697291b61bfac320c1acbbb8f0ae0ceb2d",
+      "final_sha256": "6cc9c76c0d7dcfb1e0e990b17e52e19474eecbdf605b58bea46316faf4cc8e4c"
+    },
+    "agents/previsionniste.py": {
+      "original_sha256": "533d2df2f10d79e1fcf0277841d7797ac897580543882ea74d4f2f241764a96c",
+      "final_sha256": "4a1a392d62d9f03f6dcb4bfa281590b0edfc932593f0d49b989531c77c1ef046"
+    },
+    "agents/recommandeur.py": {
+      "original_sha256": "be09dc2d85949664913bf007b3e01274f8994692c1c534fde8131e86a7d4d091",
+      "final_sha256": "5b7b67b256fa55b948f70f392d6d5dc4e75748e555ed44f74ff6120bc5726825"
+    },
+    "data/low_cost_calibrated.csv": {
+      "original_sha256": "b81122cf84448db1fcc0def8b41478e483477ecd46ca344dd896bb26d6ddd26f",
+      "final_sha256": "278635564b414f809a403e8e8fcf120440af24cf2e2d1ba046283abc7c04c5d0"
+    },
+    "figures/6_E1_methodes.png": {
+      "original_sha256": "27b4462807b4f158fecbe5f26f0ef9135b965ccd068de461520f5c8cc73c6036",
+      "final_sha256": "414e3620cd163936c41200027bb1d58a3b8e673cbbcafac58558e7541332a965"
+    },
+    "figures/7_avant_apres.png": {
+      "original_sha256": "bab4ac840c30818ee23a1d04258161df0e3be9485e15209a021d33bb1d65872c",
+      "final_sha256": "0aff19bdc6bde5ce70915a87113623b0c632e1b651ee4dca5c5dd4665b0d8206"
+    },
+    "figures/8_fiabilite.png": {
+      "original_sha256": "f997f9f23bda66130292969b6b4c46c24bfbe46c32f120a595e8dca3c0d66378",
+      "final_sha256": "a0a0d93c25554174bb241161ed4e21cbca576bae102733df8263f71300d210b9"
+    },
+    "figures/9_E5_boucles.png": {
+      "original_sha256": "1a437d8c5161df2ecf1f318df9768b05a8420f39b63e49eca022749ad7176c5a",
+      "final_sha256": "66f12d2a944d0d8685ecac74757e163b4cfd94df740c9c1c37762553a98fc6a4"
+    },
+    "models/calibrateur.joblib": {
+      "original_sha256": "bbd47117bb9e86b1588fd474680bbff04e55ff0094f29e8962bb0d39dfec0ba4",
+      "final_sha256": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152"
+    },
+    "resultats/E1_calibration.json": {
+      "original_sha256": "45cde634ca59a5f02e4080d8cf828e741fd635e6c6992ba62b6870e5801b088d",
+      "final_sha256": "d07f6107cd517eecc39cb16b25fd7e93264018eba4b7edf66d855c4bb52cba28"
+    },
+    "resultats/E5_boucles.json": {
+      "original_sha256": "6c124012c41c0628706cdce598209f4cce2724267c6e2f0e9ea29a9fa5d9a4df",
+      "final_sha256": "f5882983ddaa28a52317dc7530fc81e4e875767c935394131ed68c0484aa6850"
+    },
+    "LISEZMOI.md": {
+      "original_sha256": "e6df04b155c67b694ca78785bd3e7a2fedac12d16802c9235b412b26ea3f3775",
+      "final_sha256": "beab6d76ec4a6839daecffd884c06fef59ccf00c50a8b73e3ec41153e1d42378"
+    },
+    "nettoyage_donnees.py": {
+      "original_sha256": "90f5cb7fe532501ca525e392bbe4b6205cbb718b79465fd176387cc9d3487c9c",
+      "final_sha256": "7d0b24d43762efc27f94bfdcce86d1460046aba5f483d804c9d295ccf2593fb5"
+    },
+    "rapport_qualite_donnees.html": {
+      "original_sha256": "5a6637447d810b3645927fb553cf0f7f4672e6a94f0e3448dbdb54e71364c13e",
+      "final_sha256": "dd5637598e2221c1f3725c08e9839852ad61a218d5d38171f362b5e59d1b576c"
+    },
+    "rapport_qualite_donnees.pdf": {
+      "original_sha256": "493afdcc6ed6ba0798b25e1999771f77d3620a806565c83df37b45ba58d490a0",
+      "final_sha256": "367b7fc5b2a0ae03ea6e418058b0bd895b2e743189a2197d82326e7e5f7aff39"
+    },
+    "verifier_donnees.py": {
+      "original_sha256": "d8843b35da7a1c1cbe120137b26464dfab88e3428e375ee1737fb33eba5f42eb",
+      "final_sha256": "f15c2e9055f61a8ca5332d595d6e8a144c837421c1f7aefb4ed841fb14d330f7"
+    },
+    "data/journal_nettoyage.json": {
+      "original_sha256": "c4611917bde7eabddec879bf1bd53be22ccab777be51f395d798a1a68e414aaf",
+      "final_sha256": "b41cd559d6fe5e66bb8b34a573f4b066a1880a1db134eef995cbc9fbbf5d0e80"
+    },
+    "data/low_cost_raw.csv": {
+      "original_sha256": "6bd43f6761e630b077baae7cfcb0e42a7970ea739cc0f2880d6a3649728ccc35",
+      "final_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18"
+    },
+    "data/reference_clean.csv": {
+      "original_sha256": "8009cd2f61015e4b7b2e2ceedcf518c52972f7eca485489ef7f023de2c8cad20",
+      "final_sha256": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7"
+    },
+    "data/stations.csv": {
+      "original_sha256": "5e6264c4369d658c10fcbbdf920021ee2c8a2ffe8f8a1d084cc8af6f218b6264",
+      "final_sha256": "b2af09d9512a3095c6f5b19f9fc060d942766538030e2f0f5ec04666982cc318"
+    },
+    "figures/1_valeurs_completees.png": {
+      "original_sha256": "e171e719544c2401e7b811438ea795f3903b46b1d063aaa8b0780b6b670cbc91",
+      "final_sha256": "fad8609e40a2afffa215c69b344f79967e31c6a583104ffe8cdbdb443c05ec47"
+    },
+    "figures/2_exemple_trou_comble.png": {
+      "original_sha256": "61c5e3ab9a93aa5c724ef8b16ce0f7037fac0d5d8a5eb6e5add4c38ad8dab414",
+      "final_sha256": "ac352761781dd3582c195d9b757851506af6386db5a1cf02b15e27b5c8f66938"
+    },
+    "figures/3_bas_cout_vs_reference.png": {
+      "original_sha256": "0f7dde67a673010f009ac24dc0913b31c924baf28e11693858c5f6bf6d5cd8c1",
+      "final_sha256": "ea65462472fed9a3abcc4ca58fb881cd25defca78cd174f212e1e3008c37de91"
+    },
+    "figures/4_panne_simulee.png": {
+      "original_sha256": "26ac925375b86f0697bd147df764783a52ff5845310502ac25d54c17b58aef88",
+      "final_sha256": "c757917eb90fb53b054160a1e39decf6038d7665f24778b4a94fc367e7b45d56"
+    },
+    "figures/5_cycles_pm25.png": {
+      "original_sha256": "425233ed07214c8e1de828e68ce9cd3c4359946d571a9c03d074fd1a567883f2",
+      "final_sha256": "66b7c8d6c12ed60de13fcfd29fed5c011214397f5f45d817dcb53a995dd0f495"
+    }
+  },
+  "fichiers_initiaux_preserves": 11,
+  "fichiers_proteges_verifies": 12,
+  "fichiers_ajoutes": [
+    ".env.example",
+    ".gitignore",
+    "CORRECTION_NETTOYAGE_CAUSAL.md",
+    "entrainer_previsionniste.py",
+    "forecast.csv",
+    "INTEGRATION_RAHIL.md",
+    "MANIFESTE_LIVRAISON.json",
+    "preparer_E4.py",
+    "pytest.ini",
+    "RAPPORT_QUALITE_CAUSAL.md",
+    "RAPPORT_TECHNIQUE_RAHIL.md",
+    "README_RAHIL.md",
+    "requirements-lock.txt",
+    ".audit/archive_files.json",
+    ".audit/cli_hiver.log",
+    ".audit/cli_normal.log",
+    ".audit/cli_rejet.log",
+    ".audit/dashboard_carte_final.png",
+    ".audit/dashboard_cycle.png",
+    ".audit/dashboard_final.png",
+    ".audit/dashboard_initial.png",
+    ".audit/dashboard_previsions.png",
+    ".audit/E4_execution.log",
+    ".audit/entrainement_rahil.log",
+    ".audit/integration_execution.log",
+    ".audit/llm_reel.log",
+    ".audit/notebooks_execution.log",
+    ".audit/protected_hashes.json",
+    ".audit/pytest.log",
+    ".audit/qualite_page1.png",
+    ".audit/qualite_page2.png",
+    ".audit/qualite_page3.png",
+    ".audit/rapport_qualite_extrait.txt",
+    ".audit/shap_final.log",
+    ".audit/shap_notebook_final.log",
+    ".audit/systeme_initial.json",
+    ".audit/verification_donnees.txt",
+    ".streamlit/config.toml",
+    "figures/rahil_e2_comparaison.png",
+    "figures/rahil_e2_erreurs.png",
+    "figures/rahil_e2_serie_24.png",
+    "figures/rahil_e2_serie_48.png",
+    "figures/rahil_e2_stations.png",
+    "figures/rahil_e3_confusion.png",
+    "figures/rahil_eda_correlations.png",
+    "figures/rahil_eda_cycles.png",
+    "figures/rahil_eda_distribution.png",
+    "figures/rahil_eda_pics.png",
+    "figures/rahil_eda_stations.png",
+    "figures/rahil_eda_temps.png",
+    "figures/rahil_shap_bar.png",
+    "figures/rahil_shap_prophet_24_bar.png",
+    "figures/rahil_shap_prophet_24_summary.png",
+    "figures/rahil_shap_prophet_24_waterfall_eleve.png",
+    "figures/rahil_shap_prophet_24_waterfall_faible.png",
+    "figures/rahil_shap_prophet_24_waterfall_typique.png",
+    "figures/rahil_shap_prophet_48_bar.png",
+    "figures/rahil_shap_prophet_48_summary.png",
+    "figures/rahil_shap_prophet_48_waterfall_eleve.png",
+    "figures/rahil_shap_prophet_48_waterfall_faible.png",
+    "figures/rahil_shap_prophet_48_waterfall_typique.png",
+    "figures/rahil_shap_summary.png",
+    "figures/rahil_shap_waterfall_eleve.png",
+    "figures/rahil_shap_waterfall_faible.png",
+    "figures/rahil_shap_waterfall_typique.png",
+    "models/calibrateur_provenance.json",
+    "models/previsionniste.joblib",
+    "models/prophet_rahil.joblib",
+    "models/xgboost_rahil.joblib",
+    "notebooks/01_EDA.ipynb",
+    "notebooks/02_Feature_Engineering.ipynb",
+    "notebooks/03_Forecasting_Models.ipynb",
+    "notebooks/04_Peak_Detection.ipynb",
+    "notebooks/05_SHAP_Explainability.ipynb",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv",
+    "rahil/analysis.py",
+    "rahil/features.py",
+    "rahil/models.py",
+    "rahil/__init__.py",
+    "resultats/audit_nettoyage_causal.json",
+    "resultats/comparaison_correction_causale.json",
+    "resultats/E2_prevision.json",
+    "resultats/E3_detection_pics.json",
+    "resultats/E4_preparation.json",
+    "resultats/E5_boucles_causales.json",
+    "resultats/E5_boucles_rahil.json",
+    "resultats/integration_rahil.json",
+    "resultats/llm_reel_rahil.json",
+    "resultats/SHAP_exemples.json",
+    "resultats/SHAP_importance.csv",
+    "resultats/SHAP_prophet_exemples.json",
+    "resultats/SHAP_prophet_importance_24.csv",
+    "resultats/SHAP_prophet_importance_48.csv",
+    "resultats/tests_interface.xml",
+    "resultats/tests_rahil.xml",
+    "scripts/actualiser_documentation.py",
+    "scripts/auditer_nettoyage.py",
+    "scripts/audit_initial.py",
+    "scripts/comparer_correction.py",
+    "scripts/finaliser_correction.py",
+    "scripts/livrer_rahil.py",
+    "scripts/notebooks_rahil.py",
+    "scripts/preparer_correction.py",
+    "scripts/rapports_causaux.py",
+    "scripts/rapport_rahil.py",
+    "scripts/verifier_integration.py",
+    "scripts/verifier_llm_reel.py",
+    "scripts/verifier_rapports.py",
+    "tests/test_dashboard.py",
+    "tests/test_nettoyage_causal.py",
+    "tests/test_prophet_exact.py",
+    "tests/test_rahil.py",
+    "resultats/historique/E1_calibration_avant_correction.json",
+    "resultats/historique/E2_prevision_avant_correction.json",
+    "resultats/historique/E3_detection_pics_avant_correction.json",
+    "resultats/historique/E4_preparation_avant_correction.json",
+    "resultats/historique/E5_agents_rahil_avant_correction.json",
+    "resultats/historique/E5_boucles_avant_correction.json",
+    "resultats/historique/E5_boucles_rahil_avant_correction.json",
+    "resultats/historique/integration_rahil_avant_correction.json",
+    "outputs/E5_avec_boucles/cycles.csv",
+    "outputs/E5_avec_boucles/journal.jsonl",
+    "outputs/E5_sans_boucles/cycles.csv",
+    "outputs/E5_sans_boucles/journal.jsonl",
+    "outputs/rahil/completion_masquee_appariee.csv",
+    "outputs/rahil/E5_avant_avec_boucles.csv",
+    "outputs/rahil/E5_avant_sans_boucles.csv",
+    "outputs/rahil/erreurs_pics.csv",
+    "outputs/rahil/predictions_test.csv",
+    "outputs/rahil/shap_24.npz",
+    "outputs/rahil/E5_avec_boucles/cycles.csv",
+    "outputs/rahil/E5_avec_boucles/journal.jsonl",
+    "outputs/rahil/E5_avec_boucles/VERSION_RESULTATS.txt",
+    "outputs/rahil/E5_sans_boucles/cycles.csv",
+    "outputs/rahil/E5_sans_boucles/journal.jsonl",
+    "outputs/rahil/E5_sans_boucles/VERSION_RESULTATS.txt",
+    "output/pdf/Correction_Nettoyage_Causal.pdf",
+    "output/pdf/Rapport_Technique_Rahil.pdf",
+    ".audit/correction_20261201/audit_causalite.log",
+    ".audit/correction_20261201/audit_causalite_final.log",
+    ".audit/correction_20261201/autorisation.json",
+    ".audit/correction_20261201/cli_hiver.log",
+    ".audit/correction_20261201/cli_normal.log",
+    ".audit/correction_20261201/cli_rejet.log",
+    ".audit/correction_20261201/comparaison_prevision.log",
+    ".audit/correction_20261201/dashboard_causal.png",
+    ".audit/correction_20261201/E4.log",
+    ".audit/correction_20261201/E5_avant.log",
+    ".audit/correction_20261201/E5_causal.log",
+    ".audit/correction_20261201/E5_causal_final.log",
+    ".audit/correction_20261201/entrainement_calibrateur.log",
+    ".audit/correction_20261201/entrainement_prevision.log",
+    ".audit/correction_20261201/finalisation.log",
+    ".audit/correction_20261201/integration.log",
+    ".audit/correction_20261201/LISEZMOI_AUDIT.md",
+    ".audit/correction_20261201/llm_reel.log",
+    ".audit/correction_20261201/nettoyage.log",
+    ".audit/correction_20261201/notebooks.log",
+    ".audit/correction_20261201/pdf_validation.json",
+    ".audit/correction_20261201/preservation_code.json",
+    ".audit/correction_20261201/protected_hashes_avant.json",
+    ".audit/correction_20261201/rapports_qualite.log",
+    ".audit/correction_20261201/tests_causaux.log",
+    ".audit/correction_20261201/tests_nettoyage.log",
+    ".audit/correction_20261201/test_prophet_exact.log",
+    ".audit/correction_20261201/verification_donnees.log",
+    ".audit/correction_20261201/verification_finale.log",
+    ".audit/correction_20261201/verification_ui.log",
+    ".audit/correction_20261201/verifier_ui.cjs",
+    ".audit/interface_20261202/accueil.png",
+    ".audit/interface_20261202/accueil_mobile.png",
+    ".audit/interface_20261202/app_avant.py",
+    ".audit/interface_20261202/previsions.png",
+    ".audit/interface_20261202/tests_interface.log",
+    ".audit/interface_20261202/verification_ui.cjs",
+    ".audit/interface_20261202/verification_ui.log"
+  ],
+  "notebooks": [
+    {
+      "fichier": "01_EDA.ipynb",
+      "cellules_executees": 5,
+      "erreurs": 0
+    },
+    {
+      "fichier": "02_Feature_Engineering.ipynb",
+      "cellules_executees": 4,
+      "erreurs": 0
+    },
+    {
+      "fichier": "03_Forecasting_Models.ipynb",
+      "cellules_executees": 5,
+      "erreurs": 0
+    },
+    {
+      "fichier": "04_Peak_Detection.ipynb",
+      "cellules_executees": 3,
+      "erreurs": 0
+    },
+    {
+      "fichier": "05_SHAP_Explainability.ipynb",
+      "cellules_executees": 4,
+      "erreurs": 0
+    }
+  ],
+  "tests": {
+    "tests": 36,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "forecast_lignes": 24,
+  "LLM_reel": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
+  "exclusions_archive": [
+    ".env",
+    ".venv",
+    ".tools",
+    ".git",
+    "tmp",
+    "caches"
+  ],
+  "fichiers_sha256": {
+    ".env.example": "d4cfecd33a0dfd993e274db7cf9fce6120f5894b6ef6f544ab204dea5f79dc7f",
+    ".gitignore": "cc9973d9267e2499fd3037cffeee7cf37f63a6700006312dd8342ddc262a49d5",
+    "app.py": "fbe6a2635bef74ce517896d44d53f7b39ebc16ecec70f2e48aa692fdf3bd6885",
+    "CORRECTION_NETTOYAGE_CAUSAL.md": "358839a4fb9aa098c51c4f0396b9e348a6dd5005c8f40780a49c8460fe1090d7",
+    "demo_zineb.py": "7771ddec14681d07af2ee29b010c32e8f9170ee53b0dc56568f591aeb3d5a1e9",
+    "entrainer_calibrateur.py": "1c3e3be3549edc959daf53edaa3a02dbd05486844d2b63b45c911412d93a4b58",
+    "entrainer_previsionniste.py": "b057010328c6ce948cf9978b57fc0b96abd59001bbc94f5c6e4e428f3bed20fd",
+    "forecast.csv": "47081d133aae0a2ecd556e6be62f140f8436349505e451c9227d86b832201c59",
+    "INTEGRATION_RAHIL.md": "841ba41bf4dd594e9129a90cb2aebe1ca931fc04a5951001fa3a92d117b015aa",
+    "INTERFACE_RAHIL.md": "c5701db6fd783c9252887a1c069859519e5b211a1847891181d3dac42f3bc883",
+    "LISEZMOI.md": "beab6d76ec4a6839daecffd884c06fef59ccf00c50a8b73e3ec41153e1d42378",
+    "LISEZMOI_systeme.md": "f0bbf7470de86c1d50dd7726444d606538db21e127ae4fc32d684de41785f3f0",
+    "main.py": "afe18bce17def8f92e94bc30fc9117ce1cb97ffb15718b6e3d7e1d25a72a972d",
+    "nettoyage_donnees.py": "7d0b24d43762efc27f94bfdcce86d1460046aba5f483d804c9d295ccf2593fb5",
+    "preparer_E4.py": "46f3f8108c3a3ed274cef14ff57199f8fe420e75ae71d76fd49b4e6f882de5a4",
+    "pytest.ini": "b49ac0606d9730f7fed151c5b77cac32a17a4d0a6204cedc6d0d23d8247a3aac",
+    "RAPPORT_QUALITE_CAUSAL.md": "c0cbc6adfd8e6f279944846173c49669a16f69789ca3e76c84d851995ae830d5",
+    "rapport_qualite_donnees.html": "dd5637598e2221c1f3725c08e9839852ad61a218d5d38171f362b5e59d1b576c",
+    "rapport_qualite_donnees.pdf": "367b7fc5b2a0ae03ea6e418058b0bd895b2e743189a2197d82326e7e5f7aff39",
+    "RAPPORT_TECHNIQUE_RAHIL.md": "e6a43a0a8c9aa0340ef479194991845dd5f3b065b56c7ec34a02f224df18feb3",
+    "README_RAHIL.md": "c072615aa1226eec683b5db13966da79f9cc2ca5a7d531408b93ad018d60ec7c",
+    "requirements-lock.txt": "b52528a12382167da27e2d4f7f0e44d7b622d2f0e92f9dd299abdbb1df36aea5",
+    "requirements.txt": "6cc9c76c0d7dcfb1e0e990b17e52e19474eecbdf605b58bea46316faf4cc8e4c",
+    "superviseur.py": "387ba8768ec37882b6dadd1fc3cfc8e8e6e96e8b922ca4259d1c90e5617776a5",
+    "verifier_donnees.py": "f15c2e9055f61a8ca5332d595d6e8a144c837421c1f7aefb4ed841fb14d330f7",
+    ".audit/archive_files.json": "651fd6d3bdc616060765814f4221a9175a35b9db76a8a7136a93a2422f219b97",
+    ".audit/cli_hiver.log": "05f3c8ae05987b584c44f1c79b1e48aef48ed9c09e56e66a43c53f35733a8f1a",
+    ".audit/cli_normal.log": "78c3495e48617208f71b9068bc133dd68695c17591409a97604263235073863d",
+    ".audit/cli_rejet.log": "f4d2aeb43d97eddd4ea50cb541457bac2bd08395ad6eb94bff19bd5509c467cd",
+    ".audit/dashboard_carte_final.png": "e72627f38f6ab6e805d4d633339d06fd6440bb0b3c826d5e5ed646e2069abdba",
+    ".audit/dashboard_cycle.png": "58296038973584b08496d55015788dc35b7b695fb6017a47a4f5a110fd7cf360",
+    ".audit/dashboard_final.png": "a7f12dc82e4753e435a462fe6d200ed81fce5a392e1367515b886e2444ae3e57",
+    ".audit/dashboard_initial.png": "b5d8e7899ab722ac9876f802cc9a0e66fc9ea81ffe50996ebeb1d7b8e01b1184",
+    ".audit/dashboard_previsions.png": "35667b5cae7015dd6c341832af1fed840e23b51e4f97dbddcb6a2adfcba97cbc",
+    ".audit/E4_execution.log": "cca29dd7ed95cbecfb6b2bb81540232bc7e641d193153691226ef4718cb081c3",
+    ".audit/entrainement_rahil.log": "160990338d08223460218c826450a21a7f8ed1a5c99e3e183f714852797402b4",
+    ".audit/integration_execution.log": "7db77697c3688b12ea6b4c355c5a0a8d5bdff49138d657687f723481b3dcdd17",
+    ".audit/llm_reel.log": "c7f2aa1c0c44bd506f93061f97abea5c4c781c0921d1f80ca9fecfaa687209d1",
+    ".audit/notebooks_execution.log": "573fc0121e96e34476784ee5843ca37d856691f5d64ac15ece24f7c8f1fc2500",
+    ".audit/protected_hashes.json": "25cdb09e1b0b3026480862cd8d5177ebc2b45894b712be4b109b0bf780eb4638",
+    ".audit/pytest.log": "eb12c23f8e0bcf5df4183b8533617ee91e4f7139937c687460e838c4fc83aaeb",
+    ".audit/qualite_page1.png": "b2d3fa2706cee37791a2c77f837996837bd36e7ada3f6a3cacfff2ae66b4a2d0",
+    ".audit/qualite_page2.png": "74974351ec167b107948ed007d0a1fc63fadd829afdfbd80ccb61b8e0cf001c4",
+    ".audit/qualite_page3.png": "7f08e974204254f8d56d09a0206be6b8dfbd97d75a61ac5d39bb5432c2ddcf6c",
+    ".audit/rapport_qualite_extrait.txt": "728c7296131764a1fa767b51fa7829db821eec338684b4322384cebc9dd942d9",
+    ".audit/shap_final.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".audit/shap_notebook_final.log": "27b5e5cc33e8a275eea57a0f95ed492f9bdec080e94f83c1e524f0e14bb29ca1",
+    ".audit/systeme_initial.json": "eaafdb4dc19ce95fb3c4c5f6b0054d7d9730cab8dd9c9aed240ed291ddfb1224",
+    ".audit/verification_donnees.txt": "80486e1bec930693d3f7fdc1dba37d1e2ae67ca8a8719c867837ddf80e5a684c",
+    ".streamlit/config.toml": "38bda1a6491449a08c95c2a172cc6a74551e5028e19d6401ab603e7887ce672a",
+    "agents/calibrateur.py": "2581ce8dbbc910e169fa2483424ff415a327543988eb5a5597ea4a3b1f90158d",
+    "agents/collecteur.py": "62ae75e26646c5bbe86c6f6177a6b49b3ca4b9c512a34fb039bb43702e9371e7",
+    "agents/critique.py": "d1b3924af2565a9bc2b480967c968f86b630326e5c61398b769fad5c23c848f6",
+    "agents/previsionniste.py": "4a1a392d62d9f03f6dcb4bfa281590b0edfc932593f0d49b989531c77c1ef046",
+    "agents/recommandeur.py": "5b7b67b256fa55b948f70f392d6d5dc4e75748e555ed44f74ff6120bc5726825",
+    "agents/regles.py": "60c58b7692a98d1c50d1448529645bdfb318939bbb39a2c5d707d9d2f74e0764",
+    "agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "data/journal_nettoyage.json": "b41cd559d6fe5e66bb8b34a573f4b066a1880a1db134eef995cbc9fbbf5d0e80",
+    "data/low_cost_calibrated.csv": "278635564b414f809a403e8e8fcf120440af24cf2e2d1ba046283abc7c04c5d0",
+    "data/low_cost_raw.csv": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18",
+    "data/reference_clean.csv": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
+    "data/stations.csv": "b2af09d9512a3095c6f5b19f9fc060d942766538030e2f0f5ec04666982cc318",
+    "figures/1_valeurs_completees.png": "fad8609e40a2afffa215c69b344f79967e31c6a583104ffe8cdbdb443c05ec47",
+    "figures/2_exemple_trou_comble.png": "ac352761781dd3582c195d9b757851506af6386db5a1cf02b15e27b5c8f66938",
+    "figures/3_bas_cout_vs_reference.png": "ea65462472fed9a3abcc4ca58fb881cd25defca78cd174f212e1e3008c37de91",
+    "figures/4_panne_simulee.png": "c757917eb90fb53b054160a1e39decf6038d7665f24778b4a94fc367e7b45d56",
+    "figures/5_cycles_pm25.png": "66b7c8d6c12ed60de13fcfd29fed5c011214397f5f45d817dcb53a995dd0f495",
+    "figures/6_E1_methodes.png": "414e3620cd163936c41200027bb1d58a3b8e673cbbcafac58558e7541332a965",
+    "figures/7_avant_apres.png": "0aff19bdc6bde5ce70915a87113623b0c632e1b651ee4dca5c5dd4665b0d8206",
+    "figures/8_fiabilite.png": "a0a0d93c25554174bb241161ed4e21cbca576bae102733df8263f71300d210b9",
+    "figures/9_E5_boucles.png": "66f12d2a944d0d8685ecac74757e163b4cfd94df740c9c1c37762553a98fc6a4",
+    "figures/rahil_e2_comparaison.png": "f490c218deda4812557b3860d34a66c5d06b8ee1be38ba7b5af439b2640e22ab",
+    "figures/rahil_e2_erreurs.png": "e85ae564103d53b0bf3e3b6b1424f3064db2ca2d804a297d8e08855f3eb171a0",
+    "figures/rahil_e2_serie_24.png": "0d4b1857c2e87022f15df90bf91c4378106e9f0197a087c0be86b4a4be95a649",
+    "figures/rahil_e2_serie_48.png": "f70a4468f00f0b868b05a59a4773d2267931b1e52ff1480b26dccedce3faa1aa",
+    "figures/rahil_e2_stations.png": "cd3ea8966748b3e3fa23d81745871f51de2f23e4288bab73754427e3a0caca80",
+    "figures/rahil_e3_confusion.png": "ea0f9b6a49dbd2cb4c3a77f155abc04cf1f68025f879bbb2f215d353aae4cea0",
+    "figures/rahil_eda_correlations.png": "bc7d74f9aee3a4b99ea5eb732dce5de47a116a3535721bac34e75614a1d3d523",
+    "figures/rahil_eda_cycles.png": "a02ca68703e8b11c614ce72193da19198bc2a1816104b08705da189566a5f162",
+    "figures/rahil_eda_distribution.png": "c3a2b0d970817e6262490e1c9495e3ec75958c3e8457f1d69f8e6a6ad69f6a5d",
+    "figures/rahil_eda_pics.png": "10551f9067e0ffb8162de460788c15d44f55f8be77b519e0edc248b45096eb6b",
+    "figures/rahil_eda_stations.png": "e8306c52fc4b09fecb37fa3c0e1313f2fd9109f6cdd97d8db1e23cfd33f9d78d",
+    "figures/rahil_eda_temps.png": "7b4d148062d073273dc22fe38bb53c8a4d70a205c1ac4d129edc855c6b6b988e",
+    "figures/rahil_shap_bar.png": "0dfe5914e7d7fbe8c77c262367f2a8adb7b2e113c3a3d14593e3263b9f8b0fc5",
+    "figures/rahil_shap_prophet_24_bar.png": "b1f66e4e90f596b28bc737307cbfe801d9a61029933fac2d2c9872faaee6a5d4",
+    "figures/rahil_shap_prophet_24_summary.png": "3ed1b5c29186530287713488c9bd46143cddd6b8c62201e232d5ec5785247c4a",
+    "figures/rahil_shap_prophet_24_waterfall_eleve.png": "cefd47f48837ecbef73a4b5a8c51c5fa2ce1320714557ebfb24ece4d9e52ee70",
+    "figures/rahil_shap_prophet_24_waterfall_faible.png": "7b8b65773de2692c6c2a604f3cd7e67c926dac7da4be465e04deb3f614e9d1f3",
+    "figures/rahil_shap_prophet_24_waterfall_typique.png": "bacd060391ef3e1e3b67fe401188809c4b59631d78dc91ada4b18d12513404f9",
+    "figures/rahil_shap_prophet_48_bar.png": "0373cab0bd84b937ba8a4561cbbbc66fe7c3d027cb4427b6c03d756d70ec7e21",
+    "figures/rahil_shap_prophet_48_summary.png": "a4ed03009081bf665580ad54823282a42440c85938414ddf7674e6389d412aaf",
+    "figures/rahil_shap_prophet_48_waterfall_eleve.png": "272e9ea190dc455ea40154f4e9c215875acc24cf1ca05f92940b5bc52186e36a",
+    "figures/rahil_shap_prophet_48_waterfall_faible.png": "873715c9044aa778f4d3346fef1f0b3b7788eb7879d53cd9070aa139eade3071",
+    "figures/rahil_shap_prophet_48_waterfall_typique.png": "52b1ec4ffe1b3fb1685a87164fe24a42ab954796045faa18493d345bd4561697",
+    "figures/rahil_shap_summary.png": "50167f0d87c0f5f5e9e5d953981b55f381b05eb357d645f3fe0fc87002659882",
+    "figures/rahil_shap_waterfall_eleve.png": "6735d08ae2a005ccf690179f3a51519a798d8098f7396eb8c3aef5b853f449c0",
+    "figures/rahil_shap_waterfall_faible.png": "7eb72d5328d1afff0a41b33738c26ec8c78829d286bad112e4170cc68612f3a3",
+    "figures/rahil_shap_waterfall_typique.png": "2466bee320de78345d0aa40dfd711009aaa3615807d54107beb9e55bb496e287",
+    "logs/journal_demo_zineb.json": "4d80e2c082d9a6d7c28d94f052eeb71a240d17ff5d199886c977142d638d2915",
+    "models/calibrateur.joblib": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152",
+    "models/calibrateur_provenance.json": "a830b2b763f66aea6dc7ae97012228999850563046b73b4e19e04b6ecab5b2a1",
+    "models/previsionniste.joblib": "fba73b9ba338f841f4917c52fdd19976f1053a0572e4c3fba53f824298735b3e",
+    "models/prophet_rahil.joblib": "37c1ab42500e6e366089860dc8ea04ae0106903ad208725eca9922ef0361ad1e",
+    "models/xgboost_rahil.joblib": "65925e88e199d97cfc562927e166c8173dd72b414e37e78edeaa77efcc40cd4f",
+    "notebooks/01_EDA.ipynb": "6c0d1cfcd41d6c3f6b8207dba542569add6b2a46f2a093569b3f9c24c12c9c64",
+    "notebooks/02_Feature_Engineering.ipynb": "17abd31ee5e5af8733f720d911f409ff023c9bff658fb930a3a40cd79fa58778",
+    "notebooks/03_Forecasting_Models.ipynb": "6eb78c1f6de272408fe8d8324b59da09ca40aaaac00ef673e3501561ac62396e",
+    "notebooks/04_Peak_Detection.ipynb": "ee25db94d307c8353911528446fa44554839a83029cde6094b3b0ca483ab327b",
+    "notebooks/05_SHAP_Explainability.ipynb": "2c9cea86071b488c1744fef6e1c62cfa417d959bba27214a0a190277a41303ce",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Aotizhongxin_20130301-20170228.csv": "a94fbcfc71708b6ffdc033360163d91efb7f675e496f6b5860929aa96b96351b",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Changping_20130301-20170228.csv": "a2e21402a6d95fb7043f87959e6e3dcbecb957aac356a6f8028a85b047c772e7",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Dingling_20130301-20170228.csv": "3d8dff81f18a80d9f455876a785642bffe1e9b9924ec1e6b7ce8cca790432eeb",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Dongsi_20130301-20170228.csv": "9c0020214425e5ee2a64d42f97a1f632e1d8f6b53ad50edd85a686cc7999f27e",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Guanyuan_20130301-20170228.csv": "59390fee3b032597b387491f5230e7edb90a8558e30217ebd6d9befbe669fbf9",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Gucheng_20130301-20170228.csv": "10ae48801ea55869fee56a48b885fb1127859c130551888d71673f34216ba951",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Huairou_20130301-20170228.csv": "812dcbe848b3ba2c2d25731064797bff803c46eb0c602156a1fa044df136dc26",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Nongzhanguan_20130301-20170228.csv": "572cf87b65ef543cd55d3a711b28474def224a46b0ec3fc8add8aaf13b67a487",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Shunyi_20130301-20170228.csv": "520b59e4ead3b0cfe7f1ed673e30275de8441e999db6f413d5172d2277b8c15a",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Tiantan_20130301-20170228.csv": "0743e34799cf1ee36195b73321b91baa5625276532e7263c588f68cdef3b4daa",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Wanliu_20130301-20170228.csv": "0b1a6d754a07f0def2f55434ddfa3870dcd0063b7f766a6f66b6c11bb05a377a",
+    "PRSA_Data_20130301-20170228/PRSA_Data_Wanshouxigong_20130301-20170228.csv": "ab1d6a356d6997a45f6d657ad47de1e05a4a08d4a7015b38a329a90665ab74d0",
+    "rahil/analysis.py": "5140a106db88208414bcc2abb0910a108a7c6b5edf2510e6c10820098c0f402e",
+    "rahil/features.py": "510d30b6631971529a9d0cd12df1f3c04822e087b93e0323b8f5c36a92165885",
+    "rahil/models.py": "6bf3588dafc24ea0ba3c029851608d6a57a7dcc51ae19cc62d4890bad5b8b0cf",
+    "rahil/__init__.py": "9c3d5178f8bd05252f7d354cbd4758a73295eca021abcc6f556b30ce650a33e0",
+    "resultats/audit_nettoyage_causal.json": "84fe6eb6890afbd08f9e8ffd3a92f8bfe540130885790166ce6b8d9cebbd6778",
+    "resultats/comparaison_correction_causale.json": "ff4d5edd6717d33a9a6b7b6c315f5b6000dfa5451f3b411e21f3cb3b4adf9d9d",
+    "resultats/E1_calibration.json": "d07f6107cd517eecc39cb16b25fd7e93264018eba4b7edf66d855c4bb52cba28",
+    "resultats/E2_prevision.json": "18a7eed000801f6a13af7fc8d3d4832903d3b809f662aa1c93319e2102b6bfe0",
+    "resultats/E3_detection_pics.json": "6daa28b39fdfafd96fb0f16066607c7e0e408ffc254356c87254552f439ea119",
+    "resultats/E4_preparation.json": "c189a1812d93a20b4e2ca4db22f8e94abfc70321b0ffba648422de1acc79fae4",
+    "resultats/E5_boucles.json": "f5882983ddaa28a52317dc7530fc81e4e875767c935394131ed68c0484aa6850",
+    "resultats/E5_boucles_causales.json": "f5882983ddaa28a52317dc7530fc81e4e875767c935394131ed68c0484aa6850",
+    "resultats/E5_boucles_rahil.json": "133f4f30659b625c6b01b7c9c02a90c25f1d6211e8b938c9ec3642bd7b1f9e35",
+    "resultats/integration_rahil.json": "39b354487d87f600b0f5ff65f59e2e0d0df1b6940689a245202ef28e458223f1",
+    "resultats/llm_reel_rahil.json": "ccba14e0333fd2a3820fe8fa2151642b8f834d269b0137c8dd941a9388206f92",
+    "resultats/SHAP_exemples.json": "678044f97ff109d784abf76f6c72c8fb0d4281de47eef8ca045e37ef4b2c233c",
+    "resultats/SHAP_importance.csv": "3e8ba479b1b1f6f7688363b3665a1678134756d1678a4f276e2af73902bba705",
+    "resultats/SHAP_prophet_exemples.json": "e59c31bd36f28adbb63dbd7c3ca22c878aaac9e89f2949244d31a6af0585f709",
+    "resultats/SHAP_prophet_importance_24.csv": "b2afdec416d326156d89067c9d4b57958e9614e6ab4f0893809b8dd7d32aa753",
+    "resultats/SHAP_prophet_importance_48.csv": "f4a555a585b8984a6d1232acc55377b08c9b038e93fd012cd54c8055f4e0bf95",
+    "resultats/tests_interface.xml": "7b8d8ab8a23d6236847a11562e8dccb0e6880942104dc0bc261976078bde9e36",
+    "resultats/tests_rahil.xml": "5d85e230195d5aa25ba411c9a89ceedfe023a79c27f4f84c4efcf911a9f21547",
+    "scripts/actualiser_documentation.py": "2d7e2f81fed831eaeb6ea0d534ace9f8e1630d616d928760bda7c8ec0f961ce7",
+    "scripts/auditer_nettoyage.py": "286ce4f742ee1e2ff87c5b4a9a29d075f8e97a41f2822c619e765e43f0e09e75",
+    "scripts/audit_initial.py": "07339271aa1ed7403eb8d60aeb284a097ffde9b6c0119d0a13a28adeece96bdc",
+    "scripts/comparer_correction.py": "f09596be0ce0f0bb835612c06f7357580652292308d6d0b159709f7f644e2fd7",
+    "scripts/finaliser_correction.py": "3fe7aa20eca51dedcf6e9345f4f60860d553f402d686fd39125073ab1f36553c",
+    "scripts/livrer_rahil.py": "59cddc04480816229e0814a4a0365fe596047ff7cd0f495e3695328fcce5bf8b",
+    "scripts/notebooks_rahil.py": "cf76021363a67e01851655fe0fd76dfa31260b2ab02e7b462095976a2aa80719",
+    "scripts/preparer_correction.py": "a42b202eca57443b05fa79e60c555e30e0c270d304684e1328555aa0d7a8424a",
+    "scripts/rapports_causaux.py": "2c723daae962290bfc4dd96518691e095d96a7303ed98fd61b3e669c27886d29",
+    "scripts/rapport_rahil.py": "94ca02ea58e1a9ec1331d4a3d4f9d6cc609005469976cf88c078ed1601c658d6",
+    "scripts/verifier_integration.py": "e81bc166c657347bde7df8ca6f845e2e7cd27ad71c18326b01a5a50394156799",
+    "scripts/verifier_llm_reel.py": "e98a6ccb4f222bf8ba580026291a666bfc60232b6940d372cfd2a979a703574c",
+    "scripts/verifier_rapports.py": "0c3e17d0b8014303d959d372b8cd356e2bff81e46f59b6a16f11758ff9cbd49a",
+    "tests/test_dashboard.py": "72d2dbdf0caff46e0e6aabc8ac3934606738c11c0180ae968b95028a02d752c7",
+    "tests/test_nettoyage_causal.py": "53aad6409c909a5c392304fbf76d1d64fac610be5e3d72393b6dbf263c1cf8c6",
+    "tests/test_prophet_exact.py": "5c20ab7e5dace44c1e49efb9d0bc2f9fb93a25cc12e4da77dd5b5434fa8d8308",
+    "tests/test_rahil.py": "aed7ff07ced7800c4dd9bdb72ed2505a827ad84457f01aacda023c0ead4e827e",
+    "resultats/historique/E1_calibration_avant_correction.json": "45cde634ca59a5f02e4080d8cf828e741fd635e6c6992ba62b6870e5801b088d",
+    "resultats/historique/E2_prevision_avant_correction.json": "714b56a9d3b1885074277094392416936be7478cdc03dcf6018668cb58f7a3ab",
+    "resultats/historique/E3_detection_pics_avant_correction.json": "913e19937aae1abe288af598e8aee545b104e7551ab842445354bd4f1cbc9880",
+    "resultats/historique/E4_preparation_avant_correction.json": "107cf3d844356deef9ec97883ccf46c79606994de83a2f81a0edce1774bb11e9",
+    "resultats/historique/E5_agents_rahil_avant_correction.json": "c5a74b48be92e03f1ea4285df3040501f913163e69f2255f0fa07e6352805ecc",
+    "resultats/historique/E5_boucles_avant_correction.json": "6c124012c41c0628706cdce598209f4cce2724267c6e2f0e9ea29a9fa5d9a4df",
+    "resultats/historique/E5_boucles_rahil_avant_correction.json": "6b0951b815f534733de71f42cbabff413cd55c68c76cb03f485435bca1ee4402",
+    "resultats/historique/integration_rahil_avant_correction.json": "5b0b8557e6b57db11cf733d84082ab281540697425b90cad329485431bb2cb90",
+    "outputs/E5_avec_boucles/cycles.csv": "80122902094eb5fe8c002332df073633b4b6ffa0d226d32c55d9fdcede143ced",
+    "outputs/E5_avec_boucles/journal.jsonl": "15c9d743e86a810bdcfd1d291a9f9c983e498d97b795e58190d57bc65facc41d",
+    "outputs/E5_sans_boucles/cycles.csv": "ef6b57d64974e55c83aff8d47ff11512fe5660651e7a2817a07e72d8b3ad48d8",
+    "outputs/E5_sans_boucles/journal.jsonl": "b9b6d2d4c01d6c18f225347c0fe91568b980259f65317b1b7a888083344377d4",
+    "outputs/rahil/completion_masquee_appariee.csv": "b5d5fdcac3aa61413e914000c1b478ef80faf2ee027193d275d943101cd674f2",
+    "outputs/rahil/E5_avant_avec_boucles.csv": "bf69de5b9044eaa476db2eeda98b952d3dedbfb0cfac95173be2fbe202074d2a",
+    "outputs/rahil/E5_avant_sans_boucles.csv": "1c036b54a8285f776e851efb475ddde47ddad00954fffdb5027795fb4a4068b5",
+    "outputs/rahil/erreurs_pics.csv": "9f26cc10bc638399b1c4c03ec099e3c6f5b5d7ac61c9cb22173b475fc7654584",
+    "outputs/rahil/predictions_test.csv": "8febdd2c97a9288775d360bd74cfcab90bb77f4e0074ffbecf69cceb8f1cf205",
+    "outputs/rahil/shap_24.npz": "f4f94bbaf12579c2ff66c0c849fd36f6adc029d29fbec20069cf45cb8c24c172",
+    "outputs/rahil/E5_avec_boucles/cycles.csv": "fde76d43a0f492f896ee55833ca99708650d4c67439b4137a4b4f592476d6771",
+    "outputs/rahil/E5_avec_boucles/journal.jsonl": "2211123165eb2f604265d9b27ab2deeec27c2b58b0968bcc0d53757f4da437e9",
+    "outputs/rahil/E5_avec_boucles/VERSION_RESULTATS.txt": "52eeb9a981a4ce3bafd746e09f06b65d7adb1ad29cf66bb90e0c7056d66e33f3",
+    "outputs/rahil/E5_sans_boucles/cycles.csv": "afad1595971881ed40507eafe6bdde72115b7e9ef87eace25188ac0fe30863f7",
+    "outputs/rahil/E5_sans_boucles/journal.jsonl": "e40641ee9e92c55a5ce17ded0ec438d876cc6d81a1f2b138a4698e521eda85b2",
+    "outputs/rahil/E5_sans_boucles/VERSION_RESULTATS.txt": "51183865e408bf668c47f4627b384f583839c69c154adc7e568611ddbb517c38",
+    "output/pdf/Correction_Nettoyage_Causal.pdf": "ff2134da9d9453ac9e2210f8aaad139f94ccdbe30c99a49d8c8254d6ab062f2e",
+    "output/pdf/Rapport_Technique_Rahil.pdf": "5f269155c81ceac088685458ba037b533861521d0c8fb7c1a0d613472d8b163e",
+    ".audit/correction_20261201/audit_causalite.log": "f9d9dc506a4db828154731fb59b959a9feca9091be3c693239571e97ac8aed1f",
+    ".audit/correction_20261201/audit_causalite_final.log": "ff0020cb92e71162942960115f91365a1e2928b84f0d943fbd68b676d28d649d",
+    ".audit/correction_20261201/autorisation.json": "fcd255daafcbb1f7fcef52e9cd50918a6f7fdc6e9765ec998797b7f6736b3f39",
+    ".audit/correction_20261201/cli_hiver.log": "05f3c8ae05987b584c44f1c79b1e48aef48ed9c09e56e66a43c53f35733a8f1a",
+    ".audit/correction_20261201/cli_normal.log": "78c3495e48617208f71b9068bc133dd68695c17591409a97604263235073863d",
+    ".audit/correction_20261201/cli_rejet.log": "e74be7b207ce6391b15dcc41b4ea5ec5e9c7874e53f7a0f461a223c74eeeb6db",
+    ".audit/correction_20261201/comparaison_prevision.log": "36a8a8d138222e04e73a3e5a454ed916782b2347910118eb256af1fd6af4fc8a",
+    ".audit/correction_20261201/dashboard_causal.png": "39b96b13675deaebb8f1025a69c7612be9433d545d447d3c567d385c13d8ef6c",
+    ".audit/correction_20261201/E4.log": "2e89a807ac148cccf0524a52bedb9ebbbeb93006112e20b90efcace8dd122132",
+    ".audit/correction_20261201/E5_avant.log": "6687cc618744924b749768290a519bf856dc4b01842390392be4f83579e9cfa5",
+    ".audit/correction_20261201/E5_causal.log": "b35e8c6d54341159d1b2e7a67b8efc66cf9a28808ce295688fff5952cf17a192",
+    ".audit/correction_20261201/E5_causal_final.log": "fcc534e156f4c30cd4866b61687eea9a3da1f42473a66f969bc1fac21335fafe",
+    ".audit/correction_20261201/entrainement_calibrateur.log": "51ba4e99f74852b570cec13dee7c9e19d19e7db98eafec12ad304cd8aa53b668",
+    ".audit/correction_20261201/entrainement_prevision.log": "9b59c74b7cc6596d40531281254ebc401429558a75d95cfa82e9ac81733c1d7e",
+    ".audit/correction_20261201/finalisation.log": "13bcc9dd4d71d1fc30d86321f887dc2fc0f35c738cc5767079d9603e928eba67",
+    ".audit/correction_20261201/integration.log": "48763654f53e85323fb1a265a14941cef66ca7b02b7de729a62648c8e47e59c0",
+    ".audit/correction_20261201/LISEZMOI_AUDIT.md": "81bfdee54c229e65567838492f24fc9e86ce74a7e3d1a6d4baa49275a0d254bd",
+    ".audit/correction_20261201/llm_reel.log": "3fe4cf1db4178b3f5124010c7e3f423f2f09d7678a5bea4d747cba06b6a87c01",
+    ".audit/correction_20261201/nettoyage.log": "371542c47820aa3a67c9bfda6fab2edc6939523da257bcd52c2034eb4c7d10fb",
+    ".audit/correction_20261201/notebooks.log": "573fc0121e96e34476784ee5843ca37d856691f5d64ac15ece24f7c8f1fc2500",
+    ".audit/correction_20261201/pdf_validation.json": "27bb6c47c08e1d2abc9dde40c32fb116472480f1222643784b8d4b02eb090bf8",
+    ".audit/correction_20261201/preservation_code.json": "0e9c61ed4725200b16bbc3aee2601f7d007642039d6ba1b3439983b2be5da780",
+    ".audit/correction_20261201/protected_hashes_avant.json": "e74f43dd5cb15b3abacbfa1653cb26a46b6f0f0daece01375e381ac73a3947d6",
+    ".audit/correction_20261201/rapports_qualite.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    ".audit/correction_20261201/tests_causaux.log": "961468decd2fd6a6f2cbdd15efd8bfcb23cb3efb357dbbbbe481c67c9f01e2c3",
+    ".audit/correction_20261201/tests_nettoyage.log": "9576ae8f34cf0dbc1df30a0804bf6f0b6f31b64bec39f08e863e118e8f1865e3",
+    ".audit/correction_20261201/test_prophet_exact.log": "f8b41126a94b9f4a7808d5e8d163c24ee8aa2809197ef684fac0805bb30aa2d7",
+    ".audit/correction_20261201/verification_donnees.log": "35656a769aa25d9ec72dc9408799ccfbb2ec4f4e14bd70ef5289059f8766f36c",
+    ".audit/correction_20261201/verification_finale.log": "35656a769aa25d9ec72dc9408799ccfbb2ec4f4e14bd70ef5289059f8766f36c",
+    ".audit/correction_20261201/verification_ui.log": "97dda1df83db6f2d607b45531ddd9514b8a0dccd4daacfbb8aee84b161e1d14a",
+    ".audit/correction_20261201/verifier_ui.cjs": "7a01e9aa0fad27ceaea695015eced8a6b43eb247e18c941a9277abea14705ac4",
+    ".audit/interface_20261202/accueil.png": "536f98508679a2c64bbc07af354cba514e967d41031059af8e31c68b15e07bad",
+    ".audit/interface_20261202/accueil_mobile.png": "543ad8e92a02c0a09415cd47dd3e05e48d00ad85aa5282354b11319f3c0a54ee",
+    ".audit/interface_20261202/app_avant.py": "9c49580f17db1e59db2c19442f09509643e264ce19421e14305a9c279e1b1479",
+    ".audit/interface_20261202/previsions.png": "a9e73459af0117505fe77faec625ecf6c3859c3c81bdc7f915e70af1f7afb0d6",
+    ".audit/interface_20261202/tests_interface.log": "ee2ffd5c815bea94671b5d9a6f91d1db8710b11354bb16cbc853aeb39feb15b2",
+    ".audit/interface_20261202/verification_ui.cjs": "9a56e87d471a1ee557572cb349fbf5ebceb7440200c3f9536a04a35acb6f6c6c",
+    ".audit/interface_20261202/verification_ui.log": "6f9f295d004076d20677990c40c0b782748688b26d8ba7b8616d0211092953f5"
+  },
+  "correction_autorisee": {
+    "date": "2026-12-01",
+    "demande": "Correction causale autorisée par l’utilisatrice; régénération des données, modèles, expériences et rapports; code des agents et Superviseur inchangés",
+    "fichiers_proteges": [
+      "INTERFACE_RAHIL.md",
+      "agents/__init__.py",
+      "agents/calibrateur.py",
+      "agents/collecteur.py",
+      "agents/critique.py",
+      "agents/previsionniste.py",
+      "agents/recommandeur.py",
+      "agents/regles.py",
+      "demo_zineb.py",
+      "entrainer_calibrateur.py",
+      "main.py",
+      "superviseur.py"
+    ],
+    "sauvegarde": "livrables/projet31_rahil_avant_correction_20261201.zip"
+  },
+  "nettoyage_causal": {
+    "version": "causal_v2_2026-12-01",
+    "source": "12 CSV UCI originaux, dossier PRSA_Data_20130301-20170228",
+    "recherche_interdits": {
+      "center=True": false,
+      "interpolate": false,
+      "bfill": false
+    },
+    "comparaison_prefixes": [
+      {
+        "coupure": "2013-03-04 12:00:00",
+        "lignes_comparees": 1020,
+        "identique": true
+      },
+      {
+        "coupure": "2016-03-01 00:00:00",
+        "lignes_comparees": 315660,
+        "identique": true
+      }
+    ],
+    "perturbation_future_identique": true,
+    "simulation_inchangee": true,
+    "graine_simulation": 42,
+    "protocole_completion": "24 trous par station et par durée, 12 stations, graine 42; observations test réellement mesurées, acceptées par les deux filtres; entrée commune préparée uniquement par le filtre causal; mêmes trous pour les deux méthodes, masquage avant estimation des paramètres de complétion.",
+    "limite_completion": "Test de la complétion uniquement. Les anciens chiffres 7.4 et 12.9 proviennent d’un protocole initial non fourni et restent indicatifs; la comparaison appariée exécutée ici est celle à retenir.",
+    "anciens_chiffres_rapport": {
+      "2h": {
+        "MAE": 7.4,
+        "R2": 0.98
+      },
+      "24h": {
+        "MAE": 12.9,
+        "R2": 0.89
+      }
+    },
+    "completion": {
+      "2": {
+        "heures_cachees": 576,
+        "trous": 288,
+        "methodes": {
+          "ancienne": {
+            "n": 576,
+            "MAE": 9.551103047254465,
+            "RMSE": 17.601716525732858,
+            "R2": 0.9455169355833091,
+            "biais": 0.2741550271384277,
+            "temps_s": 2.0405928001273423,
+            "par_station": {
+              "Aotizhongxin": {
+                "n": 48,
+                "MAE": 10.151294703103913,
+                "RMSE": 18.34837971296554,
+                "R2": 0.9683591035797722,
+                "biais": 1.5987517950448111
+              },
+              "Changping": {
+                "n": 48,
+                "MAE": 5.888888888888889,
+                "RMSE": 7.668176179896099,
+                "R2": 0.9471728523113957,
+                "biais": 1.2499999999999998
+              },
+              "Dingling": {
+                "n": 48,
+                "MAE": 6.374999999999999,
+                "RMSE": 9.08855609279339,
+                "R2": 0.9804516997322134,
+                "biais": -1.5416666666666663
+              },
+              "Dongsi": {
+                "n": 48,
+                "MAE": 15.413194444444448,
+                "RMSE": 25.434203876902696,
+                "R2": 0.8415590482722589,
+                "biais": 6.635416666666668
+              },
+              "Guanyuan": {
+                "n": 48,
+                "MAE": 8.15625,
+                "RMSE": 13.183116482273268,
+                "R2": 0.9807318644409092,
+                "biais": -1.8229166666666676
+              },
+              "Gucheng": {
+                "n": 48,
+                "MAE": 9.0,
+                "RMSE": 13.865424623862047,
+                "R2": 0.9451261935013271,
+                "biais": -0.1666666666666674
+              },
+              "Huairou": {
+                "n": 48,
+                "MAE": 4.069444444444445,
+                "RMSE": 5.189911866803249,
+                "R2": 0.9914662759165642,
+                "biais": -0.2916666666666667
+              },
+              "Nongzhanguan": {
+                "n": 48,
+                "MAE": 10.4375,
+                "RMSE": 15.553149615526848,
+                "R2": 0.9283588730221592,
+                "biais": 2.2708333333333344
+              },
+              "Shunyi": {
+                "n": 48,
+                "MAE": 10.555555555555555,
+                "RMSE": 19.705117778553536,
+                "R2": 0.9472685754663048,
+                "biais": -1.2500000000000002
+              },
+              "Tiantan": {
+                "n": 48,
+                "MAE": 12.573052975060767,
+                "RMSE": 18.979835117019686,
+                "R2": 0.9453403784288855,
+                "biais": 6.503608530616321
+              },
+              "Wanliu": {
+                "n": 48,
+                "MAE": 7.930555555555557,
+                "RMSE": 17.96717686350431,
+                "R2": 0.922450169915513,
+                "biais": -4.416666666666667
+              },
+              "Wanshouxigong": {
+                "n": 48,
+                "MAE": 14.0625,
+                "RMSE": 29.776754231994342,
+                "R2": 0.8730937326705323,
+                "biais": -5.479166666666669
+              }
+            }
+          },
+          "causale": {
+            "n": 576,
+            "MAE": 14.954185593997023,
+            "RMSE": 25.376696409047472,
+            "R2": 0.8867543184323842,
+            "biais": -1.6493092877777742,
+            "temps_s": 1.741078699938953,
+            "par_station": {
+              "Aotizhongxin": {
+                "n": 48,
+                "MAE": 12.731719548082182,
+                "RMSE": 23.78518335720957,
+                "R2": 0.9468300382143029,
+                "biais": 4.975755273190444
+              },
+              "Changping": {
+                "n": 48,
+                "MAE": 18.599179654590074,
+                "RMSE": 27.44145378353392,
+                "R2": 0.3234697369599149,
+                "biais": 11.663773996354132
+              },
+              "Dingling": {
+                "n": 48,
+                "MAE": 18.896169855724803,
+                "RMSE": 24.710548046750098,
+                "R2": 0.855494634573379,
+                "biais": -2.5036243452208566
+              },
+              "Dongsi": {
+                "n": 48,
+                "MAE": 15.749251247505901,
+                "RMSE": 28.905548196059044,
+                "R2": 0.7953585678447834,
+                "biais": -0.35327623880903164
+              },
+              "Guanyuan": {
+                "n": 48,
+                "MAE": 12.983685296159114,
+                "RMSE": 23.088151341764725,
+                "R2": 0.9409007682515645,
+                "biais": -7.57724533446648
+              },
+              "Gucheng": {
+                "n": 48,
+                "MAE": 18.30334087015478,
+                "RMSE": 29.49763431433483,
+                "R2": 0.751644882308965,
+                "biais": -2.975178306449586
+              },
+              "Huairou": {
+                "n": 48,
+                "MAE": 8.811937840433655,
+                "RMSE": 15.75627153456395,
+                "R2": 0.9213451432683302,
+                "biais": -0.42316447451916944
+              },
+              "Nongzhanguan": {
+                "n": 48,
+                "MAE": 10.274184257983725,
+                "RMSE": 15.877707782985093,
+                "R2": 0.9253377077748615,
+                "biais": -1.7835047429327842
+              },
+              "Shunyi": {
+                "n": 48,
+                "MAE": 24.690394580540858,
+                "RMSE": 38.30308224434396,
+                "R2": 0.8007589233519431,
+                "biais": -10.271790683549247
+              },
+              "Tiantan": {
+                "n": 48,
+                "MAE": 10.192351491852687,
+                "RMSE": 14.53983082319585,
+                "R2": 0.9679225042019189,
+                "biais": 2.154610454500769
+              },
+              "Wanliu": {
+                "n": 48,
+                "MAE": 10.927549149513387,
+                "RMSE": 25.854402661374195,
+                "R2": 0.8394204703756665,
+                "biais": -6.547543289490744
+              },
+              "Wanshouxigong": {
+                "n": 48,
+                "MAE": 17.290463335423123,
+                "RMSE": 26.68881089281369,
+                "R2": 0.8980500994379231,
+                "biais": -6.150523761940733
+              }
+            }
+          }
+        }
+      },
+      "24": {
+        "heures_cachees": 6912,
+        "trous": 288,
+        "methodes": {
+          "ancienne": {
+            "n": 6912,
+            "MAE": 14.122259305197515,
+            "RMSE": 26.993331571947156,
+            "R2": 0.9143020178563602,
+            "biais": -1.7951755971851897,
+            "temps_s": 2.535840200027451,
+            "par_station": {
+              "Aotizhongxin": {
+                "n": 576,
+                "MAE": 8.285384796525365,
+                "RMSE": 14.494916971805022,
+                "R2": 0.9557236701765746,
+                "biais": -0.8237253456164031
+              },
+              "Changping": {
+                "n": 576,
+                "MAE": 19.66596640095969,
+                "RMSE": 40.34339018632727,
+                "R2": 0.8398681453803343,
+                "biais": 3.7929556985561246
+              },
+              "Dingling": {
+                "n": 576,
+                "MAE": 17.006184062132963,
+                "RMSE": 27.747513943695743,
+                "R2": 0.885342164312335,
+                "biais": -1.04613876889137
+              },
+              "Dongsi": {
+                "n": 576,
+                "MAE": 9.377349984896163,
+                "RMSE": 17.002552879744425,
+                "R2": 0.9528415681529012,
+                "biais": -3.5077756558820465
+              },
+              "Guanyuan": {
+                "n": 576,
+                "MAE": 9.486057823382927,
+                "RMSE": 14.696109935639283,
+                "R2": 0.9793853855217897,
+                "biais": -4.6018907291755795
+              },
+              "Gucheng": {
+                "n": 576,
+                "MAE": 19.958705371166943,
+                "RMSE": 32.84537031596155,
+                "R2": 0.9284482560914983,
+                "biais": -3.1770789719727475
+              },
+              "Huairou": {
+                "n": 576,
+                "MAE": 19.336590150668865,
+                "RMSE": 32.65595843460682,
+                "R2": 0.8876983380223922,
+                "biais": -0.8377631107809737
+              },
+              "Nongzhanguan": {
+                "n": 576,
+                "MAE": 9.627226679534926,
+                "RMSE": 17.953340238035953,
+                "R2": 0.9402210434082064,
+                "biais": -1.7644980351050572
+              },
+              "Shunyi": {
+                "n": 576,
+                "MAE": 18.503843444182266,
+                "RMSE": 31.111069095542348,
+                "R2": 0.8576977175683642,
+                "biais": 4.676535224870712
+              },
+              "Tiantan": {
+                "n": 576,
+                "MAE": 13.854297088418809,
+                "RMSE": 28.696651030788257,
+                "R2": 0.895252004445001,
+                "biais": -7.883153681370461
+              },
+              "Wanliu": {
+                "n": 576,
+                "MAE": 9.130021212539853,
+                "RMSE": 13.805672089115689,
+                "R2": 0.9441189595792809,
+                "biais": 2.947848627771997
+              },
+              "Wanshouxigong": {
+                "n": 576,
+                "MAE": 15.235484647961364,
+                "RMSE": 34.372303968543505,
+                "R2": 0.9071539677767079,
+                "biais": -9.317422418626474
+              }
+            }
+          },
+          "causale": {
+            "n": 6912,
+            "MAE": 14.241245301907645,
+            "RMSE": 27.673029832295335,
+            "R2": 0.9099318920061126,
+            "biais": -2.1038802460801747,
+            "temps_s": 1.6501173998694867,
+            "par_station": {
+              "Aotizhongxin": {
+                "n": 576,
+                "MAE": 8.348581892417466,
+                "RMSE": 14.66508782423397,
+                "R2": 0.9546779561935743,
+                "biais": -0.9682366400158169
+              },
+              "Changping": {
+                "n": 576,
+                "MAE": 19.338666475235573,
+                "RMSE": 40.57952143250246,
+                "R2": 0.8379881451092553,
+                "biais": 3.545266463168579
+              },
+              "Dingling": {
+                "n": 576,
+                "MAE": 16.79466322397972,
+                "RMSE": 27.743723437200373,
+                "R2": 0.8853734883139242,
+                "biais": -0.9012050724372078
+              },
+              "Dongsi": {
+                "n": 576,
+                "MAE": 9.466305334617825,
+                "RMSE": 17.028181446054028,
+                "R2": 0.9526992937671861,
+                "biais": -3.98228791802614
+              },
+              "Guanyuan": {
+                "n": 576,
+                "MAE": 9.795186111446473,
+                "RMSE": 14.711357981761143,
+                "R2": 0.9793425856703111,
+                "biais": -4.59600872378344
+              },
+              "Gucheng": {
+                "n": 576,
+                "MAE": 20.187926448287044,
+                "RMSE": 33.385106191220274,
+                "R2": 0.9260773679567391,
+                "biais": -3.728849719726073
+              },
+              "Huairou": {
+                "n": 576,
+                "MAE": 21.092632956240095,
+                "RMSE": 39.437583095380425,
+                "R2": 0.8362120686988419,
+                "biais": -2.8627890199677166
+              },
+              "Nongzhanguan": {
+                "n": 576,
+                "MAE": 9.693280499729498,
+                "RMSE": 18.07892576130045,
+                "R2": 0.9393817980226835,
+                "biais": -1.7746247295171929
+              },
+              "Shunyi": {
+                "n": 576,
+                "MAE": 18.61224946182113,
+                "RMSE": 31.261729686475324,
+                "R2": 0.8563161348450079,
+                "biais": 3.511785532159053
+              },
+              "Tiantan": {
+                "n": 576,
+                "MAE": 13.906310463203647,
+                "RMSE": 28.85589141205061,
+                "R2": 0.8940862662916251,
+                "biais": -8.183625104211284
+              },
+              "Wanliu": {
+                "n": 576,
+                "MAE": 9.121829015597859,
+                "RMSE": 13.67846824081037,
+                "R2": 0.9451439782668419,
+                "biais": 2.6913041874754295
+              },
+              "Wanshouxigong": {
+                "n": 576,
+                "MAE": 14.537311740315399,
+                "RMSE": 32.52544934882331,
+                "R2": 0.916863321073369,
+                "biais": -7.997292208080286
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

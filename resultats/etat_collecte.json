@@ -1,0 +1,13 @@
+{
+  "OpenAQ": {
+    "statut": "clé personnelle absente",
+    "tests_client": "réponses contrôlées, pas de collecte authentifiée",
+    "mesures_reelles_collectees": false
+  },
+  "OpenMeteo": {
+    "statut": "requête HTTPS réelle réussie",
+    "fichier": "data/actuelles/meteo.csv",
+    "lignes": 95,
+    "nature": "données de modèle météorologique, pas mesures instrumentales"
+  }
+}

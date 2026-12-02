@@ -1,0 +1,25 @@
+{
+  "version": "Agents réels de Rahil; Recommandeur en secours déterministe pour isoler le test des boucles",
+  "periode": "2016-12-01 au 2016-12-07 18:00 (évaluation partielle)",
+  "comparable_E5_initiale": false,
+  "resultats": {
+    "sans_boucles": {
+      "cycles": 28,
+      "conseils_faux_publies": 3,
+      "erreurs_injectees": 3,
+      "redactions_par_cycle": 1.0,
+      "rejets": 0,
+      "duree_s": 116.26461911201477,
+      "validation_humaine": "accord automatique explicite pour cette expérience, sans opérateur réel"
+    },
+    "avec_boucles": {
+      "cycles": 28,
+      "conseils_faux_publies": 0,
+      "erreurs_injectees": 3,
+      "redactions_par_cycle": 1.1071428571428572,
+      "rejets": 3,
+      "duree_s": 92.2137541770935,
+      "validation_humaine": "accord automatique explicite pour cette expérience, sans opérateur réel"
+    }
+  }
+}

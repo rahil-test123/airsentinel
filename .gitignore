@@ -1,0 +1,17 @@
+.venv/
+tmp/
+__pycache__/
+.pytest_cache/
+.env
+.tools/
+*.pyc
+.ipynb_checkpoints/
+PRSA_Data_20130301-20170228/
+runtime/
+.audit/*
+!.audit/protected_hashes.json
+livrables/
+data/actuelles/
+*.webm
+*.mp4
+!output/video/AirSentinel_demo_3min.mp4

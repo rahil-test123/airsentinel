@@ -1,0 +1,199 @@
+{
+  "statut": "expérience hors ligne exécutée; proposition d’extension en attente de validation avec Zineb",
+  "hypothese": "Remplacer uniquement la série PM2.5 des quatre stations voisines par le capteur brut ou calibré, conserver météo et coordonnées officielles; toutes les variables PM2.5 historiques sont recalculées.",
+  "stations": [
+    "Changping",
+    "Dongsi",
+    "Guanyuan",
+    "Wanliu"
+  ],
+  "n_origines_communes": 34659,
+  "resultats": {
+    "brut": {
+      "24": {
+        "modele": "Prophet",
+        "n": 34659,
+        "MAE": 56.31820507316301,
+        "RMSE": 78.65596804644188,
+        "R2": 0.10179980338617167,
+        "biais": 18.044191499520384,
+        "par_station": {
+          "Changping": {
+            "n": 8686,
+            "MAE": 49.52918062045615,
+            "RMSE": 69.85346717326,
+            "R2": 0.05369420472421016,
+            "biais": 18.592476292997997
+          },
+          "Dongsi": {
+            "n": 8549,
+            "MAE": 60.91891851249251,
+            "RMSE": 84.79123034977565,
+            "R2": 0.11809520427131004,
+            "biais": 15.236452941730665
+          },
+          "Guanyuan": {
+            "n": 8712,
+            "MAE": 59.50569223664404,
+            "RMSE": 83.33412581680193,
+            "R2": 0.05629940906677522,
+            "biais": 20.040315776745395
+          },
+          "Wanliu": {
+            "n": 8712,
+            "MAE": 55.38484637655338,
+            "RMSE": 75.81734490120994,
+            "R2": 0.13436007641034953,
+            "biais": 18.256624983360318
+          }
+        }
+      },
+      "48": {
+        "modele": "Prophet",
+        "n": 34659,
+        "MAE": 59.88324846640609,
+        "RMSE": 82.44226256034987,
+        "R2": 0.011676799966438112,
+        "biais": 5.982718993350134,
+        "par_station": {
+          "Changping": {
+            "n": 8686,
+            "MAE": 52.90183442683672,
+            "RMSE": 72.74056556163721,
+            "R2": -0.03168110188081941,
+            "biais": 7.418819996580737
+          },
+          "Dongsi": {
+            "n": 8549,
+            "MAE": 64.96621850373081,
+            "RMSE": 89.9844150274526,
+            "R2": 0.006515117975956608,
+            "biais": 2.2451891172786422
+          },
+          "Guanyuan": {
+            "n": 8712,
+            "MAE": 61.749231959132224,
+            "RMSE": 85.61060329211382,
+            "R2": 0.0034375093816538804,
+            "biais": 1.9567701619101303
+          },
+          "Wanliu": {
+            "n": 8712,
+            "MAE": 59.98997520079319,
+            "RMSE": 80.5554767169808,
+            "R2": 0.021550553983280984,
+            "biais": 12.244454050280742
+          }
+        }
+      }
+    },
+    "calibre": {
+      "24": {
+        "modele": "Prophet",
+        "n": 34659,
+        "MAE": 52.57407909543341,
+        "RMSE": 73.57578695395925,
+        "R2": 0.21407769089784012,
+        "biais": 5.17910582816939,
+        "par_station": {
+          "Changping": {
+            "n": 8686,
+            "MAE": 46.06906402796261,
+            "RMSE": 64.9288554927161,
+            "R2": 0.1824184909782447,
+            "biais": 7.013724707198092
+          },
+          "Dongsi": {
+            "n": 8549,
+            "MAE": 57.46941885029346,
+            "RMSE": 80.35214773493408,
+            "R2": 0.2080189154037133,
+            "biais": 2.0528721498281897
+          },
+          "Guanyuan": {
+            "n": 8712,
+            "MAE": 54.44173322226897,
+            "RMSE": 76.0891162281659,
+            "R2": 0.21325582038148727,
+            "biais": 3.4123738753687745
+          },
+          "Wanliu": {
+            "n": 8712,
+            "MAE": 52.388277736246216,
+            "RMSE": 72.16473952014614,
+            "R2": 0.21575775700194488,
+            "biais": 8.18443651064122
+          }
+        }
+      },
+      "48": {
+        "modele": "Prophet",
+        "n": 34659,
+        "MAE": 59.154234561434265,
+        "RMSE": 81.76341341767206,
+        "R2": 0.027885964280368825,
+        "biais": 5.44744617060818,
+        "par_station": {
+          "Changping": {
+            "n": 8686,
+            "MAE": 52.643781230659435,
+            "RMSE": 72.41819621317923,
+            "R2": -0.022557021031547553,
+            "biais": 7.712117617263848
+          },
+          "Dongsi": {
+            "n": 8549,
+            "MAE": 64.0724387881655,
+            "RMSE": 89.32125586529098,
+            "R2": 0.021104552749324546,
+            "biais": 1.500012221019104
+          },
+          "Guanyuan": {
+            "n": 8712,
+            "MAE": 60.87343709864438,
+            "RMSE": 84.47476173335268,
+            "R2": 0.029705939757838196,
+            "biais": 2.1293819310460496
+          },
+          "Wanliu": {
+            "n": 8712,
+            "MAE": 59.09987014368979,
+            "RMSE": 80.01404956408744,
+            "R2": 0.034659005910322116,
+            "biais": 10.381175773965747
+          }
+        }
+      }
+    }
+  },
+  "limites": [
+    "Transfert d’un modèle entraîné sur référence vers un capteur simulé : décalage de distribution.",
+    "Évaluation sur la station voisine, pas une vérité au point exact du capteur.",
+    "Pas de fiabilité comme entrée : cette colonne est calculée avec la référence.",
+    "Calibrateur initial entraîné sur split=train, puis réentraîné sur tout train selon son code; aucun réentraînement exécuté ici.",
+    "Le modèle de calibration a été régénéré avec le script original; provenance externe liée par empreinte SHA256."
+  ],
+  "audit_calibration": {
+    "code": "agents/calibrateur.py::entrainer, filtre split=train avant sélection et réentraînement",
+    "preuve_binaire": "Exécution tracée du script original, dates train/test et empreintes données/modèle enregistrées",
+    "provenance_verifiee": true,
+    "provenance": {
+      "nettoyage_version": "causal_v2_2026-12-01",
+      "calibrateur_sha256": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152",
+      "reference_sha256": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
+      "bas_cout_raw_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18",
+      "script_sha256": "1c3e3be3549edc959daf53edaa3a02dbd05486844d2b63b45c911412d93a4b58",
+      "filtre_apprentissage": "split=train et pm25_raw non manquant",
+      "selection_validation": "2015-09-01 au 2016-02-29",
+      "reentrainement": "split=train : 2013-03-01 au 2016-02-29",
+      "test": "2016-03-01 au 2017-02-28",
+      "commande_executee": "python entrainer_calibrateur.py",
+      "preuve": "Script original exécuté sans modification, artefact associé par empreinte"
+    },
+    "sha256": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152"
+  },
+  "contrat_propose": {
+    "etat_actuel": "fenetre_ref uniquement, inchangé",
+    "extension_non_appliquee": "Source facultative fenetre_pm25_capteurs avec sensor_id, station_ref, timestamp, pm25_source, source, fiabilite et provenance. Fusion après décision du Calibrateur, fallback officiel explicite et version de contrat."
+  }
+}

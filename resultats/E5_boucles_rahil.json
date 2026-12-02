@@ -1,0 +1,39 @@
+{
+  "version": "Agents de Rahil sur données causales v2; secours déterministe pour isoler les boucles",
+  "periode": "2016-03-01 au 2017-02-28 18:00, pas de 6 h : année de test complète",
+  "comparable_E5_initiale": false,
+  "comparable_avant_correction_agents_rahil": true,
+  "mode_conseil": "secours déterministe explicite, aucun appel API",
+  "validation_humaine": "accord automatique de démonstration, sans opérateur réel",
+  "durees": "exécutions sous charge concurrente; durées indicatives, pas un benchmark",
+  "resultats": {
+    "sans_boucles": {
+      "cycles": 1460,
+      "erreur_moyenne_valeurs_capteurs_publiees": 10.24,
+      "valeurs_capteurs_tres_fausses_publiees": 240,
+      "erreurs_injectees_dans_les_conseils": 275,
+      "conseils_faux_publies": 275,
+      "redactions_par_cycle": 1.0,
+      "exclusions": 0,
+      "recalibrations": 0,
+      "reintegrations": 0,
+      "rejets_du_critique": 0,
+      "validations_humaines": 0,
+      "duree_par_cycle_ms": 335.4
+    },
+    "avec_boucles": {
+      "cycles": 1460,
+      "erreur_moyenne_valeurs_capteurs_publiees": 7.14,
+      "valeurs_capteurs_tres_fausses_publiees": 70,
+      "erreurs_injectees_dans_les_conseils": 275,
+      "conseils_faux_publies": 0,
+      "redactions_par_cycle": 1.19,
+      "exclusions": 3,
+      "recalibrations": 1,
+      "reintegrations": 2,
+      "rejets_du_critique": 275,
+      "validations_humaines": 68,
+      "duree_par_cycle_ms": 418.7
+    }
+  }
+}

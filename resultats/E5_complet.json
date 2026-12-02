@@ -1,0 +1,37 @@
+{
+  "version": "AirSentinel complet; cinq capteurs simulés; source calibre",
+  "protocole": "1460 cycles par bras; mêmes données, dérive +30% Wanliu et erreurs de conseil injectées (graine 1)",
+  "validation_humaine": "Réponses True simulées pour E5 uniquement; interface manuelle et SQLite testées séparément",
+  "llm": "Secours déterministe explicitement configuré pour isoler les boucles, relecture LLM désactivée",
+  "limites": "Pas un test de qualité linguistique du LLM. Durées sous charge, non benchmark matériel.",
+  "resultats": {
+    "sans_boucles": {
+      "cycles": 1460,
+      "capteurs_simules": 5,
+      "erreur_capteurs_MAE": 9.398,
+      "conseils_faux_publies": 275,
+      "erreurs_conseil_injectees": 275,
+      "valeurs_capteurs_tres_fausses": 254,
+      "redactions_par_cycle": 1.0,
+      "exclusions": 0,
+      "recalibrations": 0,
+      "reintegrations": 0,
+      "portes_validation_humaine_simulees": 0,
+      "duree_s": 340.1389012336731
+    },
+    "avec_boucles": {
+      "cycles": 1460,
+      "capteurs_simules": 5,
+      "erreur_capteurs_MAE": 6.923,
+      "conseils_faux_publies": 0,
+      "erreurs_conseil_injectees": 275,
+      "valeurs_capteurs_tres_fausses": 79,
+      "redactions_par_cycle": 1.1883561643835616,
+      "exclusions": 3,
+      "recalibrations": 3,
+      "reintegrations": 2,
+      "portes_validation_humaine_simulees": 71,
+      "duree_s": 385.55072379112244
+    }
+  }
+}

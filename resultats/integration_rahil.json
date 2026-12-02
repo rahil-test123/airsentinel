@@ -1,0 +1,1373 @@
+[
+  {
+    "scenario": "normal",
+    "heure": "2016-04-10 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [],
+    "essais_conseil": 1,
+    "conseil": {
+      "niveau": "élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.84, LC_Dongsi 0.92, LC_Guanyuan 0.9, LC_Wanliu 0.91"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ],
+    "periode_apprentissage": false
+  },
+  {
+    "scenario": "rejet",
+    "heure": "2016-04-10 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [],
+    "essais_conseil": 2,
+    "conseil": {
+      "niveau": "élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+      "version": 2,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.84, LC_Dongsi 0.92, LC_Guanyuan 0.9, LC_Wanliu 0.91"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « faible », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement; erreur volontaire injectée au premier essai",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "faible",
+          "horizon_h": 24,
+          "texte_public": "Pollution prévue : 99999 µg/m³. Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Critique",
+        "decision": "rejet (conseil)",
+        "raison": "niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "renvoi",
+        "raison": "conseil rejeté : réécriture demandée au Recommandeur (essai 2)"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 2; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement; réécrit après rejet : niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 2,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ],
+    "periode_apprentissage": false
+  },
+  {
+    "scenario": "pollution_hivernale",
+    "heure": "2016-12-20 12:00",
+    "niveau": "très élevé",
+    "statut": "conseil en attente",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [],
+    "essais_conseil": 1,
+    "conseil": {
+      "niveau": "très élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.82, LC_Dongsi 0.9, LC_Guanyuan 0.85, LC_Wanliu 0.89"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « très élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "très élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé, risque très élevé : passage par la validation humaine"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Superviseur",
+        "decision": "validation humaine",
+        "raison": "risque très élevé : conseil en attente par l'opérateur"
+      },
+      {
+        "heure": "2016-12-20 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : conseil en attente"
+      }
+    ],
+    "periode_apprentissage": false
+  },
+  {
+    "scenario": "panne",
+    "heure": "2016-06-02 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [
+      "LC_Guanyuan"
+    ],
+    "essais_conseil": 1,
+    "conseil": {
+      "niveau": "élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "exclusion",
+        "capteur": "LC_Guanyuan",
+        "raison": "biais propre x1.62 hors de [0.71 ; 1.4] : panne probable"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "3 capteurs bas coût sur 4 retenus, exclus : LC_Guanyuan"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-06-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ],
+    "periode_apprentissage": false
+  },
+  {
+    "scenario": "bloque",
+    "heure": "2015-11-10 18:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [
+      "LC_Changping"
+    ],
+    "essais_conseil": 1,
+    "conseil": {
+      "niveau": "élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Calibrateur",
+        "decision": "exclusion",
+        "capteur": "LC_Changping",
+        "raison": "valeur bloquée : maintenance nécessaire"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "3 capteurs bas coût sur 4 retenus, exclus : LC_Changping"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2015-11-10 18:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ],
+    "periode_apprentissage": true
+  },
+  {
+    "scenario": "hors_ligne",
+    "heure": "2016-09-06 12:00",
+    "niveau": "faible",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "exclus": [],
+    "essais_conseil": 1,
+    "conseil": {
+      "niveau": "faible",
+      "horizon_h": 24,
+      "texte_public": "Le niveau prévu permet de maintenir les activités habituelles.",
+      "texte_sensibles": "Personnes sensibles : adaptez vos activités selon les consignes locales.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Collecteur",
+        "decision": "re-collecte",
+        "raison": "trop de trous pour LC_Dongsi : fenêtre élargie à 144 h (essai 1)"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Collecteur",
+        "decision": "re-collecte",
+        "raison": "trop de trous pour LC_Dongsi : fenêtre élargie à 288 h (essai 2)"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Collecteur",
+        "decision": "signalement",
+        "capteur": "LC_Dongsi",
+        "raison": "hors ligne depuis 48 h"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "pas de note",
+        "capteur": "LC_Dongsi",
+        "raison": "pas assez de mesures"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « faible », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "faible",
+          "horizon_h": 24,
+          "texte_public": "Le niveau prévu permet de maintenir les activités habituelles.",
+          "texte_sensibles": "Personnes sensibles : adaptez vos activités selon les consignes locales.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-09-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ],
+    "periode_apprentissage": false
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-09-24 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.8, LC_Dongsi 0.87, LC_Guanyuan 0.84, LC_Wanliu 0.81"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-09-24 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-09-28 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "exclusion",
+        "capteur": "LC_Wanliu",
+        "raison": "fiabilité 0.43 (erreur relative médiane 34%), biais propre x1.22"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "3 capteurs bas coût sur 4 retenus, exclus : LC_Wanliu"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-09-28 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-10-02 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "surveillance",
+        "capteur": "LC_Wanliu",
+        "raison": "dérive propre x1.20 : à confirmer au prochain cycle avant de recalibrer"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "3 capteurs bas coût sur 4 retenus, exclus : LC_Wanliu"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-10-02 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-10-06 12:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "recalibration",
+        "capteur": "LC_Wanliu",
+        "raison": "dérive propre x1.26 confirmée sur 2 cycles : facteur x0.79 appliqué, fiabilité 0.42 -> 0.85"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-10-06 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-10-06 18:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.79, LC_Dongsi 0.87, LC_Guanyuan 0.83, LC_Wanliu 0.85"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-10-06 18:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "vieillissement_cycles",
+    "heure": "2016-10-07 00:00",
+    "niveau": "élevé",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "journal": [
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.81, LC_Dongsi 0.88, LC_Guanyuan 0.82, LC_Wanliu 0.86"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution élevée prévue : limitez les activités physiques intenses dehors.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : évitez les efforts intenses en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-10-07 00:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "validation_humaine",
+    "decision_test": null,
+    "heure": "2016-03-01 20:00:00",
+    "niveau": "très élevé",
+    "statut": "conseil en attente",
+    "validation": {
+      "statut": "en attente",
+      "requise": true
+    },
+    "conseil_publie": null,
+    "journal": [
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "mémoire effacée",
+        "raison": "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.85, LC_Dongsi 0.89, LC_Guanyuan 0.9, LC_Wanliu 0.88"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « très élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "très élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé, risque très élevé : passage par la validation humaine"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "validation humaine",
+        "raison": "risque très élevé : conseil en attente par l'opérateur"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : conseil en attente"
+      }
+    ]
+  },
+  {
+    "scenario": "validation_humaine",
+    "decision_test": false,
+    "heure": "2016-03-01 20:00:00",
+    "niveau": "très élevé",
+    "statut": "conseil refusé",
+    "validation": {
+      "statut": "refusé",
+      "requise": true
+    },
+    "conseil_publie": null,
+    "journal": [
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.85, LC_Dongsi 0.89, LC_Guanyuan 0.9, LC_Wanliu 0.88"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « très élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "très élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé, risque très élevé : passage par la validation humaine"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "validation humaine",
+        "raison": "risque très élevé : conseil refusé par l'opérateur"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : conseil refusé"
+      }
+    ]
+  },
+  {
+    "scenario": "validation_humaine",
+    "decision_test": true,
+    "heure": "2016-03-01 20:00:00",
+    "niveau": "très élevé",
+    "statut": "publié",
+    "validation": {
+      "statut": "validé",
+      "requise": true
+    },
+    "conseil_publie": {
+      "niveau": "très élevé",
+      "horizon_h": 24,
+      "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+      "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+      "version": 1,
+      "auteur": "Recommandeur (secours déterministe)"
+    },
+    "journal": [
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.85, LC_Dongsi 0.89, LC_Guanyuan 0.9, LC_Wanliu 0.88"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « très élevé », version 1; LLM indisponible ou réponse invalide (RuntimeError); secours déterministe : mode déterministe demandé explicitement",
+        "mode": "Recommandeur (secours déterministe)",
+        "duree_s": 0.0,
+        "conseil": {
+          "niveau": "très élevé",
+          "horizon_h": 24,
+          "texte_public": "Pollution très élevée prévue : évitez les efforts dehors et suivez les consignes locales.",
+          "texte_sensibles": "Enfants, personnes âgées et asthmatiques : réduisez les sorties et les efforts en extérieur.",
+          "version": 1,
+          "auteur": "Recommandeur (secours déterministe)"
+        }
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé, risque très élevé : passage par la validation humaine"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "validation humaine",
+        "raison": "risque très élevé : conseil validé par l'opérateur"
+      },
+      {
+        "heure": "2016-03-01 20:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  },
+  {
+    "scenario": "llm_local_reel",
+    "heure": "2016-04-10 12:00:00",
+    "statut": "publié",
+    "critique": {
+      "valide": true,
+      "cible": null,
+      "raisons": [],
+      "relecture_llm": "relecture LLM non configurée"
+    },
+    "conseil": {
+      "niveau": "élevé",
+      "horizon_h": 24,
+      "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+      "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+      "version": 2,
+      "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+    },
+    "journal": [
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Collecteur",
+        "decision": "ok",
+        "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Calibrateur",
+        "decision": "ok",
+        "raison": "fiabilités : LC_Changping 0.84, LC_Dongsi 0.92, LC_Guanyuan 0.9, LC_Wanliu 0.91"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "données acceptées",
+        "raison": "toutes les sources sont jugées fiables"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Prévisionniste",
+        "decision": "prévision",
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « faible », version 1; génération réelle par le LLM; erreur volontaire injectée au premier essai",
+        "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
+        "duree_s": 8.505,
+        "conseil": {
+          "niveau": "faible",
+          "horizon_h": 24,
+          "texte_public": "Pollution prévue : 99999 µg/m³. Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+          "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+          "version": 1,
+          "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+        }
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Critique",
+        "decision": "rejet (conseil)",
+        "raison": "niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "renvoi",
+        "raison": "conseil rejeté : réécriture demandée au Recommandeur (essai 2)"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Recommandeur",
+        "decision": "conseil rédigé",
+        "raison": "niveau « élevé », version 2; génération réelle par le LLM; réécrit après rejet : niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue",
+        "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
+        "duree_s": 8.72,
+        "conseil": {
+          "niveau": "élevé",
+          "horizon_h": 24,
+          "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
+          "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+          "version": 2,
+          "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
+        }
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Critique",
+        "decision": "validé",
+        "raison": "toutes les vérifications passent"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "routage",
+        "raison": "conseil validé par le Critique : publication"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Superviseur",
+        "decision": "publication",
+        "raison": "statut : publié"
+      }
+    ]
+  }
+]

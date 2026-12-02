@@ -1,0 +1,949 @@
+{
+  "version": "causal_v2_2026-12-01",
+  "protocole": "Mêmes partitions temporelles purgées, hyperparamètres et graines; modèles réentraînés et sélectionnés sur validation; comparaison commune sur les cibles mesurées dans les deux versions.",
+  "avant_selection": {
+    "24": "Prophet",
+    "48": "Prophet"
+  },
+  "causal_selection": {
+    "24": "Prophet",
+    "48": "Prophet"
+  },
+  "horizons": {
+    "24": {
+      "tous_les_tests": {
+        "avant": {
+          "n": 104544,
+          "MAE": 51.65250268902456,
+          "RMSE": 73.08015544054695,
+          "R2": 0.21529976692246966,
+          "biais": 2.861425897697568,
+          "inference_s": 2.7947842001449317,
+          "inference_ms_par_ligne": 0.026733090374817605,
+          "par_station": {
+            "Aotizhongxin": {
+              "n": 8712,
+              "MAE": 53.44267912055489,
+              "RMSE": 74.21117123036629,
+              "R2": 0.2096820136990578,
+              "biais": 5.131903577699023
+            },
+            "Changping": {
+              "n": 8712,
+              "MAE": 45.67337876533263,
+              "RMSE": 64.59318362203942,
+              "R2": 0.18900321935752484,
+              "biais": 5.058948405116707
+            },
+            "Dingling": {
+              "n": 8712,
+              "MAE": 44.531434949001714,
+              "RMSE": 62.231796567628265,
+              "R2": 0.17868738795559613,
+              "biais": 2.9584638126476683
+            },
+            "Dongsi": {
+              "n": 8712,
+              "MAE": 56.58233118298793,
+              "RMSE": 79.63464214377505,
+              "R2": 0.21381157597122835,
+              "biais": 1.1209676947369032
+            },
+            "Guanyuan": {
+              "n": 8712,
+              "MAE": 53.88128346143113,
+              "RMSE": 75.772961166641,
+              "R2": 0.21668957611213824,
+              "biais": 1.429464049186127
+            },
+            "Gucheng": {
+              "n": 8712,
+              "MAE": 52.43876426585158,
+              "RMSE": 78.04960760801086,
+              "R2": 0.21847725831209097,
+              "biais": -8.436476962495751
+            },
+            "Huairou": {
+              "n": 8712,
+              "MAE": 45.681681332140904,
+              "RMSE": 64.22977285749211,
+              "R2": 0.16364856939187078,
+              "biais": 5.637650616407008
+            },
+            "Nongzhanguan": {
+              "n": 8712,
+              "MAE": 54.913850102577946,
+              "RMSE": 76.47400204126552,
+              "R2": 0.22831085734324164,
+              "biais": 4.300528986808929
+            },
+            "Shunyi": {
+              "n": 8712,
+              "MAE": 52.70562261598582,
+              "RMSE": 74.869621402576,
+              "R2": 0.1843896316006557,
+              "biais": 3.9315437361101613
+            },
+            "Tiantan": {
+              "n": 8712,
+              "MAE": 52.30070922197087,
+              "RMSE": 72.89854626056666,
+              "R2": 0.22128276076271192,
+              "biais": 3.744084903348777
+            },
+            "Wanliu": {
+              "n": 8712,
+              "MAE": 52.087961277541254,
+              "RMSE": 71.8679232296657,
+              "R2": 0.22165499915184383,
+              "biais": 7.4132090762868215
+            },
+            "Wanshouxigong": {
+              "n": 8712,
+              "MAE": 55.59033597291802,
+              "RMSE": 79.39006956091279,
+              "R2": 0.2178190853596227,
+              "biais": 2.0468228765184406
+            }
+          },
+          "cibles_mesurees": {
+            "n": 102183,
+            "MAE": 51.89330018956624,
+            "RMSE": 73.3744159328449,
+            "R2": 0.21549751288401942,
+            "biais": 2.794426503017529
+          },
+          "historique_pm25_et_cible_mesures": {
+            "n": 74125,
+            "MAE": 50.966605074626045,
+            "RMSE": 71.54123176373507,
+            "R2": 0.2198161031206456,
+            "biais": 3.4407873650213703
+          }
+        },
+        "causal": {
+          "n": 104544,
+          "MAE": 51.67292906934444,
+          "RMSE": 73.10553976258507,
+          "R2": 0.21563746566922926,
+          "biais": 2.91598318864214,
+          "inference_s": 0.9019987999927253,
+          "inference_ms_par_ligne": 0.008627934649455974,
+          "par_station": {
+            "Aotizhongxin": {
+              "n": 8712,
+              "MAE": 53.456256516948095,
+              "RMSE": 74.20534568689204,
+              "R2": 0.2100562288921486,
+              "biais": 5.211988618264933
+            },
+            "Changping": {
+              "n": 8712,
+              "MAE": 45.69204679834253,
+              "RMSE": 64.64983090554826,
+              "R2": 0.18843913973337068,
+              "biais": 5.0808405368622855
+            },
+            "Dingling": {
+              "n": 8712,
+              "MAE": 44.582956738640426,
+              "RMSE": 62.33585957918327,
+              "R2": 0.17747367892090238,
+              "biais": 3.0890855614708936
+            },
+            "Dongsi": {
+              "n": 8712,
+              "MAE": 56.594071603376584,
+              "RMSE": 79.6506133652484,
+              "R2": 0.2145481407459603,
+              "biais": 1.1220893407136532
+            },
+            "Guanyuan": {
+              "n": 8712,
+              "MAE": 53.9721775709756,
+              "RMSE": 75.88723701854171,
+              "R2": 0.21742505249209743,
+              "biais": 1.4062909539432988
+            },
+            "Gucheng": {
+              "n": 8712,
+              "MAE": 52.45840124099739,
+              "RMSE": 78.083113458412,
+              "R2": 0.21962871057466582,
+              "biais": -8.445761439370235
+            },
+            "Huairou": {
+              "n": 8712,
+              "MAE": 45.68146965432199,
+              "RMSE": 64.24159450019057,
+              "R2": 0.16329753308813422,
+              "biais": 5.718220726184525
+            },
+            "Nongzhanguan": {
+              "n": 8712,
+              "MAE": 54.9293072493777,
+              "RMSE": 76.47908656972211,
+              "R2": 0.228722383309096,
+              "biais": 4.358818197965502
+            },
+            "Shunyi": {
+              "n": 8712,
+              "MAE": 52.71677025141445,
+              "RMSE": 74.89542622633302,
+              "R2": 0.1840223949967439,
+              "biais": 3.907725732627201
+            },
+            "Tiantan": {
+              "n": 8712,
+              "MAE": 52.27703650637466,
+              "RMSE": 72.85428352718088,
+              "R2": 0.22169979441447019,
+              "biais": 3.8554109946187647
+            },
+            "Wanliu": {
+              "n": 8712,
+              "MAE": 52.11126628319883,
+              "RMSE": 71.88531278404334,
+              "R2": 0.2218192765942152,
+              "biais": 7.52096785668607
+            },
+            "Wanshouxigong": {
+              "n": 8712,
+              "MAE": 55.603388418165146,
+              "RMSE": 79.3761776360362,
+              "R2": 0.21900071843403013,
+              "biais": 2.1661211837387855
+            }
+          },
+          "cibles_mesurees": {
+            "n": 102173,
+            "MAE": 51.88652723259852,
+            "RMSE": 73.370871211853,
+            "R2": 0.21548869193810383,
+            "biais": 2.8136572979435868
+          },
+          "historique_pm25_et_cible_mesures": {
+            "n": 73806,
+            "MAE": 50.534795582096294,
+            "RMSE": 70.62138695067156,
+            "R2": 0.2120171770037751,
+            "biais": 4.105907237134754
+          }
+        }
+      },
+      "mesures_communes_modele_retenu": {
+        "avant": {
+          "n": 102172,
+          "MAE": 51.88430441861456,
+          "RMSE": 73.36231093044675,
+          "R2": 0.21555319582882715,
+          "biais": 2.8093100415926204
+        },
+        "causal": {
+          "n": 102172,
+          "MAE": 51.88371009284056,
+          "RMSE": 73.3635323073363,
+          "R2": 0.21552707579086527,
+          "biais": 2.8170098112337314
+        },
+        "delta_MAE": -0.0005943257740028685,
+        "delta_MAE_pct": -0.0011454827826273828,
+        "IC95_delta_MAE_bootstrap_semaines": [
+          -0.022261491747450905,
+          0.02197032603889727
+        ],
+        "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+        "ecart_predictions_moyen": 0.41039422521600116,
+        "ecart_predictions_q95": 1.0827838556267073
+      },
+      "mesures_communes_par_modele": {
+        "Persistence": {
+          "avant": {
+            "n": 102172,
+            "MAE": 57.85576674637927,
+            "RMSE": 87.911417754851,
+            "R2": -0.12643998867354878,
+            "biais": 0.23903026259440635
+          },
+          "causal": {
+            "n": 102172,
+            "MAE": 57.91331382305887,
+            "RMSE": 87.98632329248758,
+            "R2": -0.1283603885932738,
+            "biais": 0.19230219713510197
+          },
+          "delta_MAE": 0.05754707667960446,
+          "delta_MAE_pct": 0.09946644892266931,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            0.008043037338192012,
+            0.11156761627535283
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 0.23692890533717503,
+          "ecart_predictions_q95": 0.0
+        },
+        "XGBoost": {
+          "avant": {
+            "n": 102172,
+            "MAE": 51.06888148449272,
+            "RMSE": 74.9252660428803,
+            "R2": 0.1817724864146787,
+            "biais": 1.9560820232695137
+          },
+          "causal": {
+            "n": 102172,
+            "MAE": 50.88334628121572,
+            "RMSE": 74.7967391855386,
+            "R2": 0.18457725487472043,
+            "biais": 2.246548637885332
+          },
+          "delta_MAE": -0.18553520327699857,
+          "delta_MAE_pct": -0.3633038317734427,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            -0.4881197008422382,
+            0.12155932665770017
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 4.74636253266963,
+          "ecart_predictions_q95": 14.899996185302731
+        },
+        "Prophet": {
+          "avant": {
+            "n": 102172,
+            "MAE": 51.88430441861456,
+            "RMSE": 73.36231093044675,
+            "R2": 0.21555319582882715,
+            "biais": 2.8093100415926204
+          },
+          "causal": {
+            "n": 102172,
+            "MAE": 51.88371009284056,
+            "RMSE": 73.3635323073363,
+            "R2": 0.21552707579086527,
+            "biais": 2.8170098112337314
+          },
+          "delta_MAE": -0.0005943257740028685,
+          "delta_MAE_pct": -0.0011454827826273828,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            -0.022261491747450905,
+            0.02197032603889727
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 0.41039422521600116,
+          "ecart_predictions_q95": 1.0827838556267073
+        }
+      },
+      "couverture_intervalles": {
+        "avant": 0.9101239669421488,
+        "causal": 0.9090909090909091
+      }
+    },
+    "48": {
+      "tous_les_tests": {
+        "avant": {
+          "n": 104544,
+          "MAE": 58.279807001179115,
+          "RMSE": 80.99383382258839,
+          "R2": 0.03440519206486348,
+          "biais": 4.817845568722272,
+          "inference_s": 2.524677800014615,
+          "inference_ms_par_ligne": 0.024149427992181425,
+          "par_station": {
+            "Aotizhongxin": {
+              "n": 8712,
+              "MAE": 60.3642193174863,
+              "RMSE": 81.9173585441257,
+              "R2": 0.03498292994962715,
+              "biais": 7.353966967641438
+            },
+            "Changping": {
+              "n": 8712,
+              "MAE": 52.66545414913373,
+              "RMSE": 72.37808020767893,
+              "R2": -0.0193361573188211,
+              "biais": 7.399137486906697
+            },
+            "Dingling": {
+              "n": 8712,
+              "MAE": 50.79262352479437,
+              "RMSE": 69.19776744163747,
+              "R2": -0.017720402521324008,
+              "biais": 4.5208799729962665
+            },
+            "Dongsi": {
+              "n": 8712,
+              "MAE": 63.26311936047737,
+              "RMSE": 88.60474928439011,
+              "R2": 0.025495781404142326,
+              "biais": 1.6361951858997688
+            },
+            "Guanyuan": {
+              "n": 8712,
+              "MAE": 60.80072933012641,
+              "RMSE": 84.37724795273364,
+              "R2": 0.028109858581090053,
+              "biais": 2.199007828050186
+            },
+            "Gucheng": {
+              "n": 8712,
+              "MAE": 59.359248372041655,
+              "RMSE": 86.70493297143904,
+              "R2": 0.03475327097016312,
+              "biais": -4.453804670245406
+            },
+            "Huairou": {
+              "n": 8712,
+              "MAE": 51.46616901737809,
+              "RMSE": 70.51931325704463,
+              "R2": -0.009829966872814788,
+              "biais": 7.791098246129656
+            },
+            "Nongzhanguan": {
+              "n": 8712,
+              "MAE": 61.94379101450548,
+              "RMSE": 84.84566373830648,
+              "R2": 0.04796962336750554,
+              "biais": 6.0644265320808275
+            },
+            "Shunyi": {
+              "n": 8712,
+              "MAE": 58.534761493705915,
+              "RMSE": 81.49325541967097,
+              "R2": 0.030941537056322965,
+              "biais": 5.226473249633314
+            },
+            "Tiantan": {
+              "n": 8712,
+              "MAE": 58.59410863107236,
+              "RMSE": 80.99296439706168,
+              "R2": 0.03623158086310674,
+              "biais": 5.320489592901748
+            },
+            "Wanliu": {
+              "n": 8712,
+              "MAE": 58.99191534131804,
+              "RMSE": 79.9673304521872,
+              "R2": 0.035123336528412374,
+              "biais": 10.147728689779575
+            },
+            "Wanshouxigong": {
+              "n": 8712,
+              "MAE": 62.58154446210962,
+              "RMSE": 87.90352777820452,
+              "R2": 0.03913428308981548,
+              "biais": 4.608547742893192
+            }
+          },
+          "cibles_mesurees": {
+            "n": 102175,
+            "MAE": 58.53042864090768,
+            "RMSE": 81.27601935250938,
+            "R2": 0.035727114158153106,
+            "biais": 4.709917653266371
+          },
+          "historique_pm25_et_cible_mesures": {
+            "n": 73871,
+            "MAE": 57.833899164304576,
+            "RMSE": 80.00524598991862,
+            "R2": 0.03134574383129607,
+            "biais": 4.9745658050649295
+          }
+        },
+        "causal": {
+          "n": 104544,
+          "MAE": 58.303816648684865,
+          "RMSE": 81.01360542237266,
+          "R2": 0.034975328526079874,
+          "biais": 4.871442667865535,
+          "inference_s": 0.7648201000411063,
+          "inference_ms_par_ligne": 0.007315772306790503,
+          "par_station": {
+            "Aotizhongxin": {
+              "n": 8712,
+              "MAE": 60.40866121389688,
+              "RMSE": 81.92426079041917,
+              "R2": 0.03512080030636466,
+              "biais": 7.445446789319127
+            },
+            "Changping": {
+              "n": 8712,
+              "MAE": 52.68084936460001,
+              "RMSE": 72.42884322616729,
+              "R2": -0.01969037126171247,
+              "biais": 7.418399891256191
+            },
+            "Dingling": {
+              "n": 8712,
+              "MAE": 50.78536848037206,
+              "RMSE": 69.22371649133254,
+              "R2": -0.016595239730438527,
+              "biais": 4.632565557857252
+            },
+            "Dongsi": {
+              "n": 8712,
+              "MAE": 63.262351985281285,
+              "RMSE": 88.60598444565753,
+              "R2": 0.0267758476923593,
+              "biais": 1.6012771453519314
+            },
+            "Guanyuan": {
+              "n": 8712,
+              "MAE": 60.871358148559494,
+              "RMSE": 84.50029761986914,
+              "R2": 0.029119230462164136,
+              "biais": 2.2178551747885615
+            },
+            "Gucheng": {
+              "n": 8712,
+              "MAE": 59.35669207268306,
+              "RMSE": 86.67015416629636,
+              "R2": 0.03733784716840105,
+              "biais": -4.490833827161289
+            },
+            "Huairou": {
+              "n": 8712,
+              "MAE": 51.48860900241125,
+              "RMSE": 70.5292852057984,
+              "R2": -0.010171909696436332,
+              "biais": 7.8931169348632935
+            },
+            "Nongzhanguan": {
+              "n": 8712,
+              "MAE": 61.950119558904355,
+              "RMSE": 84.86056360930918,
+              "R2": 0.04830435519967036,
+              "biais": 6.0935979533785884
+            },
+            "Shunyi": {
+              "n": 8712,
+              "MAE": 58.58385761624637,
+              "RMSE": 81.54777018661743,
+              "R2": 0.029878272234312497,
+              "biais": 5.193599094258261
+            },
+            "Tiantan": {
+              "n": 8712,
+              "MAE": 58.585694339761105,
+              "RMSE": 80.95837755322002,
+              "R2": 0.03638834588311113,
+              "biais": 5.457022248830071
+            },
+            "Wanliu": {
+              "n": 8712,
+              "MAE": 59.052352115713326,
+              "RMSE": 79.97257259610409,
+              "R2": 0.03565955619081007,
+              "biais": 10.257743832213329
+            },
+            "Wanshouxigong": {
+              "n": 8712,
+              "MAE": 62.619885885789174,
+              "RMSE": 87.92249192273904,
+              "R2": 0.03982267403991124,
+              "biais": 4.737521219431125
+            }
+          },
+          "cibles_mesurees": {
+            "n": 102165,
+            "MAE": 58.52705950743019,
+            "RMSE": 81.26567830720478,
+            "R2": 0.035866702404152906,
+            "biais": 4.727256548558967
+          },
+          "historique_pm25_et_cible_mesures": {
+            "n": 73552,
+            "MAE": 57.26510306666293,
+            "RMSE": 78.88896619883563,
+            "R2": 0.029429855182069753,
+            "biais": 5.8137303188938905
+          }
+        }
+      },
+      "mesures_communes_modele_retenu": {
+        "avant": {
+          "n": 102164,
+          "MAE": 58.52135842898061,
+          "RMSE": 81.26552883747124,
+          "R2": 0.03572387137640276,
+          "biais": 4.7257969545912335
+        },
+        "causal": {
+          "n": 102164,
+          "MAE": 58.52450152015973,
+          "RMSE": 81.259914298724,
+          "R2": 0.03585710815569676,
+          "biais": 4.730433680695095
+        },
+        "delta_MAE": 0.0031430911791190397,
+        "delta_MAE_pct": 0.005370844531804586,
+        "IC95_delta_MAE_bootstrap_semaines": [
+          -0.011424054019178051,
+          0.018713017891049698
+        ],
+        "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+        "ecart_predictions_moyen": 0.31837758024009444,
+        "ecart_predictions_q95": 0.8226288039508339
+      },
+      "mesures_communes_par_modele": {
+        "Persistence": {
+          "avant": {
+            "n": 102164,
+            "MAE": 73.18667338748662,
+            "RMSE": 104.00902422775741,
+            "R2": -0.5795403618354795,
+            "biais": 0.5374133743427125
+          },
+          "causal": {
+            "n": 102164,
+            "MAE": 73.22820171379063,
+            "RMSE": 104.08040265833037,
+            "R2": -0.5817090928618738,
+            "biais": 0.4892838974467814
+          },
+          "delta_MAE": 0.041528326304003826,
+          "delta_MAE_pct": 0.05674301670213211,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            -0.011987092846079048,
+            0.09454030901656388
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 0.2454220676197152,
+          "ecart_predictions_q95": 0.0
+        },
+        "XGBoost": {
+          "avant": {
+            "n": 102164,
+            "MAE": 58.701950655069204,
+            "RMSE": 83.77158252413471,
+            "R2": -0.024665522129875272,
+            "biais": 3.070492015269925
+          },
+          "causal": {
+            "n": 102164,
+            "MAE": 58.70632638803233,
+            "RMSE": 83.78401403380036,
+            "R2": -0.02496966069605322,
+            "biais": 3.031878110732142
+          },
+          "delta_MAE": 0.004375732963126211,
+          "delta_MAE_pct": 0.007454152569552619,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            -0.29003244053369265,
+            0.30788637934806706
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 5.177174934286244,
+          "ecart_predictions_q95": 15.5678554534912
+        },
+        "Prophet": {
+          "avant": {
+            "n": 102164,
+            "MAE": 58.52135842898061,
+            "RMSE": 81.26552883747124,
+            "R2": 0.03572387137640276,
+            "biais": 4.7257969545912335
+          },
+          "causal": {
+            "n": 102164,
+            "MAE": 58.52450152015973,
+            "RMSE": 81.259914298724,
+            "R2": 0.03585710815569676,
+            "biais": 4.730433680695095
+          },
+          "delta_MAE": 0.0031430911791190397,
+          "delta_MAE_pct": 0.005370844531804586,
+          "IC95_delta_MAE_bootstrap_semaines": [
+            -0.011424054019178051,
+            0.018713017891049698
+          ],
+          "bootstrap": "2000 rééchantillonnages des blocs calendaires hebdomadaires; graine 42; comparaison appariée",
+          "ecart_predictions_moyen": 0.31837758024009444,
+          "ecart_predictions_q95": 0.8226288039508339
+        }
+      },
+      "couverture_intervalles": {
+        "avant": 0.9333773339455158,
+        "causal": 0.9330616773798592
+      }
+    }
+  },
+  "donnees": {
+    "lignes": 420768,
+    "colonnes_ordre_split_inchanges": true,
+    "part_pm25_completee_avant": 0.02087135903871017,
+    "part_pm25_completee_causale": 0.02100682561411514,
+    "pm25_valeurs_modifiees": 8491,
+    "pm25_ecart_absolu_moyen_global": 0.24464788196821052,
+    "temperature_min": -19.9,
+    "dewpoint_min": -43.4
+  },
+  "E1": {
+    "initial_zineb": {
+      "methode_choisie": "lineaire_humidite",
+      "validation": {
+        "aucune": {
+          "MAE": 61.49,
+          "RMSE": 129.38,
+          "R2": -0.677
+        },
+        "lineaire_simple": {
+          "MAE": 17.86,
+          "RMSE": 41.78,
+          "R2": 0.825
+        },
+        "lineaire_humidite": {
+          "MAE": 7.27,
+          "RMSE": 13.67,
+          "R2": 0.981
+        },
+        "xgboost": {
+          "MAE": 8.95,
+          "RMSE": 24.15,
+          "R2": 0.942
+        }
+      },
+      "E1_test": {
+        "aucune": {
+          "MAE": 48.39,
+          "RMSE": 84.19,
+          "R2": -0.025
+        },
+        "lineaire_simple": {
+          "MAE": 12.91,
+          "RMSE": 22.7,
+          "R2": 0.926
+        },
+        "lineaire_humidite": {
+          "MAE": 7.05,
+          "RMSE": 12.16,
+          "R2": 0.979
+        },
+        "xgboost": {
+          "MAE": 6.9,
+          "RMSE": 12.23,
+          "R2": 0.978
+        }
+      },
+      "E1_par_capteur": {
+        "LC_Changping": {
+          "MAE": 7.54,
+          "RMSE": 12.9,
+          "R2": 0.967
+        },
+        "LC_Dongsi": {
+          "MAE": 7.13,
+          "RMSE": 12.54,
+          "R2": 0.981
+        },
+        "LC_Guanyuan": {
+          "MAE": 7.55,
+          "RMSE": 12.93,
+          "R2": 0.978
+        },
+        "LC_Wanliu": {
+          "MAE": 6.01,
+          "RMSE": 10.1,
+          "R2": 0.985
+        }
+      },
+      "detection_pannes": {
+        "derive_LC_Guanyuan": {
+          "heures_de_panne": 504,
+          "part_heures_detectees": 0.952,
+          "delai_detection_h": 24
+        },
+        "bloque_LC_Changping": {
+          "heures_de_panne": 72,
+          "part_heures_detectees": 0.764,
+          "delai_detection_h": 11
+        },
+        "fausses_alertes_hors_panne": 0.0015
+      }
+    },
+    "causal": {
+      "methode_choisie": "lineaire_humidite",
+      "validation": {
+        "aucune": {
+          "MAE": 61.51,
+          "RMSE": 129.36,
+          "R2": -0.677
+        },
+        "lineaire_simple": {
+          "MAE": 17.86,
+          "RMSE": 41.73,
+          "R2": 0.825
+        },
+        "lineaire_humidite": {
+          "MAE": 7.27,
+          "RMSE": 13.67,
+          "R2": 0.981
+        },
+        "xgboost": {
+          "MAE": 9.08,
+          "RMSE": 24.16,
+          "R2": 0.942
+        }
+      },
+      "E1_test": {
+        "aucune": {
+          "MAE": 48.39,
+          "RMSE": 84.26,
+          "R2": -0.024
+        },
+        "lineaire_simple": {
+          "MAE": 12.93,
+          "RMSE": 22.7,
+          "R2": 0.926
+        },
+        "lineaire_humidite": {
+          "MAE": 7.05,
+          "RMSE": 12.16,
+          "R2": 0.979
+        },
+        "xgboost": {
+          "MAE": 6.93,
+          "RMSE": 12.25,
+          "R2": 0.978
+        }
+      },
+      "E1_par_capteur": {
+        "LC_Changping": {
+          "MAE": 7.54,
+          "RMSE": 12.89,
+          "R2": 0.968
+        },
+        "LC_Dongsi": {
+          "MAE": 7.13,
+          "RMSE": 12.55,
+          "R2": 0.981
+        },
+        "LC_Guanyuan": {
+          "MAE": 7.55,
+          "RMSE": 12.94,
+          "R2": 0.978
+        },
+        "LC_Wanliu": {
+          "MAE": 6.0,
+          "RMSE": 10.1,
+          "R2": 0.985
+        }
+      },
+      "detection_pannes": {
+        "derive_LC_Guanyuan": {
+          "heures_de_panne": 504,
+          "part_heures_detectees": 0.952,
+          "delai_detection_h": 24
+        },
+        "bloque_LC_Changping": {
+          "heures_de_panne": 72,
+          "part_heures_detectees": 0.764,
+          "delai_detection_h": 11
+        },
+        "fausses_alertes_hors_panne": 0.0015
+      }
+    }
+  },
+  "E5": {
+    "avant_agents_rahil": {
+      "sans_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 10.23,
+        "valeurs_capteurs_tres_fausses_publiees": 240,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 275,
+        "redactions_par_cycle": 1.0,
+        "exclusions": 0,
+        "recalibrations": 0,
+        "reintegrations": 0,
+        "rejets_du_critique": 0,
+        "validations_humaines": 0,
+        "duree_par_cycle_ms": 236.8
+      },
+      "avec_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 7.13,
+        "valeurs_capteurs_tres_fausses_publiees": 70,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 0,
+        "redactions_par_cycle": 1.19,
+        "exclusions": 3,
+        "recalibrations": 1,
+        "reintegrations": 2,
+        "rejets_du_critique": 275,
+        "validations_humaines": 67,
+        "duree_par_cycle_ms": 488.6
+      }
+    },
+    "causal_agents_rahil": {
+      "sans_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 10.24,
+        "valeurs_capteurs_tres_fausses_publiees": 240,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 275,
+        "redactions_par_cycle": 1.0,
+        "exclusions": 0,
+        "recalibrations": 0,
+        "reintegrations": 0,
+        "rejets_du_critique": 0,
+        "validations_humaines": 0,
+        "duree_par_cycle_ms": 335.4
+      },
+      "avec_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 7.14,
+        "valeurs_capteurs_tres_fausses_publiees": 70,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 0,
+        "redactions_par_cycle": 1.19,
+        "exclusions": 3,
+        "recalibrations": 1,
+        "reintegrations": 2,
+        "rejets_du_critique": 275,
+        "validations_humaines": 68,
+        "duree_par_cycle_ms": 418.7
+      }
+    },
+    "initial_zineb_agents_provisoires": {
+      "sans_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 10.23,
+        "valeurs_capteurs_tres_fausses_publiees": 240,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 275,
+        "redactions_par_cycle": 1.0,
+        "exclusions": 0,
+        "recalibrations": 0,
+        "reintegrations": 0,
+        "rejets_du_critique": 0,
+        "validations_humaines": 0,
+        "duree_par_cycle_ms": 39.7
+      },
+      "avec_boucles": {
+        "cycles": 1460,
+        "erreur_moyenne_valeurs_capteurs_publiees": 7.13,
+        "valeurs_capteurs_tres_fausses_publiees": 70,
+        "erreurs_injectees_dans_les_conseils": 275,
+        "conseils_faux_publies": 0,
+        "redactions_par_cycle": 1.19,
+        "exclusions": 3,
+        "recalibrations": 1,
+        "reintegrations": 2,
+        "rejets_du_critique": 275,
+        "validations_humaines": 217,
+        "duree_par_cycle_ms": 65.0
+      }
+    },
+    "mode_conseil": "Secours déterministe explicitement configuré pour isoler les boucles; aucun appel API",
+    "periode": "2016-03-01 au 2017-02-28 18:00, pas de 6 h, 1460 cycles par configuration",
+    "durees_limite": "Charges concurrentes : comparer les décisions et erreurs, sans attribuer les différences de durée au nettoyage."
+  },
+  "conclusion": {
+    "selection_identique": true,
+    "IC_delta_MAE_inclut_zero": {
+      "24": true,
+      "48": true
+    },
+    "texte": "Les performances de prévision et le choix des modèles sont stables sur ce test apparié. La causalité dégrade en revanche la complétion des trous courts; cette dégradation ne doit pas être masquée. Les résultats ne garantissent pas une stabilité sur toute période future."
+  }
+}
