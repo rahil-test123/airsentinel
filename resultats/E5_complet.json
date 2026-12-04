@@ -8,30 +8,30 @@
     "sans_boucles": {
       "cycles": 1460,
       "capteurs_simules": 5,
-      "erreur_capteurs_MAE": 9.398,
+      "erreur_capteurs_MAE": 10.509,
       "conseils_faux_publies": 275,
       "erreurs_conseil_injectees": 275,
-      "valeurs_capteurs_tres_fausses": 254,
+      "valeurs_capteurs_tres_fausses": 226,
       "redactions_par_cycle": 1.0,
       "exclusions": 0,
       "recalibrations": 0,
       "reintegrations": 0,
       "portes_validation_humaine_simulees": 0,
-      "duree_s": 340.1389012336731
+      "duree_s": 380.78700017929077
     },
     "avec_boucles": {
       "cycles": 1460,
       "capteurs_simules": 5,
-      "erreur_capteurs_MAE": 6.923,
+      "erreur_capteurs_MAE": 7.485,
       "conseils_faux_publies": 0,
       "erreurs_conseil_injectees": 275,
-      "valeurs_capteurs_tres_fausses": 79,
+      "valeurs_capteurs_tres_fausses": 38,
       "redactions_par_cycle": 1.1883561643835616,
-      "exclusions": 3,
-      "recalibrations": 3,
-      "reintegrations": 2,
-      "portes_validation_humaine_simulees": 71,
-      "duree_s": 385.55072379112244
+      "exclusions": 10,
+      "recalibrations": 15,
+      "reintegrations": 10,
+      "portes_validation_humaine_simulees": 189,
+      "duree_s": 427.64212584495544
     }
   }
 }

@@ -1,2 +1,7 @@
 # Préserver exactement les octets des jeux de données et artefacts audités.
 * -text
+*.pdf binary
+*.joblib binary
+*.parquet binary
+*.png binary
+*.mp4 binary

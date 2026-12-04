@@ -84,6 +84,21 @@ class Memoire:
             row = db.execute('SELECT id FROM cycles WHERE espace=? ORDER BY rowid DESC LIMIT 1', (self.espace,)).fetchone()
         return self.charger_cycle(row[0]) if row else None
 
+    def reserver(self, ident):
+        """Réserve atomiquement un cycle en attente : un seul opérateur peut le traiter."""
+        with self.connection() as db:
+            db.execute('BEGIN IMMEDIATE')
+            n = db.execute("UPDATE cycles SET statut='décision en cours' WHERE id=? AND espace=? AND statut='conseil en attente'",
+                           (ident, self.espace)).rowcount
+        if n != 1:
+            raise ValueError('Ce cycle ne demande plus de validation')
+
+    def liberer(self, ident):
+        """Annule une réservation si la reprise a échoué : le cycle redevient en attente."""
+        with self.connection() as db:
+            db.execute("UPDATE cycles SET statut='conseil en attente' WHERE id=? AND espace=? AND statut='décision en cours'",
+                       (ident, self.espace))
+
     def decider(self,ident,approuve):
         """Décision atomique : deux opérateurs ne peuvent traiter deux fois le brouillon."""
         if type(approuve) is not bool:

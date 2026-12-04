@@ -229,6 +229,33 @@ CAPTEURS = [
     ("LC_Changping", "Changping", 1.30, 2.5, 0.05, "bloque"),
 ]
 
+# Paramètres physiques propres à chaque capteur (version 3 de la simulation).
+# kappa : sensibilité à l'humidité ; gamma : réponse non linéaire à forte concentration ;
+# beta_t : dérive avec la température (par °C autour de 15 °C).
+# Le modèle d'erreur est volontairement DIFFÉRENT de la correction apprise par le
+# Calibrateur : la calibration ne peut pas retrouver la formule exacte.
+PHYSIQUE = {
+    "LC_Dongsi": {"kappa": 0.09, "gamma": 0.95, "beta_t": 0.003},
+    "LC_Guanyuan": {"kappa": 0.12, "gamma": 0.93, "beta_t": -0.002},
+    "LC_Wanliu": {"kappa": 0.08, "gamma": 0.97, "beta_t": 0.004},
+    "LC_Changping": {"kappa": 0.11, "gamma": 0.94, "beta_t": -0.003},
+}
+SEUIL_HUMIDITE = 0.35   # en dessous, les particules ne grossissent presque pas
+
+
+def erreur_capteur(vrai, humidite, temperature, kappa, gamma, beta_t, gain):
+    """Réponse simulée d'un capteur optique bas coût (sans bruit ni dérive) :
+    - croissance hygroscopique au-delà de 35 % d'humidité, de plus en plus forte vers la saturation ;
+    - réponse sous-linéaire aux fortes concentrations (coïncidence des particules dans le faisceau) ;
+    - légère sensibilité à la température ;
+    - surestimation globale (gain)."""
+    rh = (np.asarray(humidite, dtype=float) / 100).clip(0, 0.95)
+    hygro = 1 + kappa * np.clip(rh - SEUIL_HUMIDITE, 0, None) ** 1.3 / (1 - rh)
+    c = np.clip(np.asarray(vrai, dtype=float), 0, None)
+    non_lin = (np.maximum(c, 1) / 50) ** (gamma - 1)
+    temp = 1 + beta_t * (np.asarray(temperature, dtype=float) - 15)
+    return c * gain * hygro * non_lin * temp
+
 
 def simuler_bas_cout(ref):
     """Modèle d'erreur des capteurs optiques bas coût (type PurpleAir) :
@@ -242,12 +269,10 @@ def simuler_bas_cout(ref):
     for cid, st, gain, off, derive, panne in CAPTEURS:
         r = ref[ref.station == st].sort_values("timestamp").reset_index(drop=True)
         n = len(r)
-        rh = (r["humidity"] / 100).clip(0, 0.95)
-        humid = 1 + 0.05 * rh ** 2 / (1 - rh)
         annees = (r.timestamp - r.timestamp.min()).dt.days / 365.25
-        vrai = r["pm25"].values
-        brut = vrai * gain * humid * (1 + derive * annees)
-        brut = brut * rng.lognormal(0, 0.08, n) + off + rng.normal(0, 2, n)
+        brut = erreur_capteur(r["pm25"].values, r["humidity"].values, r["temperature"].values,
+                              gain=gain, **PHYSIQUE[cid]) * (1 + derive * annees.values)
+        brut = brut * rng.lognormal(0, 0.10, n) + off + rng.normal(0, 2.5, n)
         fault = np.zeros(n, dtype=int)
 
         if panne == "derive":  # le capteur s'encrasse 3 semaines : +60 %
@@ -279,7 +304,9 @@ def simuler_bas_cout(ref):
     journal["bas_cout"] = {
         "capteurs": [c[0] for c in CAPTEURS],
         "manquants_%": round(lc.pm25_raw.isna().mean() * 100, 2),
-        "parametres": {c[0]: {"gain": c[2], "decalage": c[3], "derive_par_an": c[4], "panne": c[5]} for c in CAPTEURS},
+        "version_simulation": "v3_modele_independant",
+        "modele": "pm25 x gain x [1 + kappa x max(HR-0,35 ; 0)^1,3 / (1-HR)] x (C/50)^(gamma-1) x [1 + beta_t x (T-15)] x (1 + derive x annees) x bruit + decalage",
+        "parametres": {c[0]: {"gain": c[2], "decalage": c[3], "derive_par_an": c[4], "panne": c[5], **PHYSIQUE[c[0]]} for c in CAPTEURS},
     }
     return lc
 
@@ -319,14 +346,15 @@ def main():
 
     lc = simuler_bas_cout(df)
 
-    df.to_csv(os.path.join(a.sortie, "reference_clean.csv"), index=False)
-    lc.to_csv(os.path.join(a.sortie, "low_cost_raw.csv"), index=False)
+    # Fins de ligne fixées (CRLF) : mêmes octets, donc même empreinte SHA-256, sous Windows et Linux.
+    df.to_csv(os.path.join(a.sortie, "reference_clean.csv"), index=False, lineterminator="\r\n")
+    lc.to_csv(os.path.join(a.sortie, "low_cost_raw.csv"), index=False, lineterminator="\r\n")
     pd.DataFrame([(s, la, lo, "urbaine" if s in URBAINES else "periurbaine")
                   for s, (la, lo) in STATIONS.items()],
                  columns=["station", "lat", "lon", "zone"]).to_csv(
         os.path.join(a.sortie, "stations.csv"), index=False)
     journal["manquants_apres_%"] = (df[POLLUANTS + METEO + ["wind_dir"]].isna().mean() * 100).round(2).to_dict()
-    with open(os.path.join(a.sortie, "journal_nettoyage.json"), "w", encoding="utf-8") as f:
+    with open(os.path.join(a.sortie, "journal_nettoyage.json"), "w", encoding="utf-8", newline="\r\n") as f:
         json.dump(journal, f, ensure_ascii=False, indent=2, default=str)
     print(json.dumps(journal, ensure_ascii=False, indent=2, default=str))
 

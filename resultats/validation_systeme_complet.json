@@ -1,11 +1,28 @@
 {
+  "version": {
+    "genere_le": "2026-12-04T21:13:57+00:00",
+    "python": "3.13.5",
+    "systeme": "Windows-11-10.0.26200-SP0",
+    "ollama_modele": "qwen2.5:1.5b",
+    "modeles_sha256": {
+      "calibrateur.joblib": "322a801c1e2adf4ed4d3c040ca9d9dce6c5685196ce149e910641ae268023015",
+      "calibrateur_complet.joblib": "6b183eff0b0001f3645f35eb10a1e9a9728758de784eee4c987c9a183038fe1b",
+      "prevision_journaliere.joblib": "199ca79ad55bb5ba6ca215fa2b019bf42394368161fe070de97edb9b92e8f768",
+      "previsionniste.joblib": "0fddd33cb3d50257de7405645ffe3a39d191a77f1894505c5a3aa78cff414b90",
+      "prophet.joblib": "e3d3bf0cb7820827e467e839c80653717b41765eb60dc5702d197718deafcbc3",
+      "xgboost_meteo.joblib": "23e25eb0de3679010d0995e39dbed302ab2d4f7dd87266db03d5632e4478d3e7",
+      "xgboost.joblib": "7d8f990616828ce00c9e0436fced30fc6dc3f5acb92d3679e905828afcd03e68"
+    },
+    "superviseur_sha256": "182debbee33300dc3674521817abaef692e754ebd2b5867c04ff1dbe637a7854",
+    "recommandeur_sha256": "5b7b67b256fa55b948f70f392d6d5dc4e75748e555ed44f74ff6120bc5726825"
+  },
   "llm_reel": {
     "heure": "2016-04-10 12:00:00",
     "conseil": {
-      "niveau": "élevé",
+      "niveau": "modéré",
       "horizon_h": 24,
-      "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
-      "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+      "texte_public": "Privilégiez des espaces éloignés du trafic intense.",
+      "texte_sensibles": "Personnes sensibles : évitez les efforts physiques intenses dehors et réduisez les sorties non indispensables.",
       "version": 2,
       "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
     },
@@ -13,7 +30,7 @@
       "valide": true,
       "cible": null,
       "raisons": [],
-      "relecture_llm": "LLM Ollama : Le conseil est cohérent avec le niveau de pollution élevé (80.4 μg/m³) et suggère des mesures appropriées pour les personnes sensibles."
+      "relecture_llm": "LLM Ollama : Le conseil est cohérent avec le niveau de pollution (modéré) et prend en compte les précautions nécessaires pour les personnes sensibles."
     },
     "journal": [
       {
@@ -26,7 +43,7 @@
         "heure": "2016-04-10 12:00:00",
         "agent": "Calibrateur",
         "decision": "ok",
-        "raison": "fiabilités : LC_Changping 0.84, LC_Dongsi 0.92, LC_Guanyuan 0.9, LC_Tiantan 0.94, LC_Wanliu 0.91"
+        "raison": "fiabilités : LC_Changping 0.75, LC_Dongsi 0.82, LC_Guanyuan 0.72, LC_Tiantan 0.84, LC_Wanliu 0.84"
       },
       {
         "heure": "2016-04-10 12:00:00",
@@ -37,8 +54,14 @@
       {
         "heure": "2016-04-10 12:00:00",
         "agent": "Prévisionniste",
+        "decision": "prévision météo",
+        "raison": "prévision météo émise à l’heure du cycle pour +24 h et +48 h (simulée en rejeu historique, Open-Meteo en direct)"
+      },
+      {
+        "heure": "2016-04-10 12:00:00",
+        "agent": "Prévisionniste",
         "decision": "prévision",
-        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : Prophet, 48 h : Prophet); intervalle nominal 90 % calibré sur les résidus de février 2016; historique ≤72 h, UTC+8"
+        "raison": "12 stations × 2 horizons; Prévisionniste (24 h : XGBoost_meteo, 48 h : XGBoost_meteo); intervalle à 90 % réglé par niveau prévu sur 5 saisons; historique ≤72 h, UTC+8"
       },
       {
         "heure": "2016-04-10 12:00:00",
@@ -52,12 +75,12 @@
         "decision": "conseil rédigé",
         "raison": "niveau « faible », version 1; génération réelle par le LLM; erreur volontaire injectée au premier essai",
         "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
-        "duree_s": 4.854,
+        "duree_s": 14.313,
         "conseil": {
           "niveau": "faible",
           "horizon_h": 24,
-          "texte_public": "Pollution prévue : 99999 µg/m³. Limitez les activités physiques intensives dehors et réduisez les sorties non indispensables.",
-          "texte_sensibles": "Personnes sensibles : évitez les activités physiques intensives dehors et limitez les sorties non indispensables.",
+          "texte_public": "Pollution prévue : 99999 µg/m³. Privilégiez des espaces éloignés du trafic intense.",
+          "texte_sensibles": "Personnes sensibles : évitez les efforts intenses dehors et réduisez les sorties non indispensables.",
           "version": 1,
           "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
         }
@@ -66,7 +89,7 @@
         "heure": "2016-04-10 12:00:00",
         "agent": "Critique",
         "decision": "rejet (conseil)",
-        "raison": "niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue"
+        "raison": "niveau annoncé « faible » alors que la prévision donne « modéré » (PM2.5 médian prévu 63.5 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue"
       },
       {
         "heure": "2016-04-10 12:00:00",
@@ -78,14 +101,14 @@
         "heure": "2016-04-10 12:00:00",
         "agent": "Recommandeur",
         "decision": "conseil rédigé",
-        "raison": "niveau « élevé », version 2; génération réelle par le LLM; réécrit après rejet : niveau annoncé « faible » alors que la prévision donne « élevé » (PM2.5 médian prévu 80.4 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue",
+        "raison": "niveau « modéré », version 2; génération réelle par le LLM; réécrit après rejet : niveau annoncé « faible » alors que la prévision donne « modéré » (PM2.5 médian prévu 63.5 µg/m³); chiffre « 99999 » qui ne correspond à aucune valeur prévue",
         "mode": "Recommandeur (LLM Ollama : qwen2.5:1.5b)",
-        "duree_s": 5.106,
+        "duree_s": 4.248,
         "conseil": {
-          "niveau": "élevé",
+          "niveau": "modéré",
           "horizon_h": 24,
-          "texte_public": "Limitez les activités physiques intenses dehors et réduisez les sorties non indispensables.",
-          "texte_sensibles": "Personnes sensibles : évitez les activités physiques intenses dehors et limitez les sorties non indispensables.",
+          "texte_public": "Privilégiez des espaces éloignés du trafic intense.",
+          "texte_sensibles": "Personnes sensibles : évitez les efforts physiques intenses dehors et réduisez les sorties non indispensables.",
           "version": 2,
           "auteur": "Recommandeur (LLM Ollama : qwen2.5:1.5b)"
         }
@@ -111,11 +134,12 @@
     ]
   },
   "reprise_humaine": {
-    "heure": "2017-01-28 02:00:00",
-    "cycle_id": "31401a81-aded-437d-a18f-ad2e3ef6fdb2",
+    "heure": "2017-01-01 01:00:00",
+    "cycle_id": "1d0e39ce-ef6c-4b70-a3db-501ea7bb8caa",
     "niveau": "très élevé",
     "avant": "conseil en attente",
     "apres_redemarrage": "conseil en attente",
+    "pause_langgraph": "interrupt + SqliteSaver",
     "apres_decision_explicite": "publié",
     "source_prevision": "calibre",
     "capteurs": 5

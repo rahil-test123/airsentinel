@@ -1,0 +1,25 @@
+{
+  "ville": "casablanca",
+  "verifie_le_utc": "2026-12-04T20:37:51.854983+00:00",
+  "source": "https://api.openaq.org/v3",
+  "coordonnees": [
+    33.5731,
+    -7.5898
+  ],
+  "rayon_m": 25000,
+  "statut": "acces_confirme_sans_mesures",
+  "acces_authentifie": true,
+  "mesures_telechargees": 0,
+  "echantillons": [],
+  "dossier_details": "resultats/collecte_openaq/details/casablanca_20261204T203751854983Z",
+  "couverture_six_mois_communs": "non_verifiee",
+  "capteurs_bas_cout_physiques": "non_qualifies",
+  "prevision_actuelle_autorisee": false,
+  "script_sha256": "8a86544b56c04096a0e0a8b8d57290b160f61ab87b20e6c13200c6e17e896d24",
+  "inventaire_complet": true,
+  "inventaire_pm25": [],
+  "stations_pm25": 0,
+  "stations_reference_declaree": 0,
+  "instruments_a_qualifier": 0,
+  "dossier_details_original": "C:\\Users\\hp\\Documents\\ChatGPT\\ai agentique\\tmp\\revue_finale_20261204_v2\\AirSentinel\\data\\actuelles\\validation\\details\\casablanca_20261204T203751854983Z"
+}

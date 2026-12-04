@@ -1,0 +1,53 @@
+{
+  "date": "2026-12-04",
+  "systeme": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.5",
+  "tests": {
+    "tests": 65,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "commande_tests": "python -m pytest -q --tb=short --junitxml=resultats/tests_windows.xml",
+  "controle_donnees": "TOUT EST OK : les fichiers peuvent être envoyés.",
+  "modeles_xgboost": "Chargement portable et aller-retour validés par la suite ; ancien blocage Windows corrigé.",
+  "llm_reel": "resultats/validation_systeme_complet.json : Recommandeur et Critique Ollama réels, empreintes modèles actuelles, reprise SQLite.",
+  "collecte_openaq": {
+    "casablanca": {
+      "statut": "acces_confirme_sans_mesures",
+      "verifie_le_utc": "2026-12-04T20:37:51.854983+00:00",
+      "stations_pm25": 0,
+      "stations_reference_declaree": 0,
+      "instruments_a_qualifier": 0,
+      "mesures_telechargees": 0
+    },
+    "pekin": {
+      "statut": "collecte_authentifiee_confirmee",
+      "verifie_le_utc": "2026-12-04T20:40:32.721118+00:00",
+      "stations_pm25": 17,
+      "stations_reference_declaree": 15,
+      "instruments_a_qualifier": 2,
+      "mesures_telechargees": 190
+    }
+  },
+  "correction_api": "/sensors/{id}/hours : datetime_from et datetime_to selon API v3 ; test de régression ajouté.",
+  "presentation": {
+    "page_id": "page_bc8aced5b7908191aaef1298ca0c35f2",
+    "stateVersion": 8,
+    "constat": "Anciennes valeurs Prophet R2 .216/.035 et MAE capteurs9.40/6.92 ; présentation non modifiée dans cette tâche."
+  },
+  "limites": [
+    "Réseau physique de 5 capteurs bas coût sur 6 mois communs non validé",
+    "Échantillons OpenAQ téléchargés historiques, pas temps réel",
+    "Météo simulée conservée comme expérience distincte",
+    "Présentation Spaces à actualiser"
+  ],
+  "secrets": "La clé reste dans le .env local, exclu de la livraison.",
+  "documents": {
+    "instruction_utilisateur": "Ne pas faire de rapport ni de PPT",
+    "rapport": "PDF, source et Markdown du ZIP reçu conservés à l’identique",
+    "presentation": "Inspectée sans modification ; chiffres v2 constatés"
+  },
+  "structure": "forecasting/ et outputs/forecasting/ ; scripts et modèles nommés par rôle",
+  "perimetre": "Prototype historique défini par le plan de l’équipe ; cinq séries simulées, aucun achat ni accord externe imposé par ce plan."
+}

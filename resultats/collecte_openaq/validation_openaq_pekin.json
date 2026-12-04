@@ -1,0 +1,411 @@
+{
+  "ville": "pekin",
+  "verifie_le_utc": "2026-12-04T20:40:32.721118+00:00",
+  "source": "https://api.openaq.org/v3",
+  "coordonnees": [
+    39.98,
+    116.4
+  ],
+  "rayon_m": 25000,
+  "statut": "collecte_authentifiee_confirmee",
+  "acces_authentifie": true,
+  "mesures_telechargees": 190,
+  "echantillons": [
+    {
+      "sensor_id": 40,
+      "location_id": 21,
+      "premiere_mesure": {
+        "utc": "2016-01-31T05:00:00Z",
+        "local": "2016-01-31T13:00:00+08:00"
+      },
+      "derniere_mesure": {
+        "utc": "2023-08-15T15:00:00Z",
+        "local": "2023-08-15T23:00:00+08:00"
+      },
+      "periode": "dernier_historique_disponible",
+      "debut_utc": "2023-08-12T15:00:00+00:00",
+      "fin_utc": "2023-08-15T15:00:00+00:00",
+      "lignes": 72,
+      "etat_couverture": {
+        "statut": "retard ou horloge incohérente",
+        "derniere_mesure_utc": "2023-08-15T15:00:00+00:00",
+        "age_heures": 28973.68,
+        "stations": 1,
+        "prevision_autorisee": false,
+        "raison": "Correspondance des 12 stations, historique complet, météo disponible à l’émission et validation récente du modèle requis avant activation."
+      },
+      "fichier": "resultats/collecte_openaq/details/pekin_20261204T204032721118Z/mesures_40.csv",
+      "sha256": "5bb9f38b2bf94c505ae1d2f57e053587a42f038ba91e7b7bc0642311049a12a2",
+      "fichier_original": "C:\\Users\\hp\\Documents\\ChatGPT\\ai agentique\\tmp\\revue_finale_20261204_v2\\AirSentinel\\data\\actuelles\\validation\\details\\pekin_20261204T204032721118Z\\mesures_40.csv"
+    },
+    {
+      "sensor_id": 51,
+      "location_id": 32,
+      "premiere_mesure": null,
+      "derniere_mesure": null,
+      "periode": "72_dernieres_heures",
+      "debut_utc": "2026-12-01T20:00:00+00:00",
+      "fin_utc": "2026-12-04T20:00:00+00:00",
+      "lignes": 0,
+      "etat_couverture": {
+        "statut": "aucune mesure",
+        "stations": 0,
+        "prevision_autorisee": false
+      }
+    },
+    {
+      "sensor_id": 22040,
+      "location_id": 7589,
+      "premiere_mesure": {
+        "utc": "2018-10-17T12:00:00Z",
+        "local": "2018-10-17T20:00:00+08:00"
+      },
+      "derniere_mesure": {
+        "utc": "2021-08-09T11:00:00Z",
+        "local": "2021-08-09T19:00:00+08:00"
+      },
+      "periode": "dernier_historique_disponible",
+      "debut_utc": "2021-08-06T11:00:00+00:00",
+      "fin_utc": "2021-08-09T11:00:00+00:00",
+      "lignes": 46,
+      "etat_couverture": {
+        "statut": "retard ou horloge incohérente",
+        "derniere_mesure_utc": "2021-08-09T11:00:00+00:00",
+        "age_heures": 46641.68,
+        "stations": 1,
+        "prevision_autorisee": false,
+        "raison": "Correspondance des 12 stations, historique complet, météo disponible à l’émission et validation récente du modèle requis avant activation."
+      },
+      "fichier": "resultats/collecte_openaq/details/pekin_20261204T204032721118Z/mesures_22040.csv",
+      "sha256": "1ff309e1ed4efbcc5cb72549de8a358fea7284cae91502df7ef6bc7f5284593d",
+      "fichier_original": "C:\\Users\\hp\\Documents\\ChatGPT\\ai agentique\\tmp\\revue_finale_20261204_v2\\AirSentinel\\data\\actuelles\\validation\\details\\pekin_20261204T204032721118Z\\mesures_22040.csv"
+    },
+    {
+      "sensor_id": 25754,
+      "location_id": 8833,
+      "premiere_mesure": {
+        "utc": "2019-10-28T19:00:00Z",
+        "local": "2019-10-29T03:00:00+08:00"
+      },
+      "derniere_mesure": {
+        "utc": "2025-03-04T12:00:00Z",
+        "local": "2025-03-04T20:00:00+08:00"
+      },
+      "periode": "dernier_historique_disponible",
+      "debut_utc": "2025-03-01T12:00:00+00:00",
+      "fin_utc": "2025-03-04T12:00:00+00:00",
+      "lignes": 72,
+      "etat_couverture": {
+        "statut": "retard ou horloge incohérente",
+        "derniere_mesure_utc": "2025-03-04T12:00:00+00:00",
+        "age_heures": 15368.68,
+        "stations": 1,
+        "prevision_autorisee": false,
+        "raison": "Correspondance des 12 stations, historique complet, météo disponible à l’émission et validation récente du modèle requis avant activation."
+      },
+      "fichier": "resultats/collecte_openaq/details/pekin_20261204T204032721118Z/mesures_25754.csv",
+      "sha256": "416dd714ef1abbd622007b0618a727b5d17324dc4234529fe98a3ae77732cc6d",
+      "fichier_original": "C:\\Users\\hp\\Documents\\ChatGPT\\ai agentique\\tmp\\revue_finale_20261204_v2\\AirSentinel\\data\\actuelles\\validation\\details\\pekin_20261204T204032721118Z\\mesures_25754.csv"
+    }
+  ],
+  "dossier_details": "resultats/collecte_openaq/details/pekin_20261204T204032721118Z",
+  "couverture_six_mois_communs": "non_verifiee",
+  "capteurs_bas_cout_physiques": "non_qualifies",
+  "prevision_actuelle_autorisee": false,
+  "script_sha256": "8a86544b56c04096a0e0a8b8d57290b160f61ab87b20e6c13200c6e17e896d24",
+  "inventaire_complet": true,
+  "inventaire_pm25": [
+    {
+      "location_id": 21,
+      "station": "Beijing US Embassy",
+      "sensor_id": 40,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/21"
+    },
+    {
+      "location_id": 32,
+      "station": "SPARTAN - Tsinghua University",
+      "sensor_id": 51,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/32"
+    },
+    {
+      "location_id": 7589,
+      "station": "奥体中心",
+      "sensor_id": 22040,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/7589"
+    },
+    {
+      "location_id": 8833,
+      "station": "Beijing",
+      "sensor_id": 25754,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": [
+        {
+          "id": 33,
+          "name": "US Public Domain",
+          "attribution": {
+            "name": "Unknown Governmental Organization",
+            "url": null
+          },
+          "dateFrom": "2016-01-30",
+          "dateTo": null
+        }
+      ],
+      "source": "https://api.openaq.org/v3/locations/8833"
+    },
+    {
+      "location_id": 9087,
+      "station": "海淀区万柳",
+      "sensor_id": 27007,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/9087"
+    },
+    {
+      "location_id": 9792,
+      "station": "万寿西宫",
+      "sensor_id": 30588,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/9792"
+    },
+    {
+      "location_id": 9820,
+      "station": "东四",
+      "sensor_id": 30760,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/9820"
+    },
+    {
+      "location_id": 9939,
+      "station": "农展馆",
+      "sensor_id": 31479,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/9939"
+    },
+    {
+      "location_id": 10041,
+      "station": "古城",
+      "sensor_id": 32093,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/10041"
+    },
+    {
+      "location_id": 10149,
+      "station": "奥体中心",
+      "sensor_id": 32757,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/10149"
+    },
+    {
+      "location_id": 10167,
+      "station": "官园",
+      "sensor_id": 32868,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/10167"
+    },
+    {
+      "location_id": 43338,
+      "station": "海淀万柳",
+      "sensor_id": 236555,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/43338"
+    },
+    {
+      "location_id": 43396,
+      "station": "丰台小屯",
+      "sensor_id": 237780,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/43396"
+    },
+    {
+      "location_id": 43455,
+      "station": "大兴旧宫",
+      "sensor_id": 238209,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/43455"
+    },
+    {
+      "location_id": 1285355,
+      "station": "SPARTAN - Tsinghua University",
+      "sensor_id": 6566239,
+      "unite": "µg/m³",
+      "classe": "reference_declaree",
+      "instruments": [
+        {
+          "id": 2,
+          "name": "Government Monitor"
+        }
+      ],
+      "licences": null,
+      "source": "https://api.openaq.org/v3/locations/1285355"
+    },
+    {
+      "location_id": 2836346,
+      "station": "Chunxiu Lu",
+      "sensor_id": 9142910,
+      "unite": "µg/m³",
+      "classe": "instrument_a_qualifier",
+      "instruments": [
+        {
+          "id": 4975632,
+          "name": "AirGradient Open Air (O-1PP)"
+        }
+      ],
+      "licences": [
+        {
+          "id": 41,
+          "name": "CC BY 4.0",
+          "attribution": {
+            "name": "Unknown Person",
+            "url": null
+          },
+          "dateFrom": "2023-07-15",
+          "dateTo": null
+        }
+      ],
+      "source": "https://api.openaq.org/v3/locations/2836346"
+    },
+    {
+      "location_id": 6385968,
+      "station": "DRC",
+      "sensor_id": 16492242,
+      "unite": "µg/m³",
+      "classe": "instrument_a_qualifier",
+      "instruments": [
+        {
+          "id": 24,
+          "name": "AirGradient Open Air Generation 1 (O-1PST)"
+        }
+      ],
+      "licences": [
+        {
+          "id": 41,
+          "name": "CC BY 4.0",
+          "attribution": {
+            "name": "Baked Snails",
+            "url": null
+          },
+          "dateFrom": "2023-07-15",
+          "dateTo": null
+        }
+      ],
+      "source": "https://api.openaq.org/v3/locations/6385968"
+    }
+  ],
+  "stations_pm25": 17,
+  "stations_reference_declaree": 15,
+  "instruments_a_qualifier": 2,
+  "dossier_details_original": "C:\\Users\\hp\\Documents\\ChatGPT\\ai agentique\\tmp\\revue_finale_20261204_v2\\AirSentinel\\data\\actuelles\\validation\\details\\pekin_20261204T204032721118Z"
+}

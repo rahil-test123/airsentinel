@@ -11,7 +11,7 @@ import numpy as np
 import pandas as pd
 from pandas.testing import assert_frame_equal
 import nettoyage_donnees as causal
-from rahil.models import metrics
+from forecasting.models import metrics
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -102,7 +102,7 @@ def run():
         'anciens_chiffres_rapport':{'2h':{'MAE':7.4,'R2':.98},'24h':{'MAE':12.9,'R2':.89}},
         'completion':results}
     Path('resultats/audit_nettoyage_causal.json').write_text(json.dumps(out,ensure_ascii=False,indent=2),encoding='utf-8')
-    pd.concat(all_rows).to_csv('outputs/rahil/completion_masquee_appariee.csv',index=False)
+    pd.concat(all_rows).to_csv('outputs/forecasting/completion_masquee_appariee.csv',index=False)
     return out
 
 

@@ -1,5 +1,9 @@
 # Correction du nettoyage et impact expérimental
 
+> **Note (3 décembre 2026).** Ce document décrit la correction du nettoyage (toujours en vigueur).
+> Les chiffres de modèles cités ici sont ceux de la version v2 ; les résultats actuels sont dans
+> `resultats/` et dans `output/pdf/Rapport_Final_AirSentinel.pdf`.
+
 Projet 31 - Rahil et Zineb - 1er décembre 2026. Branche codex/nettoyage-causal. L’ancienne livraison reste archivée intégralement.
 
 ## Corrections et preuves

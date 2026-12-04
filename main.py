@@ -35,7 +35,7 @@ def afficher(etat):
     c = etat.get("conseil_publie")
     print(f"\n  Statut : {etat['statut']}")
     if c:
-        print(f"  Conseil publié ({c['niveau']}) : {c['texte_public']}\n  Personnes sensibles : {c['texte_sensibles']}")
+        print(f"  Conseil publié ({c['niveau']}) : {c['texte_public']}\n  {c['texte_sensibles']}")
 
 
 def injecter_derive(sup, capteur="LC_Wanliu", debut="2016-09-20", jours=10, ampleur=0.30):

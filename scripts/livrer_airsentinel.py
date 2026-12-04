@@ -1,5 +1,6 @@
 """Archive commune avec manifeste vérifié, sans secrets ni base locale d'utilisateur."""
 from pathlib import Path
+import argparse
 import hashlib
 import json
 import zipfile
@@ -20,28 +21,35 @@ def payload():
             # Ne livrer que les preuves et captures de la version finale, pas les brouillons ni la base d'essai.
             if r.as_posix() not in {'.audit/protected_hashes.json','.audit/interface_20261202/accueil.png',
                 '.audit/interface_20261202/previsions.png','.audit/finalisation_20261202/pytest_final.log',
-                '.audit/finalisation_20261202/validation_reelle.log','.audit/finalisation_20261202/E5_complet.log',
-                '.audit/finalisation_20261202/experiences.log','.audit/finalisation_20261202/verification_donnees.log'}:continue
+                '.audit/finalisation_20261202/E5_complet.log',
+                '.audit/finalisation_20261202/experiences.log','.audit/finalisation_20261202/verification_donnees.log','.audit/finalisation_20261202/validation_humaine.png'}:continue
         yield p
 
 
 def main():
-    suites=ET.parse(ROOT/'resultats/tests_finaux.xml').getroot().findall('testsuite')
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--tests',default='resultats/tests_finaux.xml',help='Rapport XML réellement exécuté pour cette livraison')
+    args=parser.parse_args()
+    suites=ET.parse(ROOT/args.tests).getroot().findall('testsuite')
     counts={k:sum(int(s.attrib.get(k,0)) for s in suites) for k in ['tests','failures','errors','skipped']}
     assert counts['tests']>=47 and not counts['failures'] and not counts['errors']
     protected=json.loads((ROOT/'.audit/protected_hashes.json').read_text(encoding='utf-8'))
     assert all(digest(ROOT/f)==h for f,h in protected.items())
     assert (ROOT/'output/video/AirSentinel_demo_3min.mp4').exists()
+    empreintes=json.loads((ROOT/'models/EMPREINTES.json').read_text(encoding='utf-8'))
+    assert all(digest(ROOT/'models'/f)==h for f,h in empreintes.items()), 'modèle différent de son empreinte'
     files=list(payload())
-    manifest={'projet':'AirSentinel','depot':'https://github.com/rahil-test123/airsentinel','tests':counts,
+    manifest={'projet':'AirSentinel','depot':'https://github.com/rahil-test123/airsentinel','tests':counts,'tests_source':args.tests,
         'presentation':'https://chatgpt.com/space/page_bc8aced5b7908191aaef1298ca0c35f2',
-        'perimetre':'Pékin historique; cinq capteurs simulés; modèles horaires et journaliers distincts',
-        'limites_externes':['Clé OpenAQ personnelle absente; collecte authentifiée à valider',
-            'Acceptation pédagogique des données UCI et capteurs simulés à confirmer'],
+        'perimetre':'Pékin historique; cinq capteurs simulés (v3); météo prévue simulée en rejeu; modèles horaires et journaliers distincts','tests_python311':'resultats/tests_python311.xml',
+        'limites_externes':['Collecte OpenAQ authentifiée testée ; échantillons historiques, réseau physique commun de six mois non validé',
+            'Prototype historique avec cinq séries de capteurs simulées ; pas de validation instrumentale physique',
+            'Présentation Spaces liée au README : chiffres v2 à actualiser'],
         'fichiers_proteges_initialement':len(protected),
         'sha256':{p.relative_to(ROOT).as_posix():digest(p) for p in files if p.name!='MANIFESTE_AIRSENTINEL.json'}}
     (ROOT/'MANIFESTE_AIRSENTINEL.json').write_text(json.dumps(manifest,ensure_ascii=False,indent=2),encoding='utf-8')
     output=ROOT/'livrables/AirSentinel_projet_complet.zip'
+    output.parent.mkdir(parents=True,exist_ok=True)
     with zipfile.ZipFile(output,'w',zipfile.ZIP_DEFLATED,compresslevel=5) as z:
         for p in payload():z.write(p,'AirSentinel/'+p.relative_to(ROOT).as_posix())
     with zipfile.ZipFile(output) as z:

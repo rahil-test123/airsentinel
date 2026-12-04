@@ -1,0 +1,67 @@
+{
+  "capteurs": [
+    "LC_Changping",
+    "LC_Dongsi",
+    "LC_Guanyuan",
+    "LC_Tiantan",
+    "LC_Wanliu"
+  ],
+  "simulation": true,
+  "periode": "2013-03-01 au 2017-02-28; apprentissage avant 2016-03-01",
+  "selection": "lineaire_humidite",
+  "selection_validation": {
+    "aucune": {
+      "MAE": 60.41,
+      "RMSE": 127.71,
+      "R2": -0.605
+    },
+    "lineaire_simple": {
+      "MAE": 18.37,
+      "RMSE": 43.32,
+      "R2": 0.815
+    },
+    "lineaire_humidite": {
+      "MAE": 7.16,
+      "RMSE": 13.51,
+      "R2": 0.982
+    },
+    "xgboost": {
+      "MAE": 9.26,
+      "RMSE": 25.23,
+      "R2": 0.937
+    }
+  },
+  "test_hors_pannes": {
+    "aucune": {
+      "MAE": 46.1,
+      "RMSE": 81.05,
+      "R2": 0.049
+    },
+    "lineaire_simple": {
+      "MAE": 12.89,
+      "RMSE": 22.69,
+      "R2": 0.925
+    },
+    "lineaire_humidite": {
+      "MAE": 6.87,
+      "RMSE": 11.88,
+      "R2": 0.98
+    },
+    "xgboost": {
+      "MAE": 6.77,
+      "RMSE": 12.08,
+      "R2": 0.979
+    },
+    "epa_barkjohn_2021_transfert": {
+      "MAE": 16.81,
+      "RMSE": 27.72,
+      "R2": 0.889
+    }
+  },
+  "n_test": 41828,
+  "epa": "max(0,0.524*PM_cf1 -0.0862*RH +5.75). Référence PurpleAir/USA; application exploratoire à capteurs simulés, non validation instrumentale.",
+  "epa_source": "https://amt.copernicus.org/articles/14/4617/2021/",
+  "epa_selection": "Hors sélection automatique : domaine instrumental non vérifié",
+  "preservation": "Les quatre capteurs initiaux sont inchangés; cinquième flux séparé, graine 42.",
+  "source_initiale_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18"
+}

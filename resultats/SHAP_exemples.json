@@ -1,44 +1,44 @@
 [
   {
     "cas": "faible",
-    "station": "Changping",
-    "emise_a": "2017-01-03 17:00:00",
-    "prediction_non_bornee": -0.9091072678565979,
-    "base": 79.67211151123047,
+    "station": "Dingling",
+    "emise_a": "2016-10-03 00:00:00",
+    "prediction_non_bornee": -13.50257396697998,
+    "base": 80.5315170288086,
     "contributions_principales": {
-      "pm25_lag_48": -20.927841186523438,
-      "pm25_now": 13.767746925354004,
-      "temperature": -12.862582206726074,
-      "month_sin": -12.018572807312012,
-      "dayofweek_cos": -10.855971336364746
+      "pressure": -33.689842224121094,
+      "pm25_now": 22.98181915283203,
+      "pm25_roll24_mean": -11.920609474182129,
+      "month": -11.325749397277832,
+      "month_sin": -9.766881942749023
     }
   },
   {
     "cas": "typique",
-    "station": "Dongsi",
-    "emise_a": "2016-05-10 10:00:00",
-    "prediction_non_bornee": 73.50830841064453,
-    "base": 79.67211151123047,
+    "station": "Dingling",
+    "emise_a": "2016-09-25 04:00:00",
+    "prediction_non_bornee": 74.71770477294922,
+    "base": 80.5315170288086,
     "contributions_principales": {
-      "pm25_roll24_std": -4.576721668243408,
-      "pm25_lag_48": -3.743880271911621,
-      "dewpoint": 3.121154546737671,
-      "wind_cos": -2.6917712688446045,
-      "temperature": 2.2364957332611084
+      "pm25_now": 23.136341094970703,
+      "dewpoint": -12.026777267456055,
+      "pm25_roll24_std": 10.37071418762207,
+      "month_sin": -8.192863464355469,
+      "pressure": -7.192869663238525
     }
   },
   {
     "cas": "eleve",
     "station": "Guanyuan",
     "emise_a": "2017-01-04 21:00:00",
-    "prediction_non_bornee": 301.11407470703125,
-    "base": 79.67211151123047,
+    "prediction_non_bornee": 322.1228942871094,
+    "base": 80.5315170288086,
     "contributions_principales": {
-      "pm25_now": 61.38331604003906,
-      "dayofweek_sin": 42.7524299621582,
-      "month": 38.368778228759766,
-      "pressure": 38.00633239746094,
-      "pm25_roll24_mean": -14.478887557983398
+      "pm25_now": 56.66830825805664,
+      "pressure": 49.94090270996094,
+      "dayofweek_sin": 37.359840393066406,
+      "month": 33.853267669677734,
+      "pm25_roll24_mean": -22.252519607543945
     }
   }
 ]

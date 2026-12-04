@@ -1,0 +1,82 @@
+{
+  "methode_choisie": "lineaire_humidite",
+  "validation": {
+    "aucune": {
+      "MAE": 61.51,
+      "RMSE": 129.36,
+      "R2": -0.677
+    },
+    "lineaire_simple": {
+      "MAE": 17.86,
+      "RMSE": 41.73,
+      "R2": 0.825
+    },
+    "lineaire_humidite": {
+      "MAE": 7.27,
+      "RMSE": 13.67,
+      "R2": 0.981
+    },
+    "xgboost": {
+      "MAE": 9.08,
+      "RMSE": 24.16,
+      "R2": 0.942
+    }
+  },
+  "E1_test": {
+    "aucune": {
+      "MAE": 48.39,
+      "RMSE": 84.26,
+      "R2": -0.024
+    },
+    "lineaire_simple": {
+      "MAE": 12.93,
+      "RMSE": 22.7,
+      "R2": 0.926
+    },
+    "lineaire_humidite": {
+      "MAE": 7.05,
+      "RMSE": 12.16,
+      "R2": 0.979
+    },
+    "xgboost": {
+      "MAE": 6.93,
+      "RMSE": 12.25,
+      "R2": 0.978
+    }
+  },
+  "E1_par_capteur": {
+    "LC_Changping": {
+      "MAE": 7.54,
+      "RMSE": 12.89,
+      "R2": 0.968
+    },
+    "LC_Dongsi": {
+      "MAE": 7.13,
+      "RMSE": 12.55,
+      "R2": 0.981
+    },
+    "LC_Guanyuan": {
+      "MAE": 7.55,
+      "RMSE": 12.94,
+      "R2": 0.978
+    },
+    "LC_Wanliu": {
+      "MAE": 6.0,
+      "RMSE": 10.1,
+      "R2": 0.985
+    }
+  },
+  "detection_pannes": {
+    "derive_LC_Guanyuan": {
+      "heures_de_panne": 504,
+      "part_heures_detectees": 0.952,
+      "delai_detection_h": 24
+    },
+    "bloque_LC_Changping": {
+      "heures_de_panne": 72,
+      "part_heures_detectees": 0.764,
+      "delai_detection_h": 11
+    },
+    "fausses_alertes_hors_panne": 0.0015
+  }
+}

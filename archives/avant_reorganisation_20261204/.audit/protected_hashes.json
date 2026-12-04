@@ -1,0 +1,14 @@
+{
+  "INTERFACE_RAHIL.md": "c5701db6fd783c9252887a1c069859519e5b211a1847891181d3dac42f3bc883",
+  "agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "agents/calibrateur.py": "f700da5f65e7b7ca9badb649071240f8a82b1fd9b356ee224dbb50664ada570d",
+  "agents/collecteur.py": "62ae75e26646c5bbe86c6f6177a6b49b3ca4b9c512a34fb039bb43702e9371e7",
+  "agents/critique.py": "d1b3924af2565a9bc2b480967c968f86b630326e5c61398b769fad5c23c848f6",
+  "agents/previsionniste.py": "208dee66f6e9aef68c021c0ae90115bcc5b9ace093865ce4e50eca6faec95746",
+  "agents/recommandeur.py": "5b7b67b256fa55b948f70f392d6d5dc4e75748e555ed44f74ff6120bc5726825",
+  "agents/regles.py": "60c58b7692a98d1c50d1448529645bdfb318939bbb39a2c5d707d9d2f74e0764",
+  "demo_zineb.py": "f7a597367770b05292cdca93f48508ee68b5e741ebf909b1700b664f577073c0",
+  "entrainer_calibrateur.py": "d782d3d452c2ba9842979414be4016b585122138a062e377575ccda83818fc0c",
+  "main.py": "606b592d714e00d2dbb484ce980c366add077de2c860d533c84686899734a68f",
+  "superviseur.py": "182debbee33300dc3674521817abaef692e754ebd2b5867c04ff1dbe637a7854"
+}

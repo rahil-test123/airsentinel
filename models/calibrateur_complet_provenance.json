@@ -1,0 +1,46 @@
+{
+  "modele": "models/calibrateur_complet.joblib",
+  "modele_sha256": "6b183eff0b0001f3645f35eb10a1e9a9728758de784eee4c987c9a183038fe1b",
+  "donnees_sha256": {
+    "data/reference_clean.csv": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
+    "data/low_cost_raw.csv": "6bcae8049ec61729bf81e6df217e3e0fa7788898a3e29e70cfb95b0b7b18c6fc",
+    "data/complet/cinquieme_capteur.csv": "c063f14f8e4e88dbf2067f4bbb3988b0cf71d751a0a2b1656bc0f46a950052db"
+  },
+  "script": "archives/avant_reorganisation_20261204/scripts/completer_experiences.py",
+  "script_sha256": "067fb67713b728ad81f0b8c6471b592c0273082270bba24d49f67b8554888173",
+  "genere_le": "2026-12-04T20:08:11+00:00",
+  "python": "3.13.18",
+  "systeme": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "simulation": "v3_modele_independant",
+  "methode_choisie": "polynomiale_humidite",
+  "erreur_max_apprise": 0.379,
+  "bandes": {
+    "normal": [
+      0.9,
+      1.11
+    ],
+    "derive": [
+      0.9,
+      1.11
+    ],
+    "panne": [
+      0.67,
+      1.5
+    ]
+  },
+  "commande": "python scripts/completer_experiences.py --etape calibration",
+  "script_avant_reorganisation": "scripts/completer_experiences.py",
+  "reorganisation": {
+    "date": "2026-12-04",
+    "script_actuel": "scripts/completer_experiences.py",
+    "script_actuel_sha256": "c0fb88442098c12fe001501151272afabce2abb4048c183303fdac27420b2e96",
+    "nature": "Renommage des imports et chemins, sans modification des modèles entraînés"
+  }
+}

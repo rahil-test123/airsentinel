@@ -1,15 +1,20 @@
 {
   "definition_interface": "pm25(t+h)>75 : seuil horaire, pas une norme journalière",
-  "definition_rapport": "moyenne glissante des 24 h terminant à t+h >75",
-  "limite_journaliere": "Le modèle ne produit pas les 24 valeurs futures nécessaires à une moyenne quotidienne. Le diagnostic proxy ci-dessous confronte le même seuil horaire à la classe journalière; ce n’est pas un détecteur journalier entraîné.",
+  "mesures": "précision, rappel, F1, exactitude équilibrée, MCC, ROC-AUC et PR-AUC ; MCC = 0 et exactitude équilibrée = 0,5 pour une règle qui répond toujours pareil",
   "horizons": {
     "24": {
       "Persistence": {
         "horaire": {
           "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3686677379859198,
           "precision": 0.5367586278156644,
-          "recall": 0.5391261480981786,
+          "rappel": 0.5391261480981786,
           "F1": 0.5379397830533047,
+          "exactitude_equilibree": 0.6337111301686008,
+          "MCC": 0.2671787400529194,
+          "ROC_AUC": 0.6975092397029948,
+          "PR_AUC": 0.5334811836317452,
           "matrice": [
             [
               48069,
@@ -19,16 +24,19 @@
               17763,
               20779
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 17933,
-          "faux_negatifs": 17763
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3915289256198347,
           "precision": 0.7379623889233312,
-          "recall": 0.6979380435844815,
+          "rappel": 0.6979380435844815,
           "F1": 0.717392396162925,
+          "exactitude_equilibree": 0.7692356381539336,
+          "MCC": 0.5442798047522993,
+          "ROC_AUC": 0.8661800193976235,
+          "PR_AUC": 0.7888749241300745,
           "matrice": [
             [
               53468,
@@ -38,90 +46,169 @@
               12364,
               28568
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 10144,
-          "faux_negatifs": 12364
+          ]
         }
       },
       "XGBoost": {
         "horaire": {
           "n": 104544,
-          "precision": 0.5338332369423449,
-          "recall": 0.6945150744642209,
-          "F1": 0.603664655804251,
+          "seuil": 75,
+          "prevalence": 0.3686677379859198,
+          "precision": 0.533967337577603,
+          "rappel": 0.7007161019147943,
+          "F1": 0.6060816876122083,
+          "exactitude_equilibree": 0.6717952801322706,
+          "MCC": 0.33170036886470633,
+          "ROC_AUC": 0.7333770384548489,
+          "PR_AUC": 0.5814064561299944,
           "matrice": [
             [
-              42627,
-              23375
+              42431,
+              23571
             ],
             [
-              11774,
-              26768
+              11535,
+              27007
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 23375,
-          "faux_negatifs": 11774
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
-          "precision": 0.6264483576969866,
-          "recall": 0.7674191341737516,
-          "F1": 0.6898051056821302,
+          "seuil": 75,
+          "prevalence": 0.3915289256198347,
+          "precision": 0.6337142631183519,
+          "rappel": 0.783054822632659,
+          "F1": 0.7005136050704841,
+          "exactitude_equilibree": 0.7459102321677412,
+          "MCC": 0.4803598082589908,
+          "ROC_AUC": 0.8189311965938646,
+          "PR_AUC": 0.7305443525815488,
           "matrice": [
             [
-              44881,
-              18731
+              45086,
+              18526
             ],
             [
-              9520,
-              31412
+              8880,
+              32052
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 18731,
-          "faux_negatifs": 9520
+          ]
         }
       },
       "Prophet": {
         "horaire": {
           "n": 104544,
-          "precision": 0.5144784407259717,
-          "recall": 0.7163613720097556,
-          "F1": 0.5988634391809822,
+          "seuil": 75,
+          "prevalence": 0.3686677379859198,
+          "precision": 0.5216005732496087,
+          "rappel": 0.7176846038088319,
+          "F1": 0.6041300383300755,
+          "exactitude_equilibree": 0.6666511561815591,
+          "MCC": 0.3216330494246217,
+          "ROC_AUC": 0.7261414148418878,
+          "PR_AUC": 0.5773581540592252,
           "matrice": [
             [
-              39946,
-              26056
+              40632,
+              25370
             ],
             [
-              10932,
-              27610
+              10881,
+              27661
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 26056,
-          "faux_negatifs": 10932
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
-          "precision": 0.620411433682406,
-          "recall": 0.8134222613114434,
-          "F1": 0.7039260872322882,
+          "seuil": 75,
+          "prevalence": 0.3915289256198347,
+          "precision": 0.6318945522430277,
+          "rappel": 0.8186748754031076,
+          "F1": 0.7132594744739951,
+          "exactitude_equilibree": 0.7558994071412821,
+          "MCC": 0.4996627265244459,
+          "ROC_AUC": 0.8437870991424551,
+          "PR_AUC": 0.7774229808243711,
           "matrice": [
             [
-              43241,
-              20371
+              44091,
+              19521
             ],
             [
-              7637,
-              33295
+              7422,
+              33510
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 20371,
-          "faux_negatifs": 7637
+          ]
+        }
+      },
+      "XGBoost_meteo": {
+        "horaire": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3686677379859198,
+          "precision": 0.7389497185473719,
+          "rappel": 0.8072232888796638,
+          "F1": 0.7715791431582864,
+          "exactitude_equilibree": 0.8203490160346321,
+          "MCC": 0.6302423974984747,
+          "ROC_AUC": 0.9058814284597709,
+          "PR_AUC": 0.8488962175019513,
+          "matrice": [
+            [
+              55011,
+              10991
+            ],
+            [
+              7430,
+              31112
+            ]
+          ]
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3915289256198347,
+          "precision": 0.7354582808825975,
+          "rappel": 0.7564985830157334,
+          "F1": 0.7458300716565304,
+          "exactitude_equilibree": 0.7907029166100487,
+          "MCC": 0.5786140121978894,
+          "ROC_AUC": 0.8554162726297798,
+          "PR_AUC": 0.8416490038370311,
+          "matrice": [
+            [
+              52474,
+              11138
+            ],
+            [
+              9967,
+              30965
+            ]
+          ]
+        }
+      },
+      "Toujours_depassement": {
+        "horaire": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3686677379859198,
+          "precision": 0.3686677379859198,
+          "rappel": 1.0,
+          "F1": 0.538724962609899,
+          "exactitude_equilibree": 0.5,
+          "MCC": 0.0,
+          "ROC_AUC": 0.5,
+          "PR_AUC": 0.3686677379859198,
+          "matrice": [
+            [
+              0,
+              66002
+            ],
+            [
+              0,
+              38542
+            ]
+          ]
         }
       }
     },
@@ -129,9 +216,15 @@
       "Persistence": {
         "horaire": {
           "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3659894398530762,
           "precision": 0.4117844595990907,
-          "recall": 0.416627463279494,
+          "rappel": 0.416627463279494,
           "F1": 0.4141918050250734,
+          "exactitude_equilibree": 0.536540097772332,
+          "MCC": 0.07290209475296751,
+          "ROC_AUC": 0.5478496732560548,
+          "PR_AUC": 0.4070339514461746,
           "matrice": [
             [
               43511,
@@ -141,16 +234,19 @@
               22321,
               15941
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 22771,
-          "faux_negatifs": 22321
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3888506274869911,
           "precision": 0.49261210994007026,
-          "recall": 0.4691036111384434,
+          "rappel": 0.4691036111384434,
           "F1": 0.4805705357592863,
+          "exactitude_equilibree": 0.5808392907003805,
+          "MCC": 0.16322074683165663,
+          "ROC_AUC": 0.6244330126707165,
+          "PR_AUC": 0.4831826259823901,
           "matrice": [
             [
               44250,
@@ -160,90 +256,169 @@
               21582,
               19070
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 19642,
-          "faux_negatifs": 21582
+          ]
         }
       },
       "XGBoost": {
         "horaire": {
           "n": 104544,
-          "precision": 0.44756547260686336,
-          "recall": 0.6217395849668078,
-          "F1": 0.520467324479839,
+          "seuil": 75,
+          "prevalence": 0.3659894398530762,
+          "precision": 0.4614047623645739,
+          "rappel": 0.6244315508859966,
+          "F1": 0.5306797863243117,
+          "exactitude_equilibree": 0.6018343747610635,
+          "MCC": 0.1962257852964334,
+          "ROC_AUC": 0.6349177540988262,
+          "PR_AUC": 0.4744732283234414,
           "matrice": [
             [
-              36919,
-              29363
+              38393,
+              27889
             ],
             [
-              14473,
-              23789
+              14370,
+              23892
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 29363,
-          "faux_negatifs": 14473
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
-          "precision": 0.47586167971101745,
-          "recall": 0.6221834104103119,
-          "F1": 0.5392733785339644,
+          "seuil": 75,
+          "prevalence": 0.3888506274869911,
+          "precision": 0.5006276433440837,
+          "rappel": 0.6376808029125258,
+          "F1": 0.5609035733991107,
+          "exactitude_equilibree": 0.6164832988456075,
+          "MCC": 0.2271474679923377,
+          "ROC_AUC": 0.6521228737973708,
+          "PR_AUC": 0.5152719208756006,
           "matrice": [
             [
-              36033,
-              27859
+              38034,
+              25858
             ],
             [
-              15359,
-              25293
+              14729,
+              25923
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 27859,
-          "faux_negatifs": 15359
+          ]
         }
       },
       "Prophet": {
         "horaire": {
           "n": 104544,
-          "precision": 0.43056900428353384,
-          "recall": 0.6856672416496785,
-          "F1": 0.5289687780387728,
+          "seuil": 75,
+          "prevalence": 0.3659894398530762,
+          "precision": 0.44189563091178174,
+          "rappel": 0.7179446970884951,
+          "F1": 0.5470694839981678,
+          "exactitude_equilibree": 0.5972572524397244,
+          "MCC": 0.19084626981504751,
+          "ROC_AUC": 0.6405883231726126,
+          "PR_AUC": 0.4860614757287227,
           "matrice": [
             [
-              31586,
-              34696
+              31588,
+              34694
             ],
             [
-              12027,
-              26235
+              10792,
+              27470
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 34696,
-          "faux_negatifs": 12027
+          ]
         },
         "journalier_proxy": {
           "n": 104544,
-          "precision": 0.47816382465411694,
-          "recall": 0.716692905638099,
-          "F1": 0.5736196017050097,
+          "seuil": 75,
+          "prevalence": 0.3888506274869911,
+          "precision": 0.48935074963001096,
+          "rappel": 0.7483026665354718,
+          "F1": 0.5917366946778712,
+          "exactitude_equilibree": 0.6257321258552273,
+          "MCC": 0.2496838786373832,
+          "ROC_AUC": 0.6806631675029887,
+          "PR_AUC": 0.5510270165318731,
           "matrice": [
             [
-              32096,
-              31796
+              32148,
+              31744
             ],
             [
-              11517,
-              29135
+              10232,
+              30420
             ]
-          ],
-          "ordre_matrice": "réel [0,1] en lignes, prédit [0,1] en colonnes",
-          "faux_positifs": 31796,
-          "faux_negatifs": 11517
+          ]
+        }
+      },
+      "XGBoost_meteo": {
+        "horaire": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3659894398530762,
+          "precision": 0.6477740251765428,
+          "rappel": 0.827113062568606,
+          "F1": 0.7265401701160509,
+          "exactitude_equilibree": 0.7837475333663162,
+          "MCC": 0.5479040465222828,
+          "ROC_AUC": 0.8730626150003286,
+          "PR_AUC": 0.8071620496030103,
+          "matrice": [
+            [
+              49074,
+              17208
+            ],
+            [
+              6615,
+              31647
+            ]
+          ]
+        },
+        "journalier_proxy": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3888506274869911,
+          "precision": 0.629290758366595,
+          "rappel": 0.756272754108039,
+          "F1": 0.6869630308244048,
+          "exactitude_equilibree": 0.7364050178854225,
+          "MCC": 0.4619677597575504,
+          "ROC_AUC": 0.8152782083639998,
+          "PR_AUC": 0.774960472311648,
+          "matrice": [
+            [
+              45781,
+              18111
+            ],
+            [
+              9908,
+              30744
+            ]
+          ]
+        }
+      },
+      "Toujours_depassement": {
+        "horaire": {
+          "n": 104544,
+          "seuil": 75,
+          "prevalence": 0.3659894398530762,
+          "precision": 0.3659894398530762,
+          "rappel": 1.0,
+          "F1": 0.5358598378219402,
+          "exactitude_equilibree": 0.5,
+          "MCC": 0.0,
+          "ROC_AUC": 0.5,
+          "PR_AUC": 0.3659894398530762,
+          "matrice": [
+            [
+              0,
+              66282
+            ],
+            [
+              0,
+              38262
+            ]
+          ]
         }
       }
     }

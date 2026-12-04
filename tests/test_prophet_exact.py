@@ -1,13 +1,14 @@
 """L'optimisation du replay évalue exactement Prophet, sans changer les agents."""
 import joblib
+from forecasting.stockage import charger
 import numpy as np
 import pandas as pd
-from rahil.features import build_features
-from rahil.models import predict,prophet_frame
+from forecasting.features import build_features
+from forecasting.models import predict,prophet_frame
 
 
 def test_numpy_prophet_matches_official_predict():
-    models=joblib.load('models/prophet_rahil.joblib')
+    models=charger('models/prophet.joblib')
     raw=pd.read_csv('data/reference_clean.csv',parse_dates=['timestamp'])
     d,x=build_features(raw,sorted(raw.station.unique()))
     valid=x.notna().all(axis=1)&d.split.eq('test')

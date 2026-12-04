@@ -22,7 +22,7 @@ def test_dashboard_cycle_horizons_and_station_filter(monkeypatch):
 
 def test_dashboard_requires_manual_approval(monkeypatch):
     monkeypatch.setenv('RAHIL_LLM_PROVIDER','disabled')
-    pred=pd.read_csv('outputs/rahil/predictions_test.csv')
+    pred=pd.read_csv('outputs/forecasting/predictions_test.csv')
     med=pred[pred.horizon_h.eq(24)].groupby('emise_a').pm25_pred.median()
     hour=med[med>=150].index[0]
     s=Superviseur(recommandeur=AgentRecommandeur(provider='disabled'),demander_validation=lambda c:None)

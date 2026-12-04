@@ -1,1 +1,0 @@
-Version antérieure v1, semaine de décembre. Résultats annuels causaux courants : outputs/E5_sans_boucles/ et resultats/E5_boucles_rahil.json. Conservé pour historique.

@@ -8,60 +8,157 @@
   ],
   "simulation": true,
   "periode": "2013-03-01 au 2017-02-28; apprentissage avant 2016-03-01",
-  "selection": "lineaire_humidite",
+  "selection": "polynomiale_humidite",
   "selection_validation": {
     "aucune": {
-      "MAE": 60.41,
-      "RMSE": 127.71,
-      "R2": -0.605
+      "MAE": 55.42,
+      "RMSE": 119.76,
+      "R2": -0.411
     },
     "lineaire_simple": {
-      "MAE": 18.37,
-      "RMSE": 43.32,
-      "R2": 0.815
+      "MAE": 20.2,
+      "RMSE": 40.69,
+      "R2": 0.837
     },
     "lineaire_humidite": {
-      "MAE": 7.16,
-      "RMSE": 13.51,
-      "R2": 0.982
+      "MAE": 9.14,
+      "RMSE": 16.29,
+      "R2": 0.974
+    },
+    "polynomiale_humidite": {
+      "MAE": 8.14,
+      "RMSE": 14.93,
+      "R2": 0.978
     },
     "xgboost": {
-      "MAE": 9.26,
-      "RMSE": 25.23,
-      "R2": 0.937
+      "MAE": 10.29,
+      "RMSE": 26.01,
+      "R2": 0.933
     }
   },
   "test_hors_pannes": {
     "aucune": {
-      "MAE": 46.1,
-      "RMSE": 81.05,
-      "R2": 0.049
+      "MAE": 41.77,
+      "RMSE": 73.88,
+      "R2": 0.21
     },
     "lineaire_simple": {
-      "MAE": 12.89,
-      "RMSE": 22.69,
-      "R2": 0.925
+      "MAE": 16.17,
+      "RMSE": 26.55,
+      "R2": 0.898
     },
     "lineaire_humidite": {
-      "MAE": 6.87,
-      "RMSE": 11.88,
-      "R2": 0.98
+      "MAE": 8.55,
+      "RMSE": 14.24,
+      "R2": 0.971
+    },
+    "polynomiale_humidite": {
+      "MAE": 8.08,
+      "RMSE": 13.49,
+      "R2": 0.974
     },
     "xgboost": {
-      "MAE": 6.77,
-      "RMSE": 12.08,
-      "R2": 0.979
+      "MAE": 8.09,
+      "RMSE": 13.95,
+      "R2": 0.972
     },
     "epa_barkjohn_2021_transfert": {
-      "MAE": 16.81,
-      "RMSE": 27.72,
-      "R2": 0.889
+      "MAE": 19.69,
+      "RMSE": 33.5,
+      "R2": 0.838
     }
   },
   "n_test": 41828,
+  "transfert_capteur_jamais_vu": {
+    "lineaire_humidite": {
+      "LC_Changping": {
+        "MAE": 16.26,
+        "RMSE": 25.62,
+        "R2": 0.872
+      },
+      "LC_Dongsi": {
+        "MAE": 8.64,
+        "RMSE": 14.75,
+        "R2": 0.973
+      },
+      "LC_Guanyuan": {
+        "MAE": 19.13,
+        "RMSE": 30.82,
+        "R2": 0.875
+      },
+      "LC_Tiantan": {
+        "MAE": 7.84,
+        "RMSE": 13.98,
+        "R2": 0.971
+      },
+      "LC_Wanliu": {
+        "MAE": 11.67,
+        "RMSE": 20.01,
+        "R2": 0.94
+      },
+      "moyenne_MAE": 12.708000000000002
+    },
+    "polynomiale_humidite": {
+      "LC_Changping": {
+        "MAE": 16.74,
+        "RMSE": 26.4,
+        "R2": 0.864
+      },
+      "LC_Dongsi": {
+        "MAE": 8.58,
+        "RMSE": 14.82,
+        "R2": 0.973
+      },
+      "LC_Guanyuan": {
+        "MAE": 18.94,
+        "RMSE": 30.14,
+        "R2": 0.88
+      },
+      "LC_Tiantan": {
+        "MAE": 7.64,
+        "RMSE": 13.51,
+        "R2": 0.973
+      },
+      "LC_Wanliu": {
+        "MAE": 11.56,
+        "RMSE": 20.21,
+        "R2": 0.939
+      },
+      "moyenne_MAE": 12.692000000000002
+    },
+    "xgboost": {
+      "LC_Changping": {
+        "MAE": 16.1,
+        "RMSE": 25.47,
+        "R2": 0.873
+      },
+      "LC_Dongsi": {
+        "MAE": 8.48,
+        "RMSE": 15.42,
+        "R2": 0.971
+      },
+      "LC_Guanyuan": {
+        "MAE": 17.77,
+        "RMSE": 27.22,
+        "R2": 0.902
+      },
+      "LC_Tiantan": {
+        "MAE": 7.53,
+        "RMSE": 13.56,
+        "R2": 0.973
+      },
+      "LC_Wanliu": {
+        "MAE": 11.4,
+        "RMSE": 20.09,
+        "R2": 0.939
+      },
+      "moyenne_MAE": 12.256
+    }
+  },
+  "simulation_version": "v3 : modèle d’erreur physique indépendant de la forme apprise par le Calibrateur (humidité au-delà de 35 %, réponse sous-linéaire, température)",
   "epa": "max(0,0.524*PM_cf1 -0.0862*RH +5.75). Référence PurpleAir/USA; application exploratoire à capteurs simulés, non validation instrumentale.",
   "epa_source": "https://amt.copernicus.org/articles/14/4617/2021/",
   "epa_selection": "Hors sélection automatique : domaine instrumental non vérifié",
   "preservation": "Les quatre capteurs initiaux sont inchangés; cinquième flux séparé, graine 42.",
-  "source_initiale_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18"
+  "source_initiale_sha256": "6bcae8049ec61729bf81e6df217e3e0fa7788898a3e29e70cfb95b0b7b18c6fc"
 }

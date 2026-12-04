@@ -1,0 +1,35 @@
+AirSentinel — Validation OpenAQ
+
+1. Créer le compte personnel : https://explore.openaq.org/register
+   Saisir nom, e-mail, mot de passe et sa confirmation ; valider l'e-mail si demandé.
+2. Récupérer sa clé : https://explore.openaq.org/account
+   Ne pas la mettre dans un message, une capture d'écran ou un fichier partagé.
+3. Dans le dossier du projet, lancer :
+   python scripts/valider_openaq.py --configurer --ville casablanca
+   Le terminal masque la saisie de la clé et l'enregistre dans .env.
+4. Vérifier aussi Pékin, sans ressaisir la clé :
+   python scripts/valider_openaq.py --ville pekin
+
+Résultats : data/actuelles/validation/validation_openaq_<ville>.json ; détails et
+mesures UTC dans les sous-dossiers datés. La clé et les en-têtes HTTP ne sont pas
+enregistrés dans ces preuves. Un contrôle sans clé produit « cle_absente » et
+ne prétend pas avoir validé la collecte.
+
+Une validation réussie exige le téléchargement de mesures horaires PM2.5 réelles.
+La seule liste des stations atteste l'accès, pas la présence de données récentes.
+Un historique ancien est étiqueté comme tel. Les licences et les instruments sont
+conservés pour qualifier les sources. « Non référence » n'implique pas « bas coût ».
+
+La disponibilité réelle d'au moins trois stations de référence et cinq capteurs
+bas coût sur six mois communs demande une étude de couverture séparée. Ce script
+ne l'atteste pas. Il ne remplace pas les données UCI et n'active pas de prévision
+actuelle avec les modèles historiques.
+
+La fiche propose de tester Casablanca d'abord. Pékin et les séries simulées sont
+des adaptations à expliquer. Une demande d'autorisation formelle n'est pas écrite
+dans la fiche ; le message PERIMETRE_PROJET.txt sert à clarifier ce périmètre.
+
+Documentation officielle consultée le 4 décembre 2026 :
+https://docs.openaq.org/using-the-api/api-key
+https://docs.openaq.org/resources/locations
+https://docs.openaq.org/resources/sensors

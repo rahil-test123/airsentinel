@@ -20,7 +20,10 @@ if __name__=='__main__':
     if a.reprendre and not a.decision:p.error('--decision requise pour reprendre')
     s=SystemeComplet(memoire='runtime/memoire.sqlite3',espace=a.profil,source=a.source,
         critique_llm=a.critique_llm,demander_validation=lambda c:None)
-    e=s.valider_cycle(a.reprendre,a.decision=='valider') if a.reprendre else s.cycle(a.heure,injecter_erreur_conseil=a.erreur_conseil)
+    try:
+        e=s.valider_cycle(a.reprendre,a.decision=='valider') if a.reprendre else s.cycle(a.heure,injecter_erreur_conseil=a.erreur_conseil)
+    except ValueError as err:
+        raise SystemExit(f'Décision impossible : {err}')
     afficher(e)
     Path('outputs/complet').mkdir(parents=True,exist_ok=True)
     forecast_fiche(e['previsions']).to_csv('outputs/complet/forecast_utc.csv',index=False)

@@ -1,0 +1,9 @@
+{
+  "calibrateur.joblib": "322a801c1e2adf4ed4d3c040ca9d9dce6c5685196ce149e910641ae268023015",
+  "calibrateur_complet.joblib": "6b183eff0b0001f3645f35eb10a1e9a9728758de784eee4c987c9a183038fe1b",
+  "prevision_journaliere.joblib": "199ca79ad55bb5ba6ca215fa2b019bf42394368161fe070de97edb9b92e8f768",
+  "previsionniste.joblib": "0fddd33cb3d50257de7405645ffe3a39d191a77f1894505c5a3aa78cff414b90",
+  "prophet.joblib": "e3d3bf0cb7820827e467e839c80653717b41765eb60dc5702d197718deafcbc3",
+  "xgboost_meteo.joblib": "23e25eb0de3679010d0995e39dbed302ab2d4f7dd87266db03d5632e4478d3e7",
+  "xgboost.joblib": "7d8f990616828ce00c9e0436fced30fc6dc3f5acb92d3679e905828afcd03e68"
+}

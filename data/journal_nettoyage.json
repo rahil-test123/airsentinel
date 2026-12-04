@@ -72,30 +72,44 @@
       "LC_Changping"
     ],
     "manquants_%": 3.37,
+    "version_simulation": "v3_modele_independant",
+    "modele": "pm25 x gain x [1 + kappa x max(HR-0,35 ; 0)^1,3 / (1-HR)] x (C/50)^(gamma-1) x [1 + beta_t x (T-15)] x (1 + derive x annees) x bruit + decalage",
     "parametres": {
       "LC_Dongsi": {
         "gain": 1.25,
         "decalage": 2.0,
         "derive_par_an": 0.02,
-        "panne": null
+        "panne": null,
+        "kappa": 0.09,
+        "gamma": 0.95,
+        "beta_t": 0.003
       },
       "LC_Guanyuan": {
         "gain": 1.35,
         "decalage": 3.0,
         "derive_par_an": 0.03,
-        "panne": "derive"
+        "panne": "derive",
+        "kappa": 0.12,
+        "gamma": 0.93,
+        "beta_t": -0.002
       },
       "LC_Wanliu": {
         "gain": 1.15,
         "decalage": 1.0,
         "derive_par_an": 0.01,
-        "panne": null
+        "panne": null,
+        "kappa": 0.08,
+        "gamma": 0.97,
+        "beta_t": 0.004
       },
       "LC_Changping": {
         "gain": 1.3,
         "decalage": 2.5,
         "derive_par_an": 0.05,
-        "panne": "bloque"
+        "panne": "bloque",
+        "kappa": 0.11,
+        "gamma": 0.94,
+        "beta_t": -0.003
       }
     }
   },

@@ -12,8 +12,8 @@ def run():
     e=sup.cycle('2016-04-10 12:00',injecter_erreur_conseil=True)
     row={'scenario':'llm_local_reel','heure':str(e['heure']),'statut':e['statut'],'critique':e['critique'],
          'conseil':e['conseil'],'journal':e['journal']}
-    Path('resultats/llm_reel_rahil.json').write_text(json.dumps(row,ensure_ascii=False,indent=2),encoding='utf-8')
-    path=Path('resultats/integration_rahil.json')
+    Path('resultats/validation_llm_individuelle.json').write_text(json.dumps(row,ensure_ascii=False,indent=2),encoding='utf-8')
+    path=Path('resultats/integration_forecasting.json')
     results=json.loads(path.read_text(encoding='utf-8')) if path.exists() else []
     results=[r for r in results if r['scenario']!='llm_local_reel']+[row]
     path.write_text(json.dumps(results,ensure_ascii=False,indent=2),encoding='utf-8')

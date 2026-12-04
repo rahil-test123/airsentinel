@@ -45,56 +45,57 @@ export async function addBatch({presentation,input}){
     if(n===5){
       s=base(presentation,'E1 · La correction réduit l’erreur des capteurs',n);
       text(s,'MAE de test en µg/m³ · cinq capteurs simulés, hors pannes',72,150,1120,45,23,muted);
-      chart(s,['Brut','Régression','Régr. + humidité','XGBoost','EPA (transfert)'],[{name:'MAE',values:Object.values(d.e1.test_hors_pannes).map(v=>v.MAE)}],70,210,1120,350);
-      text(s,'EPA 2021 : référence PurpleAir cf_1 appliquée ici à titre exploratoire',72,600,1120,48,21,muted);
+      chart(s,['Brut','Régression','Régr. + humidité','Polynomiale','XGBoost','EPA (transfert)'],[{name:'MAE',values:Object.values(d.e1.test_hors_pannes).map(v=>v.MAE)}],70,210,1120,350);
+      text(s,'Simulation v3 indépendante des modèles · capteur jamais vu : MAE '+d.e1.transfert_capteur_jamais_vu.polynomiale_humidite.moyenne_MAE.toFixed(1)+' · EPA exploratoire',72,600,1120,48,21,muted);
     }
     if(n===6){
       s=base(presentation,'Une évaluation qui respecte l’ordre du temps',n);
-      text(s,'Ajustement → sélection → intervalles → test',72,170,1120,65,35,teal,true);
-      text(s,'Jusqu’à nov. 2015     Déc. 2015–janv. 2016     Fév. 2016     Mars 2016–fév. 2017',72,280,1120,75,24);
-      text(s,'Purge de 48 heures à chaque frontière\nMême ensemble d’origines pour les candidats\nChoix du modèle sur la validation uniquement',72,390,1120,170,31);
-      text(s,'Variables : retards PM2.5, statistiques passées, météo disponible et temps cyclique',72,596,1120,50,22,muted);
+      text(s,'Cinq saisons pour choisir → ré-entraînement → test unique',72,170,1120,65,35,teal,true);
+      text(s,'Hiver 14-15 · printemps · été · automne 2015 · hiver 15-16     →     test mars 2016–fév. 2017',72,280,1120,75,24);
+      text(s,'Aucune cible ne traverse une frontière\nMême ensemble d’origines pour les candidats\nChoix du modèle sur la moyenne des cinq saisons',72,390,1120,170,31);
+      text(s,'Variables : historique PM2.5, pollution régionale, autres polluants, météo observée et météo prévue',72,596,1120,50,22,muted);
     }
     if(n===7){
-      s=base(presentation,'E2 · Le gain diminue à quarante-huit heures',n);
+      s=base(presentation,'E2 · Résultat vérifiable et expérience avec météo simulée',n);
       text(s,'MAE de concentration horaire sur le test (µg/m³)',72,150,1120,45,23,muted);
       chart(s,['+24 h','+48 h'],Object.entries(d.e2.modeles).map(([name,hs])=>({name,values:[hs['24'].test.MAE,hs['48'].test.MAE]})),70,205,1120,360);
-      text(s,'Prophet retenu en validation · R² test : 0,216 à +24 h ; 0,035 à +48 h',72,600,1120,50,23,muted);
+      text(s,'Sans météo prévue : MAE '+d.e2.modeles.XGBoost['24'].test.MAE.toFixed(2).replace('.',',')+' / '+d.e2.modeles.XGBoost['48'].test.MAE.toFixed(2).replace('.',',')+' · météo simulée (observations futures bruitées) : '+d.e2.modeles.XGBoost_meteo['24'].test.MAE.toFixed(2).replace('.',',')+' / '+d.e2.modeles.XGBoost_meteo['48'].test.MAE.toFixed(2).replace('.',','),72,600,1120,50,21,muted);
     }
     if(n===8){
       s=base(presentation,'Expliquer la prévision et montrer son incertitude',n);
-      text(s,'Prophet +24 h · moyenne |SHAP| (µg/m³) · contributions non causales',72,150,1120,60,23,muted);
-      const shap=(await fs.readFile(root+'/resultats/SHAP_prophet_importance_24.csv','utf8')).trim().split(/\r?\n/).slice(1,9).map(r=>r.split(','));
+      text(s,'XGBoost + météo simulée, +24 h · moyenne |SHAP| (µg/m³) · contributions non causales',72,150,1120,60,23,muted);
+      const shap=(await fs.readFile(root+'/resultats/SHAP_meteo_importance_24.csv','utf8')).trim().split(/\r?\n/).slice(1,9).map(r=>r.split(','));
       const ch=chart(s,shap.map(r=>r[0]),[{name:'Moyenne |SHAP|',values:shap.map(r=>Number(r[1]))}],100,220,1080,355);
       ch.barOptions={direction:'bar'};
-      text(s,'Intervalles nominaux 90 % · couverture test : 90,9 % et 93,3 %',72,610,1120,45,24,teal);
+      text(s,'Intervalles 90 % par niveau prévu · couverture test : '+(100*d.e2.intervalles['24'].couverture_test).toFixed(1).replace('.',',')+' % et '+(100*d.e2.intervalles['48'].couverture_test).toFixed(1).replace('.',',')+' %',72,610,1120,45,24,teal);
     }
     if(n===9){
-      s=base(presentation,'E3 · Un F1 élevé peut masquer un seuil peu discriminant',n);
+      s=base(presentation,'E3 · Mesurer la détection avec le MCC, pas le F1 seul',n);
       text(s,'Moyenne des 24 heures terminant à la cible · dépassement de 15 µg/m³',72,145,1120,65,23,muted);
-      const ch=chart(s,['Persistance','XGBoost','Prophet','Toujours dépassement'],[{name:'+24 h',values:[...Object.values(d.e3.horizons['24']).map(v=>v.test.F1),d.e3.reference_toujours_depassement['24'].F1]},{name:'+48 h',values:[...Object.values(d.e3.horizons['48']).map(v=>v.test.F1),d.e3.reference_toujours_depassement['48'].F1]}],70,230,1120,325);
-      ch.dataLabels={numberFormatCode:'0.000'};ch.yAxis={numberFormatCode:'0.00'};
-      text(s,'88,5 % de dépassements dans le test : comparer au prédicteur trivial',72,605,1120,48,24,teal,true);
+      const ordre=['Persistence','XGBoost','Prophet','XGBoost_meteo','Toujours_depassement'];
+      const ch=chart(s,['Persistance','XGBoost','Prophet','XGBoost + météo','Toujours dépassement'],['24','48'].map(h=>({name:'+'+h+' h',values:ordre.map(k=>d.e3.horizons[h][k].test.MCC)})),70,230,1120,325);
+      ch.dataLabels={numberFormatCode:'0.00'};ch.yAxis={numberFormatCode:'0.00'};
+      text(s,'88,5 % de dépassements : la règle « toujours dépassement » a un F1 de 0,94 mais un MCC de 0',72,605,1120,48,24,teal,true);
     }
     if(n===10){
-      s=base(presentation,'E4 · La calibration aide la MAE, pas tous les F1',n);
+      s=base(presentation,'E4 · Les capteurs calibrés valent presque une station',n);
       text(s,'MAE (µg/m³) · 43 371 origines communes sur cinq stations voisines',72,150,1120,55,23,muted);
-      chart(s,['Horaire +24','Horaire +48','Moyenne24 +24','Moyenne24 +48'],['brut','calibre'].map(name=>({name,values:[d.e4.resultats[name]['24'].horaire.MAE,d.e4.resultats[name]['48'].horaire.MAE,d.e4.resultats[name]['24'].journalier_15.MAE,d.e4.resultats[name]['48'].journalier_15.MAE]})),70,225,1120,340);
-      text(s,'F1 horaire à +24 h : 0,6105 brut → 0,6085 calibré · transfert expérimental',72,600,1120,55,23,muted);
+      chart(s,['Horaire +24','Horaire +48','Moyenne24 +24','Moyenne24 +48'],['reference','brut','calibre'].map(name=>({name:{reference:'Stations',brut:'Brut',calibre:'Calibré'}[name],values:[d.e4.resultats[name]['24'].horaire.MAE,d.e4.resultats[name]['48'].horaire.MAE,d.e4.resultats[name]['24'].journalier_15.MAE,d.e4.resultats[name]['48'].journalier_15.MAE]})),70,225,1120,340);
+      text(s,'Mêmes origines pour les trois sources · transfert expérimental sur cinq stations voisines',72,600,1120,55,23,muted);
     }
     if(n===11){
       s=base(presentation,'E5 · Les boucles interceptent les erreurs injectées',n);
       const e=d.e5.resultats;
       chart(s,['Sans boucles','Avec boucles'],[{name:'Conseils faux publiés',values:[e.sans_boucles.conseils_faux_publies,e.avec_boucles.conseils_faux_publies]}],70,200,650,355);
-      text(s,'1 460 cycles par configuration\n275 erreurs de conseil injectées\nCinq capteurs simulés',780,245,430,180,27);
+      text(s,'1 460 cycles par configuration\n'+e.avec_boucles.erreurs_conseil_injectees+' erreurs de conseil injectées\nCinq capteurs simulés',780,245,430,180,27);
       text(s,'MAE capteurs : '+e.sans_boucles.erreur_capteurs_MAE.toFixed(2)+' → '+e.avec_boucles.erreur_capteurs_MAE.toFixed(2)+' µg/m³',780,480,430,65,27,teal,true);
       text(s,'Conseils déterministes pour isoler les boucles · approbations humaines simulées dans E5',72,600,1120,55,21,muted);
     }
     if(n===12){
-      s=base(presentation,'SQLite conserve l’attente après redémarrage',n);
+      s=base(presentation,'Pause native LangGraph, conservée après redémarrage',n);
       text(s,'Critique valide → risque très élevé → conseil en attente',72,175,1120,70,32,teal,true);
       text(s,'Le brouillon et le journal sont enregistrés\nLe programme peut être fermé puis relancé\nLa publication attend une décision explicite',72,290,1120,180,31);
-      text(s,'Preuve réelle : deux instances distinctes, état restauré puis validation\nPause applicative persistante ; pas un checkpoint natif LangGraph',72,550,1120,90,24,muted);
+      text(s,'interrupt() + SqliteSaver : le graphe reprend au même nœud avec Command(resume)\nDeux décisions simultanées sur un même cycle sont refusées',72,550,1120,90,24,muted);
     }
     if(n===13){
       s=base(presentation,'Une interface pour examiner la décision',n);
@@ -104,7 +105,7 @@ export async function addBatch({presentation,input}){
     if(n===14){
       s=base(presentation,'Ce que la démonstration établit — et ses limites',n);
       text(s,'Un protocole reproductible et des décisions vérifiables',72,165,1120,65,33,teal,true);
-      text(s,'Données historiques ; cinq capteurs simulés\nPrévision à +48 h encore peu précise\nCollecte météo testée ; clé OpenAQ à configurer\nDonnées actuelles : modèles historiques désactivés',72,280,1120,235,30);
+      text(s,'Données historiques ; cinq capteurs simulés\nMétéo prévue simulée pour le rejeu historique\nCollecte météo testée ; clé OpenAQ à configurer\nDonnées actuelles : modèles historiques désactivés',72,280,1120,235,30);
       text(s,'Suite : réseau réel documenté, validation récente et adaptation au territoire',72,585,1120,65,25,muted);
     }
     if(n===15){

@@ -1,0 +1,207 @@
+{
+  "statut": "Comparaison hors ligne exécutée et source calibre disponible dans SystemeComplet",
+  "capteurs": [
+    "LC_Changping",
+    "LC_Dongsi",
+    "LC_Guanyuan",
+    "LC_Tiantan",
+    "LC_Wanliu"
+  ],
+  "origines_communes": 43371,
+  "resultats": {
+    "brut": {
+      "24": {
+        "horaire": {
+          "n": 43371,
+          "MAE": 55.99018412300314,
+          "RMSE": 77.98714511458923,
+          "R2": 0.11526433603979525,
+          "biais": 17.2602430500108,
+          "seuil": 75,
+          "precision": 0.49499241274658573,
+          "rappel": 0.7964353293047671,
+          "F1": 0.610532718807758,
+          "matrice": [
+            [
+              13676,
+              13312
+            ],
+            [
+              3335,
+              13048
+            ]
+          ],
+          "prevalence": 0.3777408867676558
+        },
+        "journalier_15": {
+          "n": 43371,
+          "MAE": 41.37184853988873,
+          "RMSE": 62.08491857867799,
+          "R2": 0.2602436611595619,
+          "biais": 25.754610849372373,
+          "seuil": 15,
+          "precision": 0.9075628265443627,
+          "rappel": 0.9868637532133676,
+          "F1": 0.9455535166689245,
+          "matrice": [
+            [
+              561,
+              3910
+            ],
+            [
+              511,
+              38389
+            ]
+          ],
+          "prevalence": 0.8969126835904175
+        }
+      },
+      "48": {
+        "horaire": {
+          "n": 43371,
+          "MAE": 59.730815253131595,
+          "RMSE": 82.23872562795155,
+          "R2": 0.014402853165651708,
+          "biais": 5.948133101014271,
+          "seuil": 75,
+          "precision": 0.4278542633300373,
+          "rappel": 0.6919670316152048,
+          "F1": 0.5287648054145516,
+          "matrice": [
+            [
+              12069,
+              15044
+            ],
+            [
+              5008,
+              11250
+            ]
+          ],
+          "prevalence": 0.37485877660187683
+        },
+        "journalier_15": {
+          "n": 43371,
+          "MAE": 50.42194395340102,
+          "RMSE": 69.5346680520853,
+          "R2": 0.0701952736601894,
+          "biais": 9.904124086766403,
+          "seuil": 15,
+          "precision": 0.8992597435957312,
+          "rappel": 0.990152216394117,
+          "F1": 0.9425197332191152,
+          "matrice": [
+            [
+              165,
+              4314
+            ],
+            [
+              383,
+              38509
+            ]
+          ],
+          "prevalence": 0.8967282285398077
+        }
+      }
+    },
+    "calibre": {
+      "24": {
+        "horaire": {
+          "n": 43371,
+          "MAE": 52.537744397438246,
+          "RMSE": 73.43470270047665,
+          "R2": 0.21554114193578433,
+          "biais": 5.051659929660785,
+          "seuil": 75,
+          "precision": 0.5123804751764166,
+          "rappel": 0.7490081181712751,
+          "F1": 0.6084994545274224,
+          "matrice": [
+            [
+              15310,
+              11678
+            ],
+            [
+              4112,
+              12271
+            ]
+          ],
+          "prevalence": 0.3777408867676558
+        },
+        "journalier_15": {
+          "n": 43371,
+          "MAE": 32.29098298904034,
+          "RMSE": 46.95138722172165,
+          "R2": 0.576928938378374,
+          "biais": 4.529590514055394,
+          "seuil": 15,
+          "precision": 0.9074833781298628,
+          "rappel": 0.9894601542416452,
+          "F1": 0.9467004451877905,
+          "matrice": [
+            [
+              547,
+              3924
+            ],
+            [
+              410,
+              38490
+            ]
+          ],
+          "prevalence": 0.8969126835904175
+        }
+      },
+      "48": {
+        "horaire": {
+          "n": 43371,
+          "MAE": 59.039153117071585,
+          "RMSE": 81.59575842020587,
+          "R2": 0.029754000344037412,
+          "biais": 5.459851437871728,
+          "seuil": 75,
+          "precision": 0.43200416604671926,
+          "rappel": 0.7143560093492435,
+          "F1": 0.5384080478420101,
+          "matrice": [
+            [
+              11843,
+              15270
+            ],
+            [
+              4644,
+              11614
+            ]
+          ],
+          "prevalence": 0.37485877660187683
+        },
+        "journalier_15": {
+          "n": 43371,
+          "MAE": 48.83500195718377,
+          "RMSE": 68.0749572639256,
+          "R2": 0.10882348582130585,
+          "biais": 5.280094649706441,
+          "seuil": 15,
+          "precision": 0.8997329618019273,
+          "rappel": 0.9962717268332819,
+          "F1": 0.9455446148590114,
+          "matrice": [
+            [
+              161,
+              4318
+            ],
+            [
+              145,
+              38747
+            ]
+          ],
+          "prevalence": 0.8967282285398077
+        }
+      }
+    }
+  },
+  "protocole": "Substitution des séries PM2.5 des cinq stations voisines; météo de référence conservée; ffill maximal 3 h, origines communes aux deux bras; aucune sélection sur le test",
+  "limites": [
+    "Capteurs simulés, pas de vérité indépendante au point du capteur",
+    "Transfert des modèles entraînés sur stations officielles",
+    "Repli officiel et exclusions de l’agent opérationnel absents de cette ablation isolée"
+  ]
+}

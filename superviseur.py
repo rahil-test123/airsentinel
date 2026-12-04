@@ -21,7 +21,10 @@ from typing import Any, Callable, Optional, TypedDict
 
 import numpy as np
 import pandas as pd
+import uuid
+
 from langgraph.graph import END, START, StateGraph
+from langgraph.types import Command, interrupt
 
 from agents.calibrateur import AgentCalibrateur
 from agents.collecteur import AgentCollecteur
@@ -57,13 +60,17 @@ class Etat(TypedDict, total=False):
 class Superviseur:
     def __init__(self, dossier="data", modele_calibrateur="models/calibrateur.joblib",
                  avec_boucles=True, demander_validation: Optional[Callable] = None,
-                 previsionniste=None, recommandeur=None):
+                 previsionniste=None, recommandeur=None, checkpointer=None):
         """
         avec_boucles=False : pipeline linéaire sans Critique, sans exclusion ni recalibration
                              (sert de point de comparaison pour l'expérience E5).
         demander_validation : fonction appelée quand le risque est très élevé. Elle reçoit le
                              conseil et renvoie True (validé), False (refusé) ou None (en attente).
                              Si elle est absente, la validation est accordée automatiquement et notée.
+        checkpointer : sauvegarde native de LangGraph (par exemple SqliteSaver). Avec elle, la
+                             validation humaine devient une vraie PAUSE du graphe (`interrupt`) :
+                             le cycle s'arrête, peut être repris plus tard, même après un redémarrage,
+                             avec `reprendre(identifiant, True/False)`.
         """
         self.collecteur = AgentCollecteur(dossier)
         self.calibrateur = AgentCalibrateur.charger(modele_calibrateur)
@@ -72,6 +79,7 @@ class Superviseur:
         self.critique = AgentCritique()
         self.avec_boucles = avec_boucles
         self.demander_validation = demander_validation
+        self.checkpointer = checkpointer
         self.graphe = self._construire()
 
     # ------------------------------------------------------------------ outils
@@ -120,6 +128,16 @@ class Superviseur:
 
     def _validation_humaine(self, etat):
         c = etat["conseil"]
+        if self.checkpointer is not None and self.demander_validation is not None:
+            # Pause native : le graphe s'arrête ici et sa sauvegarde est écrite dans SQLite.
+            # À la reprise, `interrupt` renvoie la décision de l'opérateur (True ou False).
+            rep = interrupt({"conseil": c, "question": "Publier ce conseil ?"})
+            if type(rep) is not bool:
+                raise ValueError("Décision booléenne explicite requise")
+            statut = "validé" if rep else "refusé"
+            etat["validation"] = {"statut": statut, "requise": True}
+            self._note(etat, "validation humaine", f"risque très élevé : conseil {statut} par l'opérateur après reprise du graphe")
+            return etat
         if self.demander_validation is None:
             etat["validation"] = {"statut": "validé automatiquement", "requise": True}
             self._note(etat, "validation humaine", "risque très élevé : validation accordée automatiquement (mode démo)")
@@ -200,7 +218,7 @@ class Superviseur:
         else:
             g.add_edge("recommandeur", "publier")
         g.add_edge("publier", END)
-        return g.compile()
+        return g.compile(checkpointer=self.checkpointer)
 
     # ------------------------------------------------------------------ utilisation
     def cycle(self, heure, **options):
@@ -213,7 +231,37 @@ class Superviseur:
             self.calibrateur.reinitialiser()
             self._note(etat, "mémoire effacée", "saut dans le temps : les exclusions et corrections précédentes ne s'appliquent plus")
         self._derniere_heure = heure
-        return self.graphe.invoke(etat, {"recursion_limit": 50})
+        if self.checkpointer is None:
+            return self.graphe.invoke(etat, {"recursion_limit": 50})
+        ident = etat.pop("cycle_id", None) or str(uuid.uuid4())
+        config = {"recursion_limit": 50, "configurable": {"thread_id": ident}}
+        out = self.graphe.invoke(etat, config, durability="exit")
+        if "__interrupt__" in out:
+            # Le graphe est en pause avant publication : on prépare l'affichage sans publier.
+            out = dict(self.graphe.get_state(config).values)
+            out["validation"] = {"statut": "en attente", "requise": True}
+            out["conseil_publie"], out["statut"] = None, "conseil en attente"
+            out["capteurs"] = self._etat_capteurs(out)
+            self._note(out, "validation humaine", "risque très élevé : graphe en pause, en attente de la décision de l'opérateur")
+        out["cycle_id"] = ident
+        return out
+
+    def en_pause(self, ident):
+        """Le cycle `ident` est-il arrêté sur la validation humaine ?"""
+        if self.checkpointer is None:
+            return False
+        return bool(self.graphe.get_state({"configurable": {"thread_id": ident}}).next)
+
+    def reprendre(self, ident, approuve):
+        """Reprend un cycle en pause avec la décision de l'opérateur (True : publier, False : refuser)."""
+        if type(approuve) is not bool:
+            raise TypeError("Décision booléenne explicite requise")
+        if not self.en_pause(ident):
+            raise ValueError("Ce cycle n'est pas en pause")
+        config = {"recursion_limit": 50, "configurable": {"thread_id": ident}}
+        out = dict(self.graphe.invoke(Command(resume=approuve), config, durability="exit"))
+        out["cycle_id"] = ident
+        return out
 
     def _etat_capteurs(self, etat):
         """Dernière valeur et statut de chaque capteur bas coût, pour la carte."""

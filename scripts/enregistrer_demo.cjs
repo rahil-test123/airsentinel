@@ -1,9 +1,12 @@
 // Enregistrement du vrai tableau de bord local, avec légendes de démonstration.
-const {chromium}=require('C:/Program Files/WindowsApps/OpenAI.CodexPrimaryRuntime.v26-1123-915-0_26.1123.915.0_x64__3k8sg7r9htsxt/dependencies/node/node_modules/playwright');
+// Utilisation : npm i playwright ; node scripts/enregistrer_demo.cjs (Streamlit lancé sur le port 8501).
+// CHROME_PATH : navigateur à utiliser (Edge ou Chrome) ; PLAYWRIGHT_MODULE : chemin du module si non installé localement.
+const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
 const fs=require('node:fs/promises');
-const root='C:/Users/hp/Documents/ChatGPT/ai agentique';
+const path=require('node:path');
+const root=path.resolve(__dirname,'..').replace(/\\/g,'/');
 (async()=>{
- const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const browser=await chromium.launch({executablePath:process.env.CHROME_PATH||(process.platform==='win32'?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':undefined),headless:true});
  const context=await browser.newContext({viewport:{width:1536,height:1050},recordVideo:{dir:root+'/.audit/finalisation_20261202/video_brute',size:{width:1280,height:876}}});
  const page=await context.newPage();
  const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -16,7 +19,7 @@ const root='C:/Users/hp/Documents/ChatGPT/ai agentique';
  try{
   await page.goto('http://127.0.0.1:8501');
   await page.getByRole('button',{name:'Lancer l’analyse',exact:true}).waitFor({timeout:60000});
-  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.js-plotly-plot')).some(p=>p._fullLayout?.map?._subplot?.map?.loaded()),{},{timeout:20000});
+  await page.waitForFunction(()=>Array.from(document.querySelectorAll('.js-plotly-plot')).some(p=>p._fullLayout?.map?._subplot?.map?.loaded()||p._fullLayout?.xaxis),{},{timeout:30000}).catch(()=>{});
   await caption('AirSentinel · Démonstration sur données historiques de Pékin · cinq capteurs simulés');
   console.log('Accueil chargé');
   await page.screenshot({path:root+'/.audit/interface_20261202/accueil.png',fullPage:true});
@@ -31,13 +34,13 @@ const root='C:/Users/hp/Documents/ChatGPT/ai agentique';
   await until(80);await tab('Parcours des agents');
   await caption('Le graphe montre le parcours réel et les renvois du Critique');
   await until(95);await tab('Calibration et contrôle');
-  await caption('E1 : comparaison sur cinq capteurs simulés · EPA est une référence de transfert exploratoire');
+  await caption('E1 : simulation indépendante des modèles · correction des capteurs et détection des pannes');
   await until(115);await tab('Évaluation');
-  await caption('E3 : cible moyenne sur 24 heures au seuil de 15 · E4 : mêmes origines brutes et calibrées');
+  await caption('E2 : météo prévue · E3 : MCC face à « toujours dépassement » · E4 : stations, brut, calibré');
   await until(135);await scenario('Risque très élevé (28/01/2017)');await run('2017-01-28');
   const pending=page.getByRole('button',{name:'Valider et publier',exact:true});
   if(await pending.isVisible()){
-    await caption('Risque très élevé : le conseil reste en attente dans SQLite avant décision explicite');
+    await caption('Risque très élevé : le graphe LangGraph est en pause, sauvegardé dans SQLite, jusqu’à la décision');
     await page.screenshot({path:root+'/.audit/finalisation_20261202/validation_humaine.png',fullPage:true});
     await until(160);await pending.click();
     await page.getByText('Conseil publié',{exact:false}).first().waitFor({timeout:30000});

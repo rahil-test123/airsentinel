@@ -9,7 +9,7 @@ Tous les fichiers ont passé `verifier_donnees.py` sans erreur.
 | Fichier | Contenu | Qui l'utilise |
 |---|---|---|
 | `data/reference_clean.csv` | 12 stations officielles, 420 768 lignes, nettoyées et complètes | **Rahil** (prévision) |
-| `data/low_cost_raw.csv` | 4 capteurs bas coût **simulés**, mesures brutes avec défauts | Zineb (Calibrateur) |
+| `data/low_cost_raw.csv` | 4 capteurs bas coût **simulés** (simulation v3, modèle d’erreur indépendant), mesures brutes avec défauts ; le 5e capteur est dans `data/complet/` | Zineb (Calibrateur) |
 | `data/stations.csv` | Nom, latitude, longitude et zone des 12 stations | Rahil (carte Streamlit) |
 | `data/journal_nettoyage.json` | Tout ce qui a été corrigé, chiffré | Rapport |
 | `figures/` | 5 graphiques de contrôle | Rapport |
@@ -21,7 +21,7 @@ Tous les fichiers ont passé `verifier_donnees.py` sans erreur.
 ```python
 import pandas as pd
 df = pd.read_csv("data/reference_clean.csv", parse_dates=["timestamp"])
-train = df[df.split == "train"]   # mars 2013 -> février 2016
+train = df[df.split == "train"]   # mars 2013 -> février 2016 (sélection des modèles : 5 saisons, voir forecasting/protocole.py)
 test  = df[df.split == "test"]    # mars 2016 -> février 2017
 ```
 

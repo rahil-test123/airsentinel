@@ -17,8 +17,21 @@ class CollecteurComplet(AgentCollecteur):
             self.lc = pd.concat([self.lc,extra.drop(columns='sim_fault')],ignore_index=True)
 
 
+def sauvegarde_langgraph(chemin):
+    """Sauvegarde native LangGraph dans le même fichier SQLite que la mémoire du projet."""
+    import sqlite3
+    from langgraph.checkpoint.sqlite import SqliteSaver
+    from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+    Path(chemin).parent.mkdir(parents=True, exist_ok=True)
+    conn = sqlite3.connect(str(chemin), check_same_thread=False, timeout=30)
+    # Les tableaux pandas de l'état sont sérialisés par pickle (fichier local de confiance).
+    return SqliteSaver(conn, serde=JsonPlusSerializer(pickle_fallback=True))
+
+
 class SystemeComplet(Base):
     def __init__(self, dossier='data', memoire=None, espace='demo', source='reference', critique_llm=False, **kwargs):
+        if memoire:
+            kwargs.setdefault('checkpointer', sauvegarde_langgraph(memoire))
         modele = Path('models/calibrateur_complet.joblib')
         if modele.exists():
             kwargs.setdefault('modele_calibrateur',str(modele))
@@ -43,6 +56,7 @@ class SystemeComplet(Base):
 
     def cycle(self,heure,**options):
         out = super().cycle(heure,**options)
+        out = dict(out)
         # LangGraph élimine les clés qui ne sont pas déclarées dans son schéma.
         mode = getattr(self.previsionniste,'mode','reference')
         out['source_prevision'] = mode
@@ -53,4 +67,18 @@ class SystemeComplet(Base):
     def valider_cycle(self,ident,approuve):
         if not self.memoire:
             raise ValueError('Mémoire persistante requise')
+        if type(approuve) is not bool:
+            raise TypeError('Décision booléenne explicite requise')
+        if self.en_pause(ident):
+            # Reprise native du graphe LangGraph ; la réservation empêche une double décision.
+            self.memoire.reserver(ident)
+            try:
+                out = self.reprendre(ident,approuve)
+            except Exception:
+                self.memoire.liberer(ident)
+                raise
+            out['source_prevision'] = getattr(self.previsionniste,'mode','reference')
+            self.memoire.sauver(out,self._memoire_agents())
+            return out
+        # Cycles enregistrés avant la sauvegarde native : ancienne reprise par l'état stocké
         return self.memoire.decider(ident,approuve)

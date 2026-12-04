@@ -1,13 +1,48 @@
 {
-  "nettoyage_version": "causal_v2_2026-12-01",
-  "calibrateur_sha256": "df447c9b11c6aebc2b29512c5e0a79bc8fee1a127769a3e35cd13b3d1019d152",
-  "reference_sha256": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
-  "bas_cout_raw_sha256": "e82b80ec5bff70f5bbdb5cc61f6bff64c7770db07c87494712bebb7e58d92b18",
-  "script_sha256": "1c3e3be3549edc959daf53edaa3a02dbd05486844d2b63b45c911412d93a4b58",
-  "filtre_apprentissage": "split=train et pm25_raw non manquant",
+  "modele": "models/calibrateur.joblib",
+  "modele_sha256": "322a801c1e2adf4ed4d3c040ca9d9dce6c5685196ce149e910641ae268023015",
+  "donnees_sha256": {
+    "data/reference_clean.csv": "147631e5e9fff4183fd7bea5072c371e47d904a9c475c8c77a17b0cd180e21b7",
+    "data/low_cost_raw.csv": "6bcae8049ec61729bf81e6df217e3e0fa7788898a3e29e70cfb95b0b7b18c6fc"
+  },
+  "script": "archives/avant_reorganisation_20261204/entrainer_calibrateur.py",
+  "script_sha256": "d782d3d452c2ba9842979414be4016b585122138a062e377575ccda83818fc0c",
+  "genere_le": "2026-12-04T20:08:48+00:00",
+  "python": "3.13.18",
+  "systeme": "Linux-6.18.44-fc-v1252-x86_64-with-glibc2.39",
+  "versions": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "sklearn": "1.9.1",
+    "xgboost": "3.4.1",
+    "joblib": "1.6.0"
+  },
+  "simulation": "v3_modele_independant (journal_nettoyage.json)",
+  "methode_choisie": "polynomiale_humidite",
+  "erreur_max_apprise": 0.383,
+  "bandes": {
+    "normal": [
+      0.89,
+      1.12
+    ],
+    "derive": [
+      0.89,
+      1.12
+    ],
+    "panne": [
+      0.67,
+      1.5
+    ]
+  },
   "selection_validation": "2015-09-01 au 2016-02-29",
   "reentrainement": "split=train : 2013-03-01 au 2016-02-29",
   "test": "2016-03-01 au 2017-02-28",
-  "commande_executee": "python entrainer_calibrateur.py",
-  "preuve": "Script original exécuté sans modification, artefact associé par empreinte"
+  "commande": "python entrainer_calibrateur.py",
+  "script_avant_reorganisation": "entrainer_calibrateur.py",
+  "reorganisation": {
+    "date": "2026-12-04",
+    "script_actuel": "entrainer_calibrateur.py",
+    "script_actuel_sha256": "be7f722ba88ca2cb237c298292e4f49be892b7edc72d75d56d17e60cbcd5c5c2",
+    "nature": "Renommage des imports et chemins, sans modification des modèles entraînés"
+  }
 }

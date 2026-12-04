@@ -1,0 +1,124 @@
+{
+  "24": {
+    "modele": "XGBoost + météo prévue (retenu)",
+    "methode": "TreeExplainer exact, 600 observations test, graine 31",
+    "limite": "Contributions du modèle, pas des causes physiques prouvées",
+    "top_variables": {
+      "prev_humidity": 17.322607040405273,
+      "prev_dewpoint": 16.65903663635254,
+      "dewpoint": 10.951229095458984,
+      "prev_moy_temperature": 8.34273910522461,
+      "reg_pm25": 7.860813140869141,
+      "prev_moy_rain_sum": 7.626543045043945,
+      "prev_pressure": 6.72029447555542,
+      "month_cos": 6.389936923980713,
+      "pm25_now": 6.204297065734863,
+      "prev_moy_humidity": 5.681747913360596
+    },
+    "exemples": [
+      {
+        "cas": "faible",
+        "station": "Dongsi",
+        "emise_a": "2016-11-13 16:00:00",
+        "prediction": -17.488197326660156,
+        "base": 80.55448913574219,
+        "contributions_principales": {
+          "prev_humidity": -45.132240295410156,
+          "prev_dewpoint": -34.64669418334961,
+          "prev_pressure": -9.307486534118652,
+          "humidity": -4.557419300079346,
+          "prev_moy_humidity": -4.282378673553467
+        }
+      },
+      {
+        "cas": "typique",
+        "station": "Changping",
+        "emise_a": "2016-09-04 02:00:00",
+        "prediction": 61.879573822021484,
+        "base": 80.55448913574219,
+        "contributions_principales": {
+          "dewpoint": -15.028407096862793,
+          "prev_dewpoint": 14.68475341796875,
+          "prev_humidity": 11.276968002319336,
+          "month_cos": -8.176152229309082,
+          "prev_moy_temperature": -6.584785461425781
+        }
+      },
+      {
+        "cas": "eleve",
+        "station": "Guanyuan",
+        "emise_a": "2017-01-05 23:00:00",
+        "prediction": 356.88824462890625,
+        "base": 80.55448913574219,
+        "contributions_principales": {
+          "prev_humidity": 44.72069549560547,
+          "reg_pm25": 31.039920806884766,
+          "prev_moy_temperature": 28.98430633544922,
+          "pressure": 24.364418029785156,
+          "pm25_now": 18.101512908935547
+        }
+      }
+    ]
+  },
+  "48": {
+    "modele": "XGBoost + météo prévue (retenu)",
+    "methode": "TreeExplainer exact, 600 observations test, graine 31",
+    "limite": "Contributions du modèle, pas des causes physiques prouvées",
+    "top_variables": {
+      "prev_dewpoint": 22.863040924072266,
+      "prev_humidity": 15.918416023254395,
+      "prev_moy_temperature": 13.293946266174316,
+      "prev_moy_rain_sum": 9.705177307128906,
+      "month_cos": 9.188863754272461,
+      "prev_pressure": 9.099119186401367,
+      "pressure": 7.775930404663086,
+      "dewpoint": 7.535542011260986,
+      "prev_moy_humidity": 4.633426666259766,
+      "month": 3.9751040935516357
+    },
+    "exemples": [
+      {
+        "cas": "faible",
+        "station": "Huairou",
+        "emise_a": "2016-10-27 06:00:00",
+        "prediction": -9.17768383026123,
+        "base": 80.56063842773438,
+        "contributions_principales": {
+          "prev_moy_rain_sum": -31.477766036987305,
+          "prev_temperature": -14.116902351379395,
+          "prev_humidity": 13.654687881469727,
+          "prev_pressure": -12.921659469604492,
+          "prev_dewpoint": -11.209759712219238
+        }
+      },
+      {
+        "cas": "typique",
+        "station": "Dongsi",
+        "emise_a": "2016-05-06 05:00:00",
+        "prediction": 71.56624603271484,
+        "base": 80.56063842773438,
+        "contributions_principales": {
+          "prev_moy_temperature": -13.324637413024902,
+          "month_cos": -6.993229389190674,
+          "prev_dewpoint": -6.387013912200928,
+          "prev_moy_rain_sum": 5.8169145584106445,
+          "prev_moy_v": 5.504605770111084
+        }
+      },
+      {
+        "cas": "eleve",
+        "station": "Guanyuan",
+        "emise_a": "2016-12-19 21:00:00",
+        "prediction": 344.1039123535156,
+        "base": 80.56063842773438,
+        "contributions_principales": {
+          "prev_moy_temperature": 46.24620819091797,
+          "prev_humidity": 43.128273010253906,
+          "prev_dewpoint": 32.11642074584961,
+          "prev_moy_humidity": 29.4585018157959,
+          "dewpoint": 27.58749008178711
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+AirSentinel — Périmètre du prototype expérimental
+
+Le plan de travail a été rédigé par l'équipe. Il ne s'agit pas d'une fiche imposée
+par le professeur. Le projet retenu ne nécessite ni achat ni installation de capteurs.
+
+Le prototype combine les observations horaires réelles des douze stations UCI
+de Pékin (2013–2017) et cinq séries de capteurs bas coût simulées. Les défauts
+connus des simulations servent à évaluer la calibration et les décisions des agents.
+Ces séries ne sont pas présentées comme les mesures d'appareils physiques.
+
+Les six rôles, les boucles de contrôle, la mémoire SQLite, la validation humaine
+et les expériences E1 à E5 sont implémentés. La prévision utilisant uniquement
+les informations disponibles à l'émission obtient une MAE de 50,12 µg/m³ à +24 h
+et 57,33 à +48 h. L'expérience avec météo future bruitée (32,42 et 37,66) reste
+explicitement une simulation, distincte d'une validation sur prévisions météo réelles.
+
+OpenAQ a été testé avec une clé personnelle le 4 décembre 2026. Aucun capteur
+PM2.5 n'a été retourné dans le rayon de 25 km testé autour de Casablanca. À Pékin,
+190 mesures horaires réelles ont été téléchargées sur trois capteurs. Les
+échantillons sont historiques. Ce contrôle ne prouve pas un réseau physique
+de cinq capteurs bas coût sur six mois communs et n'active pas de prévision actuelle.
+
+La portée du projet est donc celle d'une démonstration reproductible sur données
+historiques, complétée par des scénarios simulés et une connexion externe vérifiée.

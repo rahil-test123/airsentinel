@@ -18,10 +18,49 @@ from main import injecter_derive
 from superviseur import Superviseur
 from projet31.systeme import SystemeComplet
 from projet31.contrats import forecast_fiche
-from rahil.features import latest
-from rahil.models import predict
+from forecasting.features import latest
+from forecasting.models import predict
 
 st.set_page_config(page_title="AirSentinel · Qualité de l’air", layout="wide")
+
+
+@st.cache_data(ttl=300, show_spinner=False)
+def fond_de_carte_disponible():
+    """Le fond de carte se télécharge sur Internet : sans connexion, on bascule sur un plan simple."""
+    try:
+        import requests
+        requests.head("https://basemaps.cartocdn.com/light_all/0/0/0.png", timeout=2)
+        return True
+    except Exception:
+        return False
+
+
+def figure_carte(couches, hauteur, zoom, stations_etiquettes=None):
+    """`couches` : liste de dict(lat, lon, nom, couleur, taille, texte). En ligne : carte réelle ;
+    hors ligne : même points sur un plan latitude/longitude, avec le nom des stations."""
+    en_ligne = st.session_state.get("mode_carte", "Automatique") == "Automatique" and fond_de_carte_disponible()
+    fig = go.Figure()
+    for c in couches:
+        if en_ligne:
+            fig.add_trace(go.Scattermap(lat=c["lat"], lon=c["lon"], mode="markers", name=c["nom"],
+                marker=dict(size=c["taille"], color=c["couleur"]), text=c["texte"], hoverinfo="text"))
+        else:
+            fig.add_trace(go.Scatter(x=c["lon"], y=c["lat"], mode="markers", name=c["nom"],
+                marker=dict(size=c["taille"], color=c["couleur"], line=dict(width=1, color="white")),
+                text=c["texte"], hoverinfo="text"))
+    if en_ligne:
+        fig.update_layout(map=dict(style="carto-positron", center=dict(lat=40.05, lon=116.4), zoom=zoom))
+    else:
+        if stations_etiquettes is not None:
+            fig.add_trace(go.Scatter(x=stations_etiquettes.lon, y=stations_etiquettes.lat + 0.018, mode="text",
+                text=stations_etiquettes.station, textfont=dict(size=10, color="#5E6476"), showlegend=False, hoverinfo="skip"))
+        fig.update_xaxes(title="longitude", showgrid=True, gridcolor="#ECEEF3", zeroline=False)
+        fig.update_yaxes(title="latitude", showgrid=True, gridcolor="#ECEEF3", zeroline=False, scaleanchor="x", scaleratio=1.3)
+        fig.update_layout(plot_bgcolor="white", annotations=[dict(text="Plan hors ligne (fond de carte indisponible)",
+            xref="paper", yref="paper", x=0, y=1.06, showarrow=False, font=dict(size=11, color="#5E6476"))])
+    fig.update_layout(height=hauteur, margin=dict(l=0, r=0, t=24, b=0), legend=dict(bgcolor="rgba(255,255,255,.85)"))
+    return fig
+
 
 COUL_NIVEAU = {"faible": "#2E9E6B", "modéré": "#D9A21B", "élevé": "#E2603A", "très élevé": "#B4235A"}
 COUL_STATUT = {"fiable": "#0F9A85", "recalibré": "#5457D6", "exclu": "#D63A3A", "sans mesure": "#9AA0B1"}
@@ -62,6 +101,26 @@ def superviseur(derive: bool, source='reference', profil='interface', critique_l
     return s
 
 
+@st.cache_data(show_spinner=False)
+def controle_modeles():
+    """Vérifie avant tout calcul que les modèles sont intacts et lisibles avec la version installée."""
+    from forecasting.stockage import ModeleAltere, verifier, verifier_xgboost
+    try:
+        verifier_xgboost()
+        for f in ['calibrateur.joblib','calibrateur_complet.joblib','previsionniste.joblib','xgboost.joblib','prophet.joblib']:
+            verifier(Path('models')/f)
+    except ModeleAltere as err:
+        return str(err)
+    return None
+
+
+probleme_modeles=controle_modeles()
+if probleme_modeles:
+    st.error('Les modèles ne peuvent pas être chargés.')
+    st.markdown(probleme_modeles)
+    st.stop()
+
+
 # ------------------------------------------------------------------ barre latérale
 st.sidebar.markdown('<div class="sidebar-brand">AirSentinel</div>',unsafe_allow_html=True)
 st.sidebar.caption("Qualité de l’air · Pékin")
@@ -98,6 +157,7 @@ with st.sidebar.expander("Tests de robustesse",expanded=bool(sc and (sc[2] or sc
     source=st.selectbox('Entrée du Prévisionniste',['reference','calibre'],format_func=lambda s:'Stations officielles' if s=='reference' else 'Capteurs calibrés · transfert expérimental')
     critique_llm=st.checkbox('Relecture supplémentaire par le LLM local',False)
     profil=st.text_input('Profil de mémoire SQLite','interface')
+
     st.caption('Utiliser un profil différent pour chaque démonstration indépendante.')
 manuel = st.sidebar.checkbox("Validation humaine manuelle", True,
                              help="Si le risque est très élevé, le conseil attend votre accord avant publication")
@@ -106,6 +166,8 @@ lancer = lancer or st.session_state.pop("demarrer_accueil", False)
 horizon_vue = st.sidebar.radio("Horizon exploré", [24, 48], format_func=lambda h: f"+{h} h", horizontal=True)
 stations_connues = pd.read_csv("data/stations.csv").station.tolist()
 stations_vue = st.sidebar.multiselect("Stations affichées", stations_connues, stations_connues)
+st.sidebar.radio('Fond de carte',['Automatique','Plan hors ligne'],key='mode_carte',horizontal=True,
+                 help='Automatique : carte réelle si Internet est disponible, plan simple sinon')
 st.sidebar.caption("Horaires de Pékin · UTC+8")
 with st.sidebar.expander("À propos des données"):
     st.caption("Observations historiques de mars 2013 à février 2017. Douze stations officielles; cinq capteurs bas coût simulés dans la version complète. Nettoyage causal. Le conseil concerne +24 h.")
@@ -151,11 +213,9 @@ if "etat" not in st.session_state:
         st.subheader("Réseau de surveillance")
         stations=pd.read_csv("data/stations.csv")
         stations=stations[stations.station.isin(stations_vue)]
-        carte=go.Figure(go.Scattermap(lat=stations.lat,lon=stations.lon,
-            mode="markers",text=stations.station,name="Stations officielles",
-            marker=dict(size=14,color="#5457D6"),hovertemplate="%{text}<extra></extra>"))
-        carte.update_layout(map=dict(style="carto-positron",center=dict(lat=40.05,lon=116.4),zoom=8),
-            height=380,margin=dict(l=0,r=0,t=0,b=0),showlegend=False)
+        carte=figure_carte([dict(lat=stations.lat,lon=stations.lon,nom="Stations officielles",couleur="#5457D6",
+            taille=14,texte=stations.station)],380,8,stations)
+        carte.update_layout(showlegend=False)
         st.plotly_chart(carte,width="stretch",key="carte_accueil")
         st.caption(f"{len(stations)} station(s) affichée(s) · position des stations officielles · données UCI")
     with droite:
@@ -250,20 +310,15 @@ t1, t2, t3, t4, t5, t6, t7 = st.tabs(["Carte", "Prévisions", "Décisions", "Par
 with t1:
     p24 = e["previsions"][(e["previsions"].horizon_h == horizon_vue) & e["previsions"].station.isin(stations_vue)].copy()
     p24["niveau"] = p24.pm25_pred.apply(niveau_de)
-    fig = go.Figure()
+    couches = []
     for niv, g in p24.groupby("niveau"):
-        fig.add_trace(go.Scattermap(lat=g.lat, lon=g.lon, mode="markers", name=f"Station officielle réelle · {niv}",
-                                    marker=dict(size=18, color=COUL_NIVEAU[niv]),
-                                    text=[f"{s} : {v:.0f} µg/m³ prévus" for s, v in zip(g.station, g.pm25_pred)],
-                                    hoverinfo="text"))
+        couches.append(dict(lat=g.lat, lon=g.lon, nom=f"Station officielle réelle · {niv}", couleur=COUL_NIVEAU[niv], taille=18,
+                            texte=[f"{s} : {v:.0f} µg/m³ prévus" for s, v in zip(g.station, g.pm25_pred)]))
     for stt, g in cap.groupby("statut"):
-        fig.add_trace(go.Scattermap(lat=g.lat, lon=g.lon, mode="markers", name=f"Capteur simulé · {stt}",
-                                    marker=dict(size=11, color=COUL_STATUT.get(stt, "#666"), symbol="circle"),
-                                    text=[f"{c} ({stt}) : brut {a} → corrigé {b} µg/m³, fiabilité {f}"
-                                          for c, a, b, f in zip(g.sensor_id, g.pm25_raw, g.pm25_cal, g.reliability)],
-                                    hoverinfo="text"))
-    fig.update_layout(map=dict(style="carto-positron", center=dict(lat=40.05, lon=116.4), zoom=8.3),
-                      height=520, margin=dict(l=0, r=0, t=0, b=0), legend=dict(bgcolor="rgba(255,255,255,.85)"))
+        couches.append(dict(lat=g.lat, lon=g.lon, nom=f"Capteur simulé · {stt}", couleur=COUL_STATUT.get(stt, "#666"), taille=11,
+                            texte=[f"{c} ({stt}) : brut {a} → corrigé {b} µg/m³, fiabilité {f}"
+                                   for c, a, b, f in zip(g.sensor_id, g.pm25_raw, g.pm25_cal, g.reliability)]))
+    fig = figure_carte(couches, 520, 8.3, p24[["station", "lat", "lon"]])
     st.plotly_chart(fig, width="stretch")
     st.caption(f"Prévision à +{horizon_vue} h · source : {e.get('source_prevision','reference')}. Les capteurs bas coût sont simulés. Le mode calibré constitue un transfert expérimental vers les stations voisines.")
     st.dataframe(cap.rename(columns={"sensor_id": "capteur", "station_ref": "station voisine", "pm25_raw": "brut",
@@ -302,7 +357,8 @@ with t2:
         import joblib
         @st.cache_resource
         def candidats_rahil():
-            return joblib.load("models/xgboost_rahil.joblib"),joblib.load("models/prophet_rahil.joblib")
+            from forecasting.stockage import charger
+            return charger("models/xgboost.joblib"),charger("models/prophet.joblib")
         bundle=superviseur(derive).previsionniste.modele
         meta,x=latest(ref,e["heure"],bundle["stations"],bundle["features"])
         xgb,prophet=candidats_rahil()
@@ -361,109 +417,111 @@ with t4:
 with t5:
     if Path('resultats/E1_complet.json').exists():
         complet=json.loads(Path('resultats/E1_complet.json').read_text(encoding='utf-8'))
-        st.subheader('E1 · Cinq capteurs simulés, comparaison avec EPA')
-        st.dataframe(pd.DataFrame(complet['test_hors_pannes']).T.rename_axis('méthode'),width='stretch')
-        st.caption(complet['epa'])
-        st.caption('Les tableaux historiques ci-dessous conservent le protocole à quatre capteurs.')
+        st.subheader('E1 · Correction des cinq capteurs simulés (test mars 2016 – février 2017, hors pannes)')
+        noms_e1={'aucune':'Sans correction','lineaire_simple':'Régression simple','lineaire_humidite':'Régression + humidité',
+                 'polynomiale_humidite':'Régression polynomiale (humidité, température)','xgboost':'XGBoost','epa_barkjohn_2021_transfert':'Formule EPA (transfert)'}
+        st.dataframe(pd.DataFrame(complet['test_hors_pannes']).T.rename(index=noms_e1).rename_axis('méthode'),width='stretch')
+        st.caption(f"Méthode choisie automatiquement sur la validation : {noms_e1.get(complet['selection'],complet['selection'])}. "
+                   "Les capteurs suivent un modèle d’erreur physique différent de la forme apprise (simulation v3).")
+        if 'transfert_capteur_jamais_vu' in complet:
+            st.markdown('**Capteur jamais vu** : modèle appris sur les quatre autres capteurs, sans co-localisation du capteur testé.')
+            t=complet['transfert_capteur_jamais_vu']
+            st.dataframe(pd.DataFrame({noms_e1.get(m,m):{k:v['MAE'] for k,v in d.items() if k!='moyenne_MAE'} for m,d in t.items()}).round(2),width='stretch')
     if os.path.exists("resultats/E1_calibration.json"):
         e1 = json.load(open("resultats/E1_calibration.json"))
-        st.subheader("E1 · Quelle correction pour les capteurs bas coût ?")
-        st.dataframe(pd.DataFrame(e1["E1_test"]).T.rename_axis("méthode"), width="stretch")
-        st.caption(f"Méthode choisie automatiquement par le Calibrateur : {e1['methode_choisie']}")
-    if os.path.exists("resultats/E5_boucles.json"):
-        e5 = json.load(open("resultats/E5_boucles.json"))
-        st.subheader("E5 · Les boucles agentiques servent-elles à quelque chose ?")
-        st.dataframe(pd.DataFrame(e5), width="stretch")
-        st.caption("Version causale v2 : année complète, agents de Rahil et secours déterministe explicitement configuré pour isoler l’effet des boucles. Les résultats initiaux sont archivés dans resultats/historique/.")
-    if os.path.exists("resultats/E5_boucles_rahil.json"):
-        st.subheader("E5 · Protocole de la version courante")
-        new=json.loads(Path("resultats/E5_boucles_rahil.json").read_text(encoding="utf-8"))
-        st.caption(new["periode"]+" · "+new["version"])
-    if Path("resultats/comparaison_correction_causale.json").exists():
-        c=json.loads(Path("resultats/comparaison_correction_causale.json").read_text(encoding="utf-8"))
-        if "E5" in c:
-            st.subheader("E5 · Avant / après nettoyage, mêmes agents")
-            rows=[]
-            for version in ["avant_agents_rahil","causal_agents_rahil"]:
-                for configuration,m in c["E5"][version].items():
-                    rows.append({"version":version,"configuration":configuration,**{k:m[k] for k in ["cycles","erreur_moyenne_valeurs_capteurs_publiees","conseils_faux_publies","redactions_par_cycle"]}})
-            st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
-            st.caption("Conseils déterministes pour isoler les boucles. Les durées sous charge concurrente ne sont pas un benchmark de latence.")
-    historical=Path("resultats/historique/E5_boucles_avant_correction.json")
-    if historical.exists():
-        with st.expander("Résultats initiaux de Zineb avec agents provisoires"):
-            initial_e5=json.loads(historical.read_text(encoding="utf-8"))
-            st.dataframe(pd.DataFrame(initial_e5),width="stretch")
+        if 'detection_pannes' in e1:
+            d=e1['detection_pannes']
+            st.subheader('Détection des pannes simulées')
+            c1,c2,c3=st.columns(3)
+            c1.metric('Encrassement LC_Guanyuan',f"{d['derive_LC_Guanyuan']['part_heures_detectees']:.0%} des heures",f"détecté en {d['derive_LC_Guanyuan']['delai_detection_h']} h",delta_color='off')
+            c2.metric('Valeur bloquée LC_Changping',f"{d['bloque_LC_Changping']['part_heures_detectees']:.0%} des heures",f"détecté en {d['bloque_LC_Changping']['delai_detection_h']} h",delta_color='off')
+            c3.metric('Fausses alertes hors panne',f"{d['fausses_alertes_hors_panne']:.2%}")
+            if 'erreur_max_apprise' in e1:
+                st.caption(f"Seuil de fiabilité appris sur la validation (erreur relative tolérée : {e1['erreur_max_apprise']}). "
+                           "La bande normale du biais propre est aussi apprise sur la validation.")
+    if Path('resultats/E5_complet.json').exists():
+        v3=json.loads(Path('resultats/E5_complet.json').read_text(encoding='utf-8'))
+        st.subheader('E5 · Effet des boucles agentiques sur une année (cinq capteurs)')
+        st.dataframe(pd.DataFrame(v3['resultats']).T,width='stretch')
+        st.caption(v3['protocole']+' · '+v3['validation_humaine']+' · '+v3['llm'])
+    with st.expander("Historique des versions précédentes"):
+        st.caption("Résultats conservés pour la traçabilité ; ils ne correspondent plus aux modèles actuels.")
+        historical=Path("resultats/historique/E5_boucles_avant_correction.json")
+        if historical.exists():
+            st.markdown("E5 initial (agents provisoires)")
+            st.dataframe(pd.DataFrame(json.loads(historical.read_text(encoding="utf-8"))),width="stretch")
+        if Path("resultats/comparaison_correction_causale.json").exists():
+            comparison=json.loads(Path("resultats/comparaison_correction_causale.json").read_text(encoding="utf-8"))
+            st.markdown("Impact de la correction du nettoyage (modèles v2, mêmes cibles mesurées)")
+            compared=[]
+            for h,v in comparison["horizons"].items():
+                m=v["mesures_communes_modele_retenu"]
+                compared.append({"horizon":h,"n":m["causal"]["n"],"MAE avant":m["avant"]["MAE"],"MAE causale":m["causal"]["MAE"],"delta MAE":m["delta_MAE"]})
+            st.dataframe(pd.DataFrame(compared),hide_index=True,width="stretch")
 
 with t6:
+    e2=json.loads(Path("resultats/E2_prevision.json").read_text(encoding="utf-8"))
+    st.subheader("E2 · Prévision horaire : quatre modèles, mêmes observations test")
+    m=e2["modeles"]
+    st.info(f"**Résultat vérifiable (informations disponibles à t)** : XGBoost sans météo prévue, MAE {m['XGBoost']['24']['test']['MAE']:.2f} µg/m³ à +24 h "
+            f"et {m['XGBoost']['48']['test']['MAE']:.2f} à +48 h.  \n**Expérience simulée** : avec une météo prévue construite à partir des observations futures bruitées "
+            f"(aucune archive de prévisions n’existe pour 2013–2017), MAE {m['XGBoost_meteo']['24']['test']['MAE']:.2f} et {m['XGBoost_meteo']['48']['test']['MAE']:.2f}. "
+            "Ce second score indique le gain possible avec une vraie prévision météo ; il reste à confirmer.")
+    noms_e2={'Persistence':'Persistance','XGBoost':'XGBoost','Prophet':'Prophet','XGBoost_meteo':'XGBoost + météo simulée'}
+    scores=[]
+    for name,hs in e2["modeles"].items():
+        for h,vals in hs.items():
+            scores.append({"modèle":noms_e2.get(name,name),"horizon":int(h),"retenu":e2["selection"][h]==name,
+                "MAE 5 saisons (sélection)":vals["selection"].get("MAE_moyenne_saisons"),
+                **{f"{k} test":vals["test"][k] for k in ["MAE","RMSE","R2"]},"n test":vals["test"]["n"]})
+    st.dataframe(pd.DataFrame(scores),hide_index=True,width="stretch")
+    st.image("figures/forecast_e2_comparaison.png")
+    st.caption(e2["protocole"]["selection"])
+    if 'robustesse_meteo' in e2:
+        r=e2['robustesse_meteo']
+        st.markdown("**Robustesse à la qualité de la prévision météo** (MAE test du modèle retenu)")
+        st.dataframe(pd.DataFrame({'météo parfaite':{h:r['facteur_0.0'][h]['MAE'] for h in ['24','48']},
+                                   'erreur normale':{h:r['facteur_1'][h]['MAE'] for h in ['24','48']},
+                                   'erreur doublée':{h:r['facteur_2.0'][h]['MAE'] for h in ['24','48']}}).round(2).rename_axis('horizon'),width='stretch')
+        st.caption(e2['protocole']['meteo_prevue']['nature'])
+    st.markdown("**Intervalles à 90 %** réglés par niveau prévu sur les erreurs hors entraînement des 5 saisons :")
+    st.dataframe(pd.DataFrame({h:{'couverture test':v['couverture_test'],'largeur moyenne (µg/m³)':v['largeur_moyenne_test'],
+        'couverture par classe':', '.join(f'{c:.1%}' for c in v.get('couverture_par_classe',[]))} for h,v in e2["intervalles"].items()}).T,width="stretch")
+    st.subheader("E3 · Dépassement horaire de 75 µg/m³")
+    e3=json.loads(Path("resultats/E3_detection_pics.json").read_text(encoding="utf-8"))
+    peak_rows=[]
+    for h,models in e3["horizons"].items():
+        for name,defs in models.items():
+            m=defs["horaire"]
+            peak_rows.append({"horizon":int(h),"modèle":noms_e2.get(name,name.replace('_',' ')),**{k:m.get(k) for k in ["precision","rappel","F1","exactitude_equilibree","MCC","ROC_AUC"]}})
+    st.dataframe(pd.DataFrame(peak_rows),hide_index=True,width="stretch")
+    st.caption(e3.get("mesures",""))
     if Path('resultats/E3_seuil15_journalier.json').exists():
         daily=json.loads(Path('resultats/E3_seuil15_journalier.json').read_text(encoding='utf-8'))
         st.subheader('E3 · Moyenne sur 24 heures et seuil de 15 µg/m³')
         rows=[]
         for h,models in daily['horizons'].items():
             for name,parts in models.items():
-                rows.append({'horizon':h,'modèle':name,**{k:parts['test'][k] for k in ['MAE','RMSE','precision','rappel','F1','prevalence']}})
+                rows.append({'horizon':h,'modèle':noms_e2.get(name,name.replace('_',' ')),**{k:parts['test'].get(k) for k in ['MAE','F1','exactitude_equilibree','MCC','ROC_AUC','prevalence']}})
         st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
-        st.caption(daily['definition'])
+        st.caption(daily.get('mesures',daily['definition']))
     if Path('resultats/E4_complet.json').exists():
         complete=json.loads(Path('resultats/E4_complet.json').read_text(encoding='utf-8'))
-        st.subheader('E4 · Données brutes ou calibrées, cinq capteurs')
+        st.subheader('E4 · Historique des stations voisines : officiel, capteurs bruts ou calibrés')
         rows=[]
         for source,horizons in complete['resultats'].items():
             for h,targets in horizons.items():
                 for target,scores in targets.items():
-                    rows.append({'source':source,'horizon':h,'cible':target,**{k:scores[k] for k in ['n','MAE','RMSE','F1']}})
+                    rows.append({'source':source,'horizon':h,'cible':target,**{k:scores.get(k) for k in ['n','MAE','RMSE','F1','MCC']}})
         st.dataframe(pd.DataFrame(rows),hide_index=True,width='stretch')
         st.caption(complete['protocole'])
-    if Path('resultats/E5_complet.json').exists():
-        v3=json.loads(Path('resultats/E5_complet.json').read_text(encoding='utf-8'))
-        st.subheader('E5 · Version complète')
-        st.dataframe(pd.DataFrame(v3['resultats']).T,width='stretch')
-        st.caption(v3['validation_humaine']+' · '+v3['llm'])
-    e2=json.loads(Path("resultats/E2_prevision.json").read_text(encoding="utf-8"))
-    st.subheader("E2 · Comparaison sur les mêmes observations test")
-    scores=[]
-    for name,hs in e2["modeles"].items():
-        for h,vals in hs.items():
-            scores.append({"modèle":name,"horizon":int(h),"retenu":e2["selection"][h]==name,
-                **{k:vals["test"][k] for k in ["n","MAE","RMSE","R2"]},"entraînement (s)":vals["entrainement_s"]})
-    st.dataframe(pd.DataFrame(scores),hide_index=True,width="stretch")
-    st.image("figures/rahil_e2_comparaison.png")
-    st.write("Intervalles issus des résidus de validation; couverture empirique sur le test :")
-    st.dataframe(pd.DataFrame(e2["intervalles"]).T.drop(columns=["par_station"]),width="stretch")
-    st.info("Nettoyage causal v2 : passé et stations à t uniquement. Tests réels de préfixe et de perturbation future exécutés. Les comparaisons sur cibles réellement mesurées sont disponibles dans les notebooks et le JSON E2.")
-    if Path("resultats/comparaison_correction_causale.json").exists():
-        comparison=json.loads(Path("resultats/comparaison_correction_causale.json").read_text(encoding="utf-8"))
-        st.subheader("Impact du nettoyage : mêmes cibles mesurées")
-        compared=[]
-        for h,v in comparison["horizons"].items():
-            m=v["mesures_communes_modele_retenu"]
-            compared.append({"horizon":h,"n":m["causal"]["n"],"MAE avant":m["avant"]["MAE"],"MAE causale":m["causal"]["MAE"],"delta MAE":m["delta_MAE"]})
-        st.dataframe(pd.DataFrame(compared),hide_index=True,width="stretch")
-    st.subheader("E3 · Pics horaires et définition journalière séparés")
-    e3=json.loads(Path("resultats/E3_detection_pics.json").read_text(encoding="utf-8"))
-    peak_rows=[]
-    for h,models in e3["horizons"].items():
-        for name,defs in models.items():
-            m=defs["horaire"]
-            peak_rows.append({"horizon":int(h),"modèle":name,**{k:m[k] for k in ["precision","recall","F1","faux_positifs","faux_negatifs"]}})
-    st.dataframe(pd.DataFrame(peak_rows),hide_index=True,width="stretch")
-    st.image("figures/rahil_e3_confusion.png")
-    st.caption(e3["limite_journaliere"])
-    if Path("resultats/E4_preparation.json").exists():
-        e4=json.loads(Path("resultats/E4_preparation.json").read_text(encoding="utf-8"))
-        st.subheader("E4 · Expérience hors ligne brute / calibrée")
-        st.caption(e4["hypothese"])
-        rows=[{"source":source,"horizon":h,**{k:v[k] for k in ["n","MAE","RMSE","R2"]}} for source,hs in e4["resultats"].items() for h,v in hs.items()]
-        st.dataframe(pd.DataFrame(rows),hide_index=True,width="stretch")
-        st.info("L’interface en ligne fenetre_ref reste inchangée. L’extension capteurs nécessite une validation avec Zineb.")
 
 with t7:
-    st.subheader("SHAP · Modèle retenu et candidat XGBoost")
+    st.subheader("SHAP · Modèle retenu et candidats")
     st.caption("600 observations test par analyse. Les contributions décrivent le modèle; elles ne prouvent pas une causalité.")
-    modele_shap=st.radio("Modèle expliqué",["Prophet retenu","XGBoost candidat"],horizontal=True)
-    prefix=f"rahil_shap_prophet_{horizon_vue}" if modele_shap=="Prophet retenu" else "rahil_shap"
-    st.caption("Prophet : SHAP linéaire exact sur les régresseurs et bases de Fourier, reconstruction vérifiée. XGBoost : TreeExplainer à +24 h.")
+    modele_shap=st.radio("Modèle expliqué",["XGBoost + météo simulée","Prophet (candidat)","XGBoost sans météo (candidat)"],horizontal=True)
+    prefix={"XGBoost + météo simulée":f"forecast_shap_meteo_{horizon_vue}","Prophet (candidat)":f"forecast_shap_prophet_{horizon_vue}"}.get(modele_shap,"forecast_shap")
+    st.caption("XGBoost : TreeExplainer exact (sans météo : +24 h seulement). Prophet : SHAP linéaire exact sur les régresseurs et bases de Fourier, reconstruction vérifiée.")
     for file in [prefix+"_summary.png",prefix+"_bar.png"]:
         if Path("figures",file).exists():
             st.image(str(Path("figures",file)))

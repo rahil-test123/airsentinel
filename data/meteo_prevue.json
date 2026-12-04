@@ -1,0 +1,22 @@
+{
+  "nature": "Prévisions météo SIMULÉES pour le rejeu historique : observations futures + erreurs réalistes",
+  "parametres": {
+    "facteur": 1.0,
+    "erreur_24h": {
+      "temperature": 2.0,
+      "humidity": 10.0,
+      "dewpoint": 2.0,
+      "pressure": 1.5,
+      "wind_speed": 6.0,
+      "u": 6.0,
+      "v": 6.0
+    },
+    "facteur_48h": 1.35,
+    "facteur_moyenne": 0.6,
+    "part_station": 0.3,
+    "autocorrelation_horaire": 0.97,
+    "erreur_pluie_log": 0.7,
+    "graine": 2017
+  },
+  "lignes": 420768
+}

@@ -1,0 +1,181 @@
+[
+  {
+    "heure": "2016-04-10 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-04-10 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "ok",
+    "raison": "fiabilités : LC_Changping 0.76, LC_Dongsi 0.83, LC_Guanyuan 0.72, LC_Wanliu 0.84"
+  },
+  {
+    "heure": "2015-11-10 03:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2015-11-10 03:00:00",
+    "agent": "Calibrateur",
+    "decision": "ok",
+    "raison": "fiabilités : LC_Changping 0.7, LC_Dongsi 0.82, LC_Guanyuan 0.77, LC_Wanliu 0.77"
+  },
+  {
+    "heure": "2015-11-10 18:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2015-11-10 18:00:00",
+    "agent": "Calibrateur",
+    "decision": "exclusion",
+    "capteur": "LC_Changping",
+    "raison": "valeur bloquée : maintenance nécessaire"
+  },
+  {
+    "heure": "2016-09-06 12:00:00",
+    "agent": "Collecteur",
+    "decision": "re-collecte",
+    "raison": "trop de trous pour LC_Dongsi : fenêtre élargie à 144 h (essai 1)"
+  },
+  {
+    "heure": "2016-09-06 12:00:00",
+    "agent": "Collecteur",
+    "decision": "re-collecte",
+    "raison": "trop de trous pour LC_Dongsi : fenêtre élargie à 288 h (essai 2)"
+  },
+  {
+    "heure": "2016-09-06 12:00:00",
+    "agent": "Collecteur",
+    "decision": "signalement",
+    "capteur": "LC_Dongsi",
+    "raison": "hors ligne depuis 48 h"
+  },
+  {
+    "heure": "2016-09-06 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "pas de note",
+    "capteur": "LC_Dongsi",
+    "raison": "pas assez de mesures"
+  },
+  {
+    "heure": "2016-06-01 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-06-01 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "surveillance",
+    "capteur": "LC_Guanyuan",
+    "raison": "biais propre x1.27 en train de changer, fiabilité 0.65 : on attend le prochain cycle"
+  },
+  {
+    "heure": "2016-06-02 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-06-02 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "exclusion",
+    "capteur": "LC_Guanyuan",
+    "raison": "biais propre x1.69 hors de [0.67 ; 1.5] : panne probable"
+  },
+  {
+    "heure": "2016-06-10 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-06-10 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "exclusion maintenue",
+    "capteur": "LC_Guanyuan",
+    "raison": "biais propre x1.61 hors de [0.67 ; 1.5] : panne probable"
+  },
+  {
+    "heure": "2016-06-10 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "surveillance",
+    "capteur": "LC_Wanliu",
+    "raison": "dérive propre x0.89 : à confirmer au prochain cycle avant de recalibrer"
+  },
+  {
+    "heure": "2016-06-24 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-06-24 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "réintégration",
+    "capteur": "LC_Guanyuan",
+    "raison": "fiabilité 0.77, biais propre x1.05 : le capteur se comporte de nouveau normalement"
+  },
+  {
+    "heure": "2016-09-24 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-09-24 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "ok",
+    "raison": "fiabilités : LC_Changping 0.63, LC_Dongsi 0.75, LC_Guanyuan 0.67, LC_Wanliu 0.63"
+  },
+  {
+    "heure": "2016-09-28 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-09-28 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "surveillance",
+    "capteur": "LC_Dongsi",
+    "raison": "dérive propre x0.88 : à confirmer au prochain cycle avant de recalibrer"
+  },
+  {
+    "heure": "2016-09-28 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "surveillance",
+    "capteur": "LC_Wanliu",
+    "raison": "dérive propre x1.31 : à confirmer au prochain cycle avant de recalibrer"
+  },
+  {
+    "heure": "2016-10-02 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-10-02 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "recalibration",
+    "capteur": "LC_Wanliu",
+    "raison": "dérive propre x1.19 confirmée sur 2 cycles : facteur x0.84 appliqué, fiabilité 0.14 -> 0.64"
+  },
+  {
+    "heure": "2016-10-06 12:00:00",
+    "agent": "Collecteur",
+    "decision": "ok",
+    "raison": "4 capteurs bas coût et 12 stations lus sur 72 h"
+  },
+  {
+    "heure": "2016-10-06 12:00:00",
+    "agent": "Calibrateur",
+    "decision": "ok",
+    "raison": "fiabilités : LC_Changping 0.58, LC_Dongsi 0.75, LC_Guanyuan 0.68, LC_Wanliu 0.52"
+  }
+]

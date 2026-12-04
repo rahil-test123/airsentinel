@@ -1,7 +1,7 @@
 pandas
 numpy
 scikit-learn
-xgboost
+xgboost>=3.2,<4
 joblib
 matplotlib
 langgraph
@@ -19,3 +19,5 @@ pypdf
 pymupdf
 reportlab
 imageio-ffmpeg
+langgraph-checkpoint-sqlite
+pyarrow

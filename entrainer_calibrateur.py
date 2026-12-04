@@ -31,7 +31,14 @@ verite = paires.pop("sim_fault")   # vérité de la simulation : sert UNIQUEMENT
 # 1. Entraînement : l'agent compare les méthodes et choisit la meilleure
 agent = AgentCalibrateur().entrainer(paires)
 agent.sauver("models/calibrateur.joblib")
-print("Méthode choisie par l'agent :", agent.methode)
+from forecasting.stockage import ecrire_provenance
+ecrire_provenance("models/calibrateur_provenance.json", "models/calibrateur.joblib",
+                  ["data/reference_clean.csv", "data/low_cost_raw.csv"], "entrainer_calibrateur.py",
+                  simulation="v3_modele_independant (journal_nettoyage.json)", methode_choisie=agent.methode,
+                  erreur_max_apprise=agent.erreur_max, bandes=agent.bandes,
+                  selection_validation="2015-09-01 au 2016-02-29", reentrainement="split=train : 2013-03-01 au 2016-02-29",
+                  test="2016-03-01 au 2017-02-28", commande="python entrainer_calibrateur.py")
+print("Méthode choisie par l'agent :", agent.methode, "| seuil de fiabilité appris : erreur_max =", agent.erreur_max)
 print("Validation (sept. 2015 - fév. 2016) :", json.dumps(agent.comparaison, indent=1))
 
 # 2. Expérience E1 sur la période de test, hors pannes simulées
@@ -53,7 +60,7 @@ err = (paires.pm25_cal - paires.pm25).abs() / paires.pm25.clip(lower=10)
 g = paires.groupby("sensor_id")
 med = err.groupby(paires.sensor_id).transform(lambda s: s.rolling(48, min_periods=12).median())
 bloque = g["pm25_raw"].transform(lambda s: s.rolling(6, min_periods=6).apply(lambda x: float(np.ptp(x) == 0), raw=True)).eq(1)
-paires["reliability"] = (1 - med / ERREUR_MAX).clip(0, 1).round(2)
+paires["reliability"] = (1 - med / agent.erreur_max).clip(0, 1).round(2)
 paires.loc[bloque, "reliability"] = 0.0
 alerte = paires["reliability"] < SEUIL_FIABILITE
 
@@ -74,8 +81,8 @@ print("Détection des pannes :", detect)
 
 out = paires[["timestamp", "sensor_id", "station_ref", "lat", "lon", "pm25_raw", "pm25_cal", "reliability",
               "temperature", "humidity", "split"]]
-out.to_csv("data/low_cost_calibrated.csv", index=False)
-json.dump({"methode_choisie": agent.methode, "validation": agent.comparaison, "E1_test": E1,
+out.to_csv("data/low_cost_calibrated.csv", index=False, lineterminator="\r\n")
+json.dump({"methode_choisie": agent.methode, "erreur_max_apprise": agent.erreur_max, "validation": agent.comparaison, "E1_test": E1,
            "E1_par_capteur": par_capteur, "detection_pannes": detect},
           open("resultats/E1_calibration.json", "w"), ensure_ascii=False, indent=2)
 
@@ -87,7 +94,8 @@ plt.rcParams.update({"font.family": "Inter", "font.size": 10.5, "axes.spines.top
                      "axes.titlelocation": "left", "axes.titlecolor": "#1C2033"})
 IND, COR, GRY, INK = "#5457D6", "#E2603A", "#B8BDCB", "#1C2033"
 noms = {"aucune": "Aucune correction", "lineaire_simple": "Linéaire simple",
-        "lineaire_humidite": "Linéaire + humidité", "xgboost": "XGBoost"}
+        "lineaire_humidite": "Linéaire + humidité", "polynomiale_humidite": "Polynomiale + humidité",
+        "xgboost": "XGBoost"}
 
 fig, ax = plt.subplots(figsize=(7.2, 3.0))
 ordre = sorted(E1, key=lambda m: -E1[m]["MAE"])

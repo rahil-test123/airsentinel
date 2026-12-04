@@ -66,7 +66,7 @@ class OpenAQ:
             raise ValueError('Intervalle inversé')
         rows=[];page=1
         while page<=10000:
-            body=self.lire(f'/sensors/{int(sensor_id)}/hours',date_from=debut.isoformat(),date_to=fin.isoformat(),limit=1000,page=page)
+            body=self.lire(f'/sensors/{int(sensor_id)}/hours',datetime_from=debut.isoformat(),datetime_to=fin.isoformat(),limit=1000,page=page)
             part=body.get('results',[])
             rows.extend(part)
             if len(part)<1000:

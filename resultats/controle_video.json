@@ -4,13 +4,13 @@
   "nature": "Capture du vrai tableau de bord, cinq secondes de chargement retirées, légendes, sans voix",
   "erreurs_navigateur": [],
   "captures_controle": [
-    "image_000.png",
-    "image_015.png",
-    "image_050.png",
-    "image_090.png",
     "image_125.png",
-    "image_150.png",
+    "image_090.png",
+    "image_179.png",
     "image_170.png",
-    "image_179.png"
+    "image_150.png",
+    "image_015.png",
+    "image_000.png",
+    "image_050.png"
   ]
 }
